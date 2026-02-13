@@ -1,0 +1,89 @@
+<div class="min-h-screen bg-white">
+    <div class="flex flex-col h-screen p-10 justify-center">
+        <!-- Header with Back Button -->
+        <div class="flex items-center">
+            <a href="javascript:void(0)" 
+                (click)="OnEditBackToPage()"
+                class="text-sm text-secondary-600 font-normal font-primary flex items-center gap-2">
+                <i-icon [name]="'arrow-left'"></i-icon>
+                Back
+            </a>
+        </div>
+        <!-- Main Content Container -->
+        <div class="w-[460px] h-full m-auto flex flex-col items-center justify-center pb-24">
+            <!-- Icon -->
+            <span class="p-2 bg-white rounded-xl border inline-flex h-[66px] w-[66px] mb-8">
+                <i-icon name="otp-verify" [width]="'w-12'" [height]="'h-12'"></i-icon>
+            </span>
+
+            <!-- Title -->
+            <h1 class="text-deep font-primary font-semibold text-xl mb-6">
+                Check your inbox!
+            </h1>
+            <!-- Description -->
+            <p class="text-[#586980] font-sans font-normal text-base mb-1">
+                Please enter the 6-digit code we've sent to your email.
+            </p>
+
+            <p *ngIf="email" class="flex items-center gap-2 text-base text-[#121B26] font-sans font-normal mb-6">
+                {{email}}  <i-icon class="cursor-pointer"  name="edit-pen" [width]="'w-4'" [height]="'h-4'" (click)="OnEditBackToPage()"></i-icon>
+            </p>
+
+            <!-- OTP Input Form -->
+            <form [formGroup]="otpForm" class="w-full">
+                <div class="flex flex-col items-center mb-[27px]">
+                    <div class="flex justify-center items-center space-x-[15px]">
+                        <ng-container *ngFor="let i of [0,1,2]">
+                            <input type="text" [id]="'otp-' + i" maxlength="1" (input)="onOtpInput($event, i)"
+                                (keydown)="onKeyDown($event, i)" (paste)="handlePaste($event)"
+                                class="w-[50px] h-[60px] text-center text-deep font-primary text-xl font-semibold border border-secondary-400 rounded-xl hover:border-[#041325] focus:outline-none transition-all duration-200" />
+                        </ng-container>
+
+                        <span class="text-[#121B26] font-medium text-[30px]">-</span>
+
+                        <ng-container *ngFor="let i of [3,4,5]">
+                            <input type="text" [id]="'otp-' + i" maxlength="1" (input)="onOtpInput($event, i)"
+                                (keydown)="onKeyDown($event, i)" (paste)="handlePaste($event)"
+                                class="w-[50px] h-[60px] text-deep font-primary text-center text-xl font-semibold border border-secondary-400 rounded-xl hover:border-[#041325] focus:outline-none transition-all duration-200" />
+                        </ng-container>
+                    </div>
+                </div>
+
+                <!-- "Verify Code" Button -->
+                <!-- <button (click)="onSubmit()" [disabled]="!otpForm.valid"
+                    class="font-medium text-sm mt-6 font-primary flex items-center justify-center w-full px-4 py-3 text-white rounded-full focus:outline-none"
+                    [ngClass]="{'bg-sky-500 hover:bg-sky-600': otpForm.valid, 'bg-gray-400 cursor-not-allowed': !otpForm.valid}">
+                    Verify Code
+                </button> -->
+                <button (click)="onSubmit()" [disabled]="!otpForm.valid"
+                    class="relative w-full px-4 py-3 text-white bg-sky-500 rounded-full hover:bg-sky-600 transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed"
+                    type="submit" [ngClass]="{'bg-sky-500 hover:bg-sky-600': otpForm.valid, 'bg-gray-400 cursor-not-allowed': !otpForm.valid}">
+                    <!-- Centered text -->
+                    <span class="flex justify-center">  Verify Code</span>
+                    <!-- Spinner on the right *ngIf="isLoading" -->
+                    <i-icon *ngIf="isLoading" [name]="'loader'"
+                        class="w-6 h-6 text-white animate-spin absolute right-4 top-[13px]"></i-icon>
+                </button>
+            </form>
+
+            <!-- Resend Link with Timer -->
+            <p class="text-sm text-secondary font-primary font-normal mt-6">
+                Didn't receive the code?
+                <ng-container *ngIf="timer > 0">
+                    <p class="mt-2 text-gray font-medium text-center">Resend in {{ timer }} sec</p>
+                </ng-container>
+                <ng-container *ngIf="showResend && resendCount < 3">
+                    <a class="text-sky-500 hover:text-sky-600 font-medium cursor-pointer ml-2" (click)="resendOtp()">
+                        Resend
+                    </a>
+                </ng-container>
+                <ng-container *ngIf="resendCount >= 3 && timer === 0">
+                    <p [routerLink]="'/login'" class="text-sky-500 hover:text-sky-600 font-medium cursor-pointer text-center mt-2">
+                        Sign in with password
+                    </p>
+                </ng-container>
+            </p>
+
+        </div>
+    </div>
+</div>

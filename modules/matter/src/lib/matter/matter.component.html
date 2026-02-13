@@ -1,0 +1,62 @@
+<div [class]="bannerVisible ? 'pt-[10px] px-[35px]' : ''">
+  <app-notification-banner #notificationBanner></app-notification-banner>
+</div>
+
+
+<div class="tabs">
+  <div class="tab" [class.active]="currentTab === 'probate'" (click)="selectTab('probate')">
+    <span [class.active]="currentTab === 'probate'">Probate</span>
+    <span class="count" [class.active]="currentTab === 'probate'">{{ probateMattersCount || 0 }}</span>
+  </div>
+   <div [removeIfFeatureOff]="'guardianship_tab'" class="tab" [class.active]="currentTab === 'guardianship'"
+    (click)="selectTab('guardianship')">
+    <span [class.active]="currentTab === 'guardianship'">Guardianship</span>
+    <span class="count" [class.active]="currentTab === 'guardianship'">{{ guardianshipMattersCount || 0 }}</span>
+  </div> 
+</div>
+<ng-container *ngIf="currentTab === 'probate'">
+
+  <div class="matterWrapper">
+    <div class="flex flex-col items-center gap-4 mb-5 respDesign">
+      <div class="w-full flex justify-end">
+        <div class="justify-start items-start gap-3 inline-flex">
+          <div class="w-[270px] relative">
+            <app-sub-header [config]="subHeaderConfig" (inputChange)="handleInputChange($event)">
+            </app-sub-header>
+          </div>
+          <div>
+            <app-filter-dropdown [filters]="filters" (filtersChanged)="onFiltersChanged($event)">
+            </app-filter-dropdown>
+          </div>
+          <div>
+            <button type="button" id="addMatter"
+              class="h-[38px] px-3 rounded-lg justify-center items-center gap-1 flex leading-tight"
+              [class.!bg-sky-500]="!isReadOnlyMode"
+              [class.!bg-gray-400]="isReadOnlyMode"
+              [disabled]="isReadOnlyMode"
+              [class.pointer-events-none]="isReadOnlyMode"
+              (click)="openDialog()">
+              <span class="text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12.666 4.75C12.666 4.33579 12.3303 4 11.916 4C11.5018 4 11.166 4.33579 11.166 4.75V11.166H4.75C4.33579 11.166 4 11.5018 4 11.916C4 12.3303 4.33579 12.666 4.75 12.666H11.166V19.082C11.166 19.4963 11.5018 19.832 11.916 19.832C12.3303 19.832 12.666 19.4963 12.666 19.082V12.666H19.082C19.4963 12.666 19.832 12.3303 19.832 11.916C19.832 11.5018 19.4963 11.166 19.082 11.166H12.666V4.75Z" />
+                </svg>
+              </span>
+
+              <div class="text-white text-sm font-medium capitalize">
+                Add Matter
+              </div>
+            </button>
+          </div>
+
+        </div>
+      </div>
+      <div class="mattersWrap w-full">
+        <!-- <app-asset-listing
+          [headerColumns]="['Matter ID', 'Matter Name', 'Client Name', 'Email', 'Phone', 'Created on', 'Assigned Attorney', 'Stage', ' Stage Status', 'Updated on']"
+        ></app-asset-listing> -->
+        <app-matter-listing [data]="matterCollection" [searchText]="searchTerm"></app-matter-listing>
+      </div>
+    </div>
+  </div>
+</ng-container>

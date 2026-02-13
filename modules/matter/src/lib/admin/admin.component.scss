@@ -1,0 +1,134 @@
+.icon {
+  border-radius: 8px;
+  background: #E7F5FF;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #0D99FF;
+}
+.title {
+  color: #041325;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.description {
+  color: #121B26;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.btn {
+  border-radius: 6px;
+  background: #0D99FF;
+  display: flex;
+  gap: 2px;
+  height: 32px;
+  padding: 8px;
+  color: #FFF;
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.no-data {
+  .title {
+    height: 25vh;
+    width: 90vw;
+    font-size: 28px;
+    font-weight: 600;
+  }
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-left: 44px;
+}
+
+.tabs {
+  display: inline-flex;
+  height: 36px;
+  padding: 8px 4px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid #E1E3E5;
+  background: #FFF;
+}
+
+.tab {
+  display: flex;
+  padding: 4px 8px;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  background: #FFF;
+  cursor: pointer;
+  color: #2E4360;
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 400;
+  &:disabled {
+    background-color: #f5f5f5;
+    color: #a1a1a1;
+    cursor: not-allowed;
+  }
+}
+
+.tab-count {
+  border-radius: 6px;
+  border-radius: 10px;
+  background: #EFF0F1;
+  display: flex;
+  padding: 0px 6px;
+  align-items: center;
+  gap: 4px;
+  color: #2E4360;
+  font-family: Inter;
+  font-size: 10px;
+  font-weight: 500;
+  &.active {
+    background: #FFF;
+    color: #0D99FF;
+  }
+}
+
+.tab.active {
+  border-radius: 6px;
+  background: #0D99FF;
+  color: #FFF;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltip-text {
+  visibility: hidden;
+  width: 620px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 5px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 51%;
+  opacity: 0;
+  font-size: 14px;
+  font-family: 'Inter';
+  transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}

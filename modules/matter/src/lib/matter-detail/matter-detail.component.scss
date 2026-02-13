@@ -1,0 +1,119 @@
+@import './base';
+@import 'src/assets/scss/design-system';
+
+.matterDetailWrapper {
+  @include experimental-value(min-height, calc(100vh - 51px));
+
+  .asidePanel {
+    flex-basis: 325px;
+  }
+}
+
+
+
+.customFonts{
+  font-family: 'Inter', sans-serif;
+
+}
+
+
+.iconWrapper{
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+
+.iconWrapper svg{
+  cursor: pointer;
+}
+
+.hello {
+  white-space: nowrap; 
+  overflow: hidden;    
+  text-overflow: ellipsis; 
+  max-width: 200px;
+  display: block;
+}
+
+td:nth-child(2),
+td:nth-child(3),
+td:nth-child(4)
+{
+  width: 300px;
+}
+
+td:first-child{
+  width: calc(100% - 1000px);
+}
+
+
+::ng-deep .mat-mdc-icon-button {
+  --mdc-icon-button-icon-size:16px !important;
+}
+
+.tooltip {
+  position: relative;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 100%;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 10px;
+  z-index: 99;
+  position: absolute;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+
+.matterTable{
+  border-collapse: collapse;
+  white-space: nowrap;
+  table-layout: auto;
+}
+
+
+::ng-deep .mat-mdc-paginator-container{
+  flex-wrap: unset !important;
+}
+
+.docket-link-wrap {
+        word-break: break-all;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        display: inline-block;
+        max-width: 100%;
+    }
+
+
+@media(max-width:1280){
+  .matterDetailsWrapper{
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+
+@media(max-width:991px){
+  td:nth-child(2),
+td:nth-child(3),
+td:nth-child(4)
+{
+  width: auto;
+}
+
+td:first-child{
+  width:  auto;
+}
+
+.matterDetailsWrapper{
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+}

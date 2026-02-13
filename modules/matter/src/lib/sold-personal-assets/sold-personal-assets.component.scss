@@ -1,0 +1,841 @@
+.sold-personal-asset {
+  input[type='checkbox'] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background-color: #fff;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+  
+  input[type='checkbox']:checked {
+    background-color: #0d99ff;
+    border-color: #0d99ff;
+  }
+  
+  input[type='checkbox']:checked::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 11px;
+    height: 9px;
+    background-color: white;
+    clip-path: polygon(0% 20%, 20% 60%, 100% 0%, 80% 40%, 0% 100%);
+    transform: rotate(-15deg);
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    height: 52px;
+    padding: 10px 24px;
+    align-items: center;
+    border-radius: 20px 20px 0px 0px;
+    border-bottom: 1px solid #e1e3e5;
+    background: #eff0f1;
+  }
+  
+  .header h1 {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  .header button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  
+  ::ng-deep .mat-mdc-dialog-surface {
+    border-radius: 15px !important;
+    overflow: hidden !important;
+  }
+  
+  .user-interview {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 40px 0 8px 0;
+  }
+  
+  .mid-section {
+    max-width: 1350px;
+    margin: 0 auto;
+    height: 100vh;
+  }
+  
+  .form-container {
+    border-radius: 20px;
+    border: 1px solid #cdd0d3;
+    padding: 24px 40px 40px 40px;
+    height: calc(100vh - 235px); /* Adjust the height based on screen size */
+    overflow-y: auto; /* Ensure scroll appears when content exceeds the height */
+  }
+  
+  .footer {
+    display: flex;
+    margin-top: 40px;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-right: 20px;
+  }
+  
+  .footer__button {
+    display: flex;
+    height: 36px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px;
+    text-transform: capitalize;
+  }
+  
+  .footer__button--save {
+    background: #0d99ff;
+    color: #fff;
+    border: none;
+    &:disabled {
+      background-color: #cccccc;
+      color: #666666;
+      border: 1px solid #aaaaaa;
+      cursor: not-allowed;
+    }
+  }
+  
+  .footer__button--cancel {
+    background: #fff;
+    color: #121b26;
+    border: 1px solid #cdd0d3;
+  }
+  
+  .fiduciary-statement {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  .label-text {
+    color: #121B26;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+  
+  textarea {
+    border-radius: 8px;
+    border: 1px solid #cdd0d3;
+    background: #fff;
+    padding: 6px 12px;
+    width: 800px;
+    height: 60px;
+    margin: 8px 0 0 26px;
+    outline: none;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  
+  textarea:disabled,
+  input:disabled {
+    background-color: #f0f0f0;
+  }
+  
+  .consent-text {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 24px;
+  }
+  
+  .selected-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  
+  .selected-item {
+    display: flex;
+    align-items: center;
+    background-color: #e0e0e0;
+    border-radius: 16px;
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+  
+  .remove-icon {
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 4px;
+  }
+  
+  .fieldWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  
+  .chipWrapper {
+    border-radius: var(--Border-Radius-Small, 6px);
+    background: var(--Colors-Greyscale-300, #e1e3e5);
+    display: flex;
+    padding: 4px 4px 4px var(--Border-Radius-Medium, 8px);
+    align-items: center;
+    gap: 4px;
+    color: var(--Colors-Typography-Main, #121b26);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px; /* 166.667% */
+    text-transform: capitalize;
+  }
+  
+  .crossIconWrapper {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    cursor: pointer;
+  }
+  
+  .example-additional-selection {
+    font-size: 14px;
+    color: #68717c;
+  }
+  
+  .distribution-container {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+  
+  .distribution-heading {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  .sale-label {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  
+  .property-label {
+    border-radius: 8px;
+    border: 1px solid #b4dfff;
+    background: #f1f9ff;
+    width: 579px;
+    padding: 12px 18px;
+    align-items: center;
+    margin-right: 16px;
+    color: #2e4360;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+  }
+  
+  .error-message {
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  
+  .error-border {
+    border: 1px solid red !important;
+    border-radius: 8px !important;
+  }
+  
+  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: unset !important;
+    border: 1px solid #cdd0d3 !important;
+    margin-top: 2px !important;
+    border-radius: 6px !important;
+  }
+  
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    flex: auto;
+    margin-top: 20px !important;
+    height: 45px !important;
+  }
+  
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: white !important;
+  }
+  
+  /* my-component.styles.scss */
+  
+  ::ng-deep .mdc-text-field--filled {
+    --mdc-filled-text-field-active-indicator-height: 0px !important;
+    --mdc-filled-text-field-focus-active-indicator-height: 0px !important;
+    --mdc-filled-text-field-container-shape: 4px;
+    border-top-left-radius: var(--mdc-filled-text-field-container-shape);
+    border-top-right-radius: var(--mdc-filled-text-field-container-shape);
+    // border-bottom-right-radius: 0;
+    // border-bottom-left-radius: 0;
+  }
+  
+  ::ng-deep
+    .mat-mdc-form-field-type-mat-select.mat-form-field-appearance-fill
+    .mat-mdc-floating-label {
+    font-size: 14px !important;
+  }
+  
+  //  ::ng-deep  .mat-mdc-text-field-wrapper .mat-mdc-form-field-infix .mat-mdc-floating-label {
+  //     top: 15px !important;
+  // }
+  
+  ::ng-deep .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
+  .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+    background: #0d99ff;
+    border-radius: 5px;
+  }
+  
+  ::ng-deep
+    .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+      .mdc-text-field--textarea
+    )
+    .mat-mdc-form-field-infix {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+  
+  ::ng-deep .mat-pseudo-checkbox {
+    border-radius: 5px !important;
+  }
+  
+  ::ng-deep .mat-mdc-chip {
+    margin-right: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  
+  ::ng-deep .mdc-evolution-chip__text-label {
+    font-size: 12px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  ::ng-deep .mdc-list-item__primary-text {
+    color: var(--Text-Main, #121b26) !important;
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 16px !important;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 150% */
+  }
+  
+  ::ng-deep .mat-mdc-option:focus.mdc-list-item,
+  .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+    border-radius: 10px !important;
+    background: var(--Border-Border-2, #e1e3e5) !important;
+  }
+  
+  ::ng-deep .mat-mdc-option:focus.mdc-list-item:hover {
+    border-radius: 10px !important;
+  }
+  
+  ::ng-deep .mat-mdc-option {
+    margin: 10px !important;
+  }
+  ::ng-deep .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+    background-color: var(--mat-option-hover-state-layer-color);
+    border-radius: 10px !important;
+  }
+  
+  ::ng-deep .mdc-list-item--selected {
+    background: var(--Colors-Primary-50, #f1f9ff) !important;
+    border-radius: 10px !important;
+  }
+  
+  ::ng-deep .matMultiSelectOutline .mat-mdc-text-field-wrapper:focus {
+    border: 2px solid var(--Colors-Primary-Main, #0d99ff) !important;
+    border-radius: 4px !important;
+  }
+  ::ng-deep .mat-form-field-appearance-outline.mat-form-field-disabled,
+  ::ng-deep .mat-form-field-outline {
+    opacity: 0 !important;
+  }
+  
+  ::ng-deep div.mat-mdc-select-panel {
+    border-radius: var(--Border-Radius-Medium, 8px) !important;
+    border: 1px solid var(--Border-Border-2, #e1e3e5) !important;
+    background: var(--Colors-Background-White, #fff) !important;
+  
+    /* Shadow/Small */
+    box-shadow: 0px 4px 8px 0px rgba(205, 208, 211, 0.2) !important;
+  }
+  
+  ::ng-deep
+    .mdc-text-field--outlined:not(
+      .mdc-text-field--disabled
+    ).mdc-text-field--focused
+    .mdc-notched-outline__leading,
+  ::ng-deep
+    .mdc-text-field--outlined:not(
+      .mdc-text-field--disabled
+    ).mdc-text-field--focused
+    .mdc-notched-outline__notch,
+  ::ng-deep
+    .mdc-text-field--outlined:not(
+      .mdc-text-field--disabled
+    ).mdc-text-field--focused
+    .mdc-notched-outline__trailing {
+    border-color: #0d99ff !important;
+    border-width: 2px !important;
+  }
+  
+  ::ng-deep
+    .mdc-text-field--outlined:not(
+      .mdc-text-field--disabled
+    ).mdc-text-field--focused
+    .mdc-notched-outline__notch {
+    border-left: none !important;
+    border-right: none !important;
+  }
+  
+  ::ng-deep .mat-mdc-form-field-focus-overlay {
+    background-color: #fff !important;
+  }
+  
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 44px !important;
+  }
+  
+  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    &:hover {
+      border-color: #0d99ff !important;
+    }
+  }
+  
+  .remove-wrapper {
+    height: 300px;
+  }
+  
+  .remove-header {
+    border-bottom: 1px solid #E1E3E5;
+    background: #EFF0F1;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 24px;
+    align-items: center;
+    border-radius: 16px 16px 0 0;
+    position: absolute;
+    width: 100%;
+    height: 52px;
+    z-index: 9999;
+  }
+  
+  .header__title {
+    color: #121B26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+  
+  .dialog-body {
+    position: relative;
+    top: 52px;
+    padding: 20px 24px;
+  }
+  
+  .description {
+    font-size: 16px;
+    font-weight: 400;
+    font-family: "Inter", sans-serif;
+    color: #111827;
+  }
+  
+  .remove-footer {
+    display: flex;
+    padding: 14px 24px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    border-radius: 0 0 16px 16px;
+    border: 1px solid #E1E3E5;
+    background: #FFF;
+    position: absolute;
+    width: 100%;
+    height: 64px;
+    z-index: 9999;
+    bottom: 0;
+  }
+    
+  .remove-footer__button {
+    display: flex;
+    height: 36px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px;
+    text-transform: capitalize;
+  }
+    
+  .remove-footer__button--save {
+    background: #0D99FF;
+    color: #FFF;
+    border: none;
+    &:disabled {
+      background-color: #cccccc;
+      color: #666666;
+      border: 1px solid #aaaaaa;
+      cursor: not-allowed;
+    }
+  }
+  
+  .remove-footer__button--cancel {
+    background: #FFF;
+    color: #121B26;
+    border: 1px solid #CDD0D3;
+  }
+  
+  .saleForm-label {
+    display: flex;
+    color: #121B26;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+  
+  .saleForm-input {
+    border-radius: 8px;
+    border: 1px solid #CDD0D3;
+    background: #FFF;
+    display: flex;
+    height: 44px;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    outline: none;
+    width: 280px;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  
+  .saleForm-input:hover:not(:disabled),
+  .prepend:hover + .saleForm-input,
+  .saleForm-input:hover:not(:disabled) + .prepend {
+    border-color: #0D99FF; /* Change border color on hover */
+  }
+  
+  .prepend:hover {
+    border-color: #0D99FF; /* Change border color on hover */
+    border-right-color: #0D99FF; /* Change right border color on hover */
+  }
+  
+  .sale-location-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .saleForm-input::placeholder {
+    color: #6D7B90;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  
+  .item-info {
+    color: #121B26;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .prepend {
+    width: 50px;
+    height: 44px;
+    border-radius: 6px 0px 0px 6px;
+    border: 1px solid #CDD0D3;
+    background: #E1E3E5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    color: #121B26;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .success-container {
+    background-color: #D5D9DF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  .success-message {
+    width: 534px;
+    height: 446px;
+    padding: 56px;
+    border-radius: 16px;
+    border: 1px solid #CDD0D3;
+    background-color: #FFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .completed-text {
+    color: #121B26;
+    font-family: Inter;
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 32px;
+  }
+  
+  .description {
+    color: #121B26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 400;
+    margin-top: 16px;
+    text-align: center;
+  }
+  
+  .close-btn {
+    border-radius: 8px;
+      border: 1px solid #CDD0D3;
+      background: #FFF;
+      display: flex;
+      height: 36px;
+      padding: 8px 12px;
+      justify-content: center;
+      align-items: center;
+      color: #121B26;
+      font-family: Inter;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 56px;
+  }
+  
+  .sale-info {
+    border-radius: 6px;
+    background: #FFF7E7;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    gap: 4px;
+    color: #2E4360;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+  }
+  
+  .sale-record {
+    color: #121B26;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+  }
+  
+  .add-sale-btn {
+    color: #0D99FF;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 600;
+    padding-left: 8px;
+    padding-right: 20px;
+  }
+  
+  ::ng-deep .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
+    // padding-top: 8px !important;
+  }
+  
+  ::ng-deep .mat-mdc-form-field-icon-suffix {
+    bottom: 3px !important;
+  }
+  
+  ::ng-deep .mat-mdc-text-field-wrapper .mat-mdc-form-field-infix .mat-mdc-floating-label {
+    top: 20px !important;
+  }
+  
+  // Specific styles for the date picker component
+  ::ng-deep .mat-mdc-form-field.date-picker-field .mat-mdc-text-field-wrapper {
+    width: 280px !important;
+  }
+  
+  ::ng-deep .mat-mdc-text-field-wrapper .mat-mdc-form-field-infix .mat-mdc-floating-label {
+    color: #6D7B90;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  
+  // Specific styles for the second date picker
+  ::ng-deep .date-picker-2 .mat-mdc-text-field-wrapper {
+    width: 200px !important;
+  }
+  
+  ::ng-deep .date-picker-2 .mat-mdc-text-field-wrapper {
+    margin-top: 0px !important;
+    padding-left: 0px !important;  
+  }
+  
+  ::ng-deep .date-picker-2 .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(.mdc-text-field--textarea) .mat-mdc-form-field-infix {
+    padding-top: 0px !important;
+  }
+  
+  ::ng-deep .date-picker-2 .mdc-text-field--no-label:not(.mdc-text-field--textarea) .mat-mdc-form-field-input-control.mdc-text-field__input, .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+    height: 44px !important;
+    &:disabled {
+      border: 1px solid #CDD0D3;
+    }
+  }
+  
+  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input {
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+  
+  .sale-location-form {
+    border-radius: 20px;
+    border: 1px solid #cdd0d3;
+    padding: 24px 40px 40px 40px;
+  }
+  
+  .sale-form-container {
+    max-height: calc(100vh - 235px);
+    overflow-y: auto;
+    padding-right: 20px; /* Add padding to the right side */
+    > div {
+      margin-top: 40px;
+  
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+  }
+  
+  .new-form-container {
+    max-height: calc(100vh - 235px);
+    overflow-y: auto;
+    padding-right: 20px;
+  }
+  
+  .new-form-wrapper {
+    border-radius: 20px;
+    border: 1px solid #cdd0d3;
+    padding: 24px 40px;
+  }
+
+  .time-icon {
+    position: absolute;
+    right: 12px;
+    bottom: 13px;
+  }
+
+  ::ng-deep .sold-vehicle .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: unset !important;
+    border: 1px solid #cdd0d3 !important;
+    margin-top: 2px !important;
+    border-radius: 6px !important;
+  }
+}
+
+::ng-deep .mat-mdc-option:focus.mdc-list-item,
+  .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+    border-radius: 10px !important;
+    background: var(--Border-Border-2, #e1e3e5) !important;
+  }
+
+  ::ng-deep .mat-mdc-option:focus.mdc-list-item:hover {
+    border-radius: 10px !important;
+  }
+
+  ::ng-deep .mat-mdc-option {
+    margin: 10px !important;
+  }
+
+  ::ng-deep .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+    background-color: var(--mat-option-hover-state-layer-color);
+    border-radius: 10px !important;
+  }
+
+  ::ng-deep .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
+  .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+    background: #0d99ff;
+    border-radius: 5px;
+  }
+
+  ::ng-deep .mat-pseudo-checkbox {
+    border-radius: 5px !important;
+  }
+
+  ::ng-deep .mdc-list-item__primary-text {
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 16px !important;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 150% */
+  }
+
+  ::ng-deep .mdc-list-item--selected {
+    background: var(--Colors-Primary-50, #f1f9ff) !important;
+    border-radius: 10px !important;
+  }
+
+  ::ng-deep .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text {
+    color: #121b26 !important;
+  }
+
+::ng-deep .timepicker-overlay {
+  z-index: 10000 !important;
+}
+
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 16px !important;
+}

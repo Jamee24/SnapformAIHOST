@@ -1,0 +1,18 @@
+<div class="flex gap-2 userCard">
+  <ng-container *ngIf="hasAvatar">
+    <app-avtar [color]="'purple'" [name]="name"></app-avtar>
+  </ng-container>
+  <div class="flex-auto">
+    <div class="text-gray-900 text-base font-semibold leading-normal mb-1 customFonts">{{name}}</div>
+    <div class="text-slate-700 text-xs font-normal leading-tight customFonts">{{email}}</div>
+  </div>
+  <div *ngIf="hasEdit">
+    <a href="javascript:void(0);" class="hover:text-primary-400 transition-all customFonts" (click)="edit();">
+        <span _ngcontent-ng-c1925645983="" aria-hidden="true" ng-reflect-name="edit-pen" ng-reflect-height="h-4" ng-reflect-width="w-4" role="icon" class="h-4 w-4 i-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width:20px" width="100%" height="100%" viewBox="0 0 21 20" fill="none" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                <path d="M12.0655 17.0358H18.1094M9.79339 5.00071L14.3369 8.48998M11.2594 3.16233C11.9058 2.38982 13.0677 2.27655 13.8562 2.90978C13.8998 2.94413 15.3006 4.03232 15.3006 4.03232C16.1669 4.55599 16.436 5.66925 15.9005 6.51882C15.8721 6.56432 7.95266 16.4704 7.95266 16.4704C7.68919 16.7991 7.28924 16.9931 6.8618 16.9978L3.82898 17.0358L3.14565 14.1436C3.04993 13.7369 3.14565 13.3098 3.40913 12.9811L11.2594 3.16233Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+        </span>
+    </a>
+  </div>
+</div>

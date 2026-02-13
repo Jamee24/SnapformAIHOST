@@ -1,0 +1,480 @@
+<ng-container *ngIf="!data.mode">
+  <div class="wrapper sold-personal-asset">
+    <div class="header">
+      <h1>Sold Personal Asset</h1>
+      <button (click)="onCancel()">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M6 6L18 18"
+            stroke="#68717C"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M18 6L6 18"
+            stroke="#68717C"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+    <div class="mid-section">
+      <h3 class="user-interview">The User Interview</h3>
+      <div class="form-container">
+        <form [formGroup]="soldPersonalAssetForm">
+          <p class="fiduciary-statement">The fiduciary further states that:</p>
+          <label class="label-text">
+            <input type="checkbox" formControlName="beforeExpirationSale" />
+            The sale is before the expiration of the time within which the
+            surviving spouse may elect to take at the appraised value and
+          </label>
+          <label class="label-text">
+            <input
+              type="checkbox"
+              formControlName="spouseConsentToSale"
+              (change)="onCheckboxChange('spouseConsentToSale', 'spouseDoesNotConsentToSale')"
+            />
+            the surviving spouse consents to such sale or waives notice thereof
+          </label>
+          <label class="label-text">
+            <input
+              type="checkbox"
+              formControlName="spouseDoesNotConsentToSale"
+              (change)="onCheckboxChange('spouseDoesNotConsentToSale', 'spouseConsentToSale')"
+            />
+            the surviving spouse does not consent to such sale,
+          </label>
+          <label class="label-text">
+            <input type="checkbox" formControlName="propertyNotPerishable" />
+            the property is not perishable and the surviving spouse is entitled to
+            notice of the sale as provided by law
+          </label>
+          <label class="label-text">
+            <input type="checkbox" formControlName="anySpecialAllegation" />
+            Include any special allegations or information
+          </label>
+          <textarea
+            *ngIf="soldPersonalAssetForm.get('anySpecialAllegation')?.value"
+            formControlName="specialAllegationText"
+            placeholder="Enter Your Response"
+            [ngClass]="{'error-border': soldPersonalAssetForm.get('specialAllegationText')?.touched && soldPersonalAssetForm.get('specialAllegationText')?.invalid}"
+          ></textarea>
+          <div class="relative">
+            <div *ngIf="soldPersonalAssetForm.get('specialAllegationText')?.touched && soldPersonalAssetForm.get('specialAllegationText')?.errors?.['required'] && soldPersonalAssetForm.get('anySpecialAllegation')?.value" class="error-message">
+              <span style="margin-left: 30px">*required</span>
+            </div>
+          </div>
+          <p class="consent-text">
+            Beneficiary for Consent to Sale and Waiver of Notice
+          </p>
+          <label for="beneficiary" class="label-text" style="font-size: 12px">Select Beneficiary<sup class="text-alert-400" style="left:-7px">*</sup></label>
+          <div style="position: relative;">
+            <mat-form-field style="width:65% !important" class="w-full matMultiSelectOutline" [ngClass]="{'error-border': soldPersonalAssetForm.get('beneficiaries')?.invalid && soldPersonalAssetForm.get('beneficiaries')?.touched}">
+              <mat-select
+                style="font-size: 14px"
+                formControlName="beneficiaries"
+                multiple
+                placeholder="Select beneficiary"
+              >
+                <mat-select-trigger>
+                  <div class="fieldWrapper customField">
+                    <span
+                      *ngFor="
+                        let val of soldPersonalAssetForm
+                          .get('beneficiaries')
+                          ?.value.slice(0, 3)
+                      "
+                      class="chipWrapper"
+                    >
+                      {{ getBeneficiaryDisplay(val) }}
+                      <button class="crossIconWrapper" (click)="deselectItem(val)">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                        >
+                          <path
+                            d="M4 4L12 12"
+                            stroke="#68717C"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <path
+                            d="M12 4L4 12"
+                            stroke="#68717C"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </span>
+                    <span
+                      *ngIf="
+                        (soldPersonalAssetForm.get('beneficiaries')?.value.length || 0) > 3
+                      "
+                      class="example-additional-selection text-sm"
+                    >
+                      +{{
+                        (soldPersonalAssetForm.get('beneficiaries')?.value.length || 0) - 3
+                      }}
+                      {{
+                        (soldPersonalAssetForm.get('beneficiaries')?.value.length || 0) ===
+                        4
+                          ? 'other'
+                          : 'others'
+                      }}
+                    </span>
+                  </div>
+                </mat-select-trigger>
+                <mat-option
+                  style="font-size: 14px"
+                  *ngFor="let option of beneficiaryOptions"
+                  [value]="option.value"
+                >
+                  <mat-pseudo-checkbox
+                    [ngClass]="{
+                      'mat-pseudo-checkbox-checked': soldPersonalAssetForm
+                        .get('beneficiaries')
+                        ?.value.includes(option.value)
+                    }"
+                  ></mat-pseudo-checkbox>
+                  {{ option.display }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <div *ngIf="soldPersonalAssetForm.get('beneficiaries')?.invalid && soldPersonalAssetForm.get('beneficiaries')?.touched" class="error-message !bottom-[-18px]">
+              <span>
+                *required
+              </span>
+            </div>
+          </div>
+          <hr class="my-8" />
+          <h3 class="distribution-heading">Distribution</h3>
+          <div *ngFor="let property of data.selectedPersonalAssets.personalProperty; let i = index" class="distribution-container">
+            <div class="flex flex-col">
+              <label class="sale-label">Asset</label>
+              <span class="property-label">
+                Personal Property<span class="mx-1 font-bold">: </span>
+                {{ property.propertyName }}
+              </span>
+            </div>
+            <app-dropdown
+              [options]="['Public', 'Private', 'Public or Private']"
+              placeholder="Select"
+              label="Select Sale Method"
+              (valueSelected)="selectedSaleMethod($event, i)"
+              [required]="true"
+              [prefillValue]="property.soldDistribution?.saleMethod || ''"
+              [position]="data.selectedPersonalAssets.personalProperty.length === 1 || i === data.selectedPersonalAssets.personalProperty.length - 1 ? 'top' : 'bottom'">
+            </app-dropdown>
+            <app-dropdown
+              [options]="['Fixed', 'Best', 'Fixed or Best']"
+              placeholder="Select"
+              label="Price"
+              (valueSelected)="selectedPrice($event, i)"
+              [required]="true"
+              [prefillValue]="property.soldDistribution?.price || ''"
+              [position]="data.selectedPersonalAssets.personalProperty.length === 1 || i === data.selectedPersonalAssets.personalProperty.length - 1 ? 'top' : 'bottom'">
+            </app-dropdown>
+            <app-dropdown
+              [options]="['Cash', 'Terms']"
+              placeholder="Select"
+              label="Payment"
+              (valueSelected)="selectedPayment($event, i)"
+              [required]="true"
+              [prefillValue]="property.soldDistribution?.payment || ''"
+              [position]="data.selectedPersonalAssets.personalProperty.length === 1 || i === data.selectedPersonalAssets.personalProperty.length - 1 ? 'top' : 'bottom'">
+            </app-dropdown>
+          </div>
+        </form>
+      </div>
+      <div class="footer">
+        <button
+          class="footer__button footer__button--cancel"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+        <button class="footer__button footer__button--save" [disabled]="soldPersonalAssetForm.invalid || submitted" (click)="onSubmit()">
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="data.mode === 'undo'">
+  <div class="sold-personal-asset">
+    <div class="remove-wrapper">
+      <div class="remove-header">
+          <div class="header__title">Confirmation</div>
+          <div class="cursor-pointer" (click)="onCancel()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 6L18 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M18 6L6 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+          </div>
+      </div>
+      <div class="dialog-body">
+        <p class="description">Are you sure you want to remove this from {{ this.data.selectedPersonalAssets.personalProperty[0].assetTransferringStatus === 'saleComplete' ? 'completed' : 'pending' }} and move to available assets?</p>
+      </div>
+      <div class="remove-footer">
+          <button class="remove-footer__button remove-footer__button--cancel" (click)="onCancel()">No, Cancel</button>
+          <button class="remove-footer__button remove-footer__button--save !bg-[#EA0F0B]" (click)="onSuccess()">Yes, Remove</button>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="data.mode === 'complete'">
+  <div class="sold-personal-asset">
+    <div class="header">
+      <h1>Sold Personal Asset</h1>
+      <button (click)="onCancel()">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M6 6L18 18"
+            stroke="#68717C"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M18 6L6 18"
+            stroke="#68717C"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <ng-container *ngIf="data.openingSurvey.decedentHeir.isMarried && !data.openingSurvey.decedentHeir.spouseDetails[0].isDeceased && !showSaleForms">
+    <div class="sold-personal-asset">
+      <div class="flex justify-center">
+        <div style="max-width: 1350px;">
+          <div class="flex items-end justify-between pb-6 pt-10">
+            <span class="sale-info">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.50384 10.4618C8.50384 10.7378 8.27984 10.9618 8.00384 10.9618C7.72784 10.9618 7.50384 10.7378 7.50384 10.4618V7.59584C7.50384 7.31984 7.72784 7.09584 8.00384 7.09584C8.27984 7.09584 8.50384 7.31984 8.50384 7.59584V10.4618ZM7.49984 5.52717C7.49984 5.25117 7.72384 5.02717 7.99984 5.02717C8.27584 5.02717 8.49984 5.25117 8.49984 5.52717C8.49984 5.80317 8.27584 6.0485 7.99984 6.0485C7.72384 6.0485 7.49984 5.84517 7.49984 5.56917V5.52717ZM7.99984 1.6665C4.50784 1.6665 1.6665 4.50717 1.6665 7.99984C1.6665 11.4918 4.50784 14.3332 7.99984 14.3332C11.4918 14.3332 14.3332 11.4918 14.3332 7.99984C14.3332 4.50717 11.4918 1.6665 7.99984 1.6665Z" fill="#FFAD0A"/>
+              </svg>
+              The date of notice of sale will be applicable for all items.
+            </span>
+            <div>
+              <span class="sale-record">Do you want to create another sale record?</span>
+              <button class="add-sale-btn" (click)="addNewPropertySaleLocation()">Create Another</button>
+            </div>
+          </div>
+          <div>
+            <form [formGroup]="saleForm">
+              <div formArrayName="propertySaleLocations" class="sale-form-container">
+                <div *ngFor="let saleLocation of propertySaleLocations.controls; let i = index" [formGroupName]="i" [ngClass]="{'mt-[40px]': i !== 0}">
+                  <div class="flex justify-between mb-2">
+                    <p class="fiduciary-statement">
+                      The sale {{ i === 0 ? '' : '#' + (i + 1) }} will be held on
+                    </p>
+                    <button *ngIf="propertySaleLocations.length > 1" type="button" class="remove-sale-btn" (click)="removePropertySaleLocation(i)">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M11.4519 2.08008H8.1561C7.37675 2.07804 6.69277 2.59986 6.49058 3.35375C6.48663 3.36847 6.48315 3.38332 6.48014 3.39826L6.19775 4.80194H3.18826C2.79062 4.80194 2.46826 5.1243 2.46826 5.52194C2.46826 5.91959 2.79062 6.24194 3.18826 6.24194H16.4119C16.8095 6.24194 17.1319 5.91959 17.1319 5.52194C17.1319 5.1243 16.8095 4.80194 16.4119 4.80194H13.4073L13.1219 3.39695C13.119 3.3826 13.1156 3.36834 13.1119 3.3542C12.9107 2.60226 12.2289 2.08008 11.4519 2.08008ZM11.9379 4.80194L11.7165 3.71176C11.6793 3.59826 11.5727 3.52008 11.4519 3.52008H8.15504H8.15257V3.52008C8.03027 3.51966 7.92349 3.59773 7.88596 3.71158L7.6666 4.80194H11.9379ZM4.21469 7.31952C4.61128 7.29054 4.95627 7.58855 4.98525 7.98514L5.47481 14.6856L5.47482 14.6857C5.54856 15.6965 6.39044 16.4791 7.403 16.4791H12.1974C13.2108 16.4791 14.0519 15.6965 14.1256 14.6865L14.1256 14.6864L14.6152 7.98515C14.6441 7.58856 14.9891 7.29055 15.3857 7.31952C15.7823 7.34849 16.0803 7.69347 16.0513 8.09006L15.5618 14.7913L15.5618 14.7914C15.4332 16.5536 13.9658 17.9191 12.1974 17.9191H7.403C5.63545 17.9191 4.1673 16.5536 4.03864 14.7906L4.03864 14.7905L3.54907 8.09007C3.5201 7.69349 3.81811 7.3485 4.21469 7.31952Z" fill="#EA0F0B"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="sale-location-form">
+                    <div class="flex gap-5">
+                      <label>
+                        <span class="saleForm-label">Select Date</span>
+                        <mat-form-field class="date-picker-field date-picker-1">
+                          <input matInput [matDatepicker]="datePicker1" placeholder="Select Date" formControlName="date" (change)="checkAndResetSaleForms()" readonly (click)="datePicker1.open()" class="cursor-pointer">
+                          <mat-datepicker-toggle matIconSuffix [for]="datePicker1" (click)="$event.stopPropagation(); datePicker1.open()"></mat-datepicker-toggle>
+                          <mat-datepicker #datePicker1></mat-datepicker>
+                        </mat-form-field>
+                      </label>
+                      <label>
+                        <span class="saleForm-label">Select Time</span>
+                        <div class="relative">
+                          <span class="time-icon">
+                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <g clip-path="url(#clip0_13313_323454)">
+                                  <path d="M10.0003 18.3337C14.6027 18.3337 18.3337 14.6027 18.3337 10.0003C18.3337 5.39795 14.6027 1.66699 10.0003 1.66699C5.39795 1.66699 1.66699 5.39795 1.66699 10.0003C1.66699 14.6027 4.50833 18.3337 8.00033 18.3337Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                  <path d="M10 5V10L13.3333 11.6667" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                  </g>
+                                  <defs>
+                                  <clipPath id="clip0_13313_323454">
+                                  <rect width="20" height="20" fill="white"/>
+                                  </clipPath>
+                                  </defs>
+                              </svg>
+                          </span>
+                          <input [ngxTimepicker]="timePicker" placeholder="Select Time" formControlName="time" class="saleForm-input"/>
+                        </div>
+                        <ngx-material-timepicker #timePicker></ngx-material-timepicker>
+                      </label>
+                    </div>
+                    <p class="fiduciary-statement mt-6">Sale Location</p>
+                    <div class="sale-location-container">
+                      <label>
+                        <span class="saleForm-label">Street Address</span>
+                        <input type="text" formControlName="streetAddress" class="saleForm-input !w-[580px]" placeholder="Enter Street Address" />
+                      </label>
+                      <label>
+                        <span class="saleForm-label">City</span>
+                        <input type="text" formControlName="city" class="saleForm-input" placeholder="Enter City" />
+                      </label>
+                      <label>
+                        <span class="saleForm-label">State</span>
+                        <app-searchable-dropdown
+                          class="inline-block w-[280px] h-11"
+                          [items]="states"
+                          [displayKey]="'name'"
+                          [valueKey]="'value'"
+                          [placeholder]="'Select State'"
+                          [position]="'bottom'"
+                          [isSelected]="saleLocation.get('state')?.value || 'OH'"
+                          (valueSelected)="onStateSelect($event, i)"
+                        ></app-searchable-dropdown>
+                      </label>
+                      <label class="!-mt-3">
+                        <span class="saleForm-label">Zip Code</span>
+                        <input type="text" appNumeric maxlength="6" formControlName="zipCode" class="saleForm-input" placeholder="Enter Zip Code" [ngClass]="{'error-border': (saleLocation.get('zipCode')?.hasError('minlength')) && saleLocation.get('zipCode')?.touched}" />
+                        <div *ngIf="saleLocation.get('zipCode')?.invalid && saleLocation.get('zipCode')?.touched" class="error-message text-red-500 text-xs mt-1">
+                          <div *ngIf="saleLocation.get('zipCode')?.hasError('minlength')">Zipcode must be 5 characters long.</div>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="footer pr-5">
+            <button class="footer__button footer__button--cancel" (click)="onCancel()">Cancel</button>
+            <button class="footer__button footer__button--save" (click)="onSaveAndClose()">Save & Close</button>
+            <button class="footer__button footer__button--save" (click)="onSaveAndContinue()">Save & Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="showSaleForms || !(data.openingSurvey.decedentHeir.isMarried && !data.openingSurvey.decedentHeir.spouseDetails[0].isDeceased)">
+    <div class="sold-personal-asset">
+      <div class="mid-section pt-10">
+        <div class="new-form-container">
+          <div class="mb-8" *ngFor="let property of data.selectedPersonalAssets.personalProperty; let i = index">
+            <h3 class="item-info mb-4">
+                Personal Property<span class="mx-1 font-bold">: </span>
+                {{ property.propertyName }}
+            </h3>
+            <div class="new-form-wrapper">
+              <form [formGroup]="getSaleFormGroup(i)" class="flex mt-2" [ngClass]="data.openingSurvey.decedentHeir.isMarried ? 'gap-16': 'gap-4'">
+                <div class="flex flex-col">
+                  <label class="flex items-center gap-2" *ngIf="data.openingSurvey.decedentHeir.isMarried">
+                    <input type="checkbox" formControlName="soldAsDescribed" (change)="onSoldAsDescribedChange($event, i)" [disabled]="!hasValidDate()" />
+                    <p class="fiduciary-statement">Sold as described in the Notice of Sale (Form 9.2)</p>
+                  </label>
+                  <div class="flex gap-5 ml-7" *ngIf="data.openingSurvey.decedentHeir.isMarried">
+                    <label class="relative">
+                      <span class="saleForm-label">Select Date<span class="text-alert-400" *ngIf="hasValidDate() && getSaleFormGroup(i).get('soldAsDescribed')?.value">*</span></span>
+                      <mat-form-field class="date-picker-field date-picker-2" [ngClass]="{'error-border': getSaleFormGroup(i).get('date')?.touched && getSaleFormGroup(i).get('date')?.invalid}">
+                        <input matInput [matDatepicker]="datePicker2" placeholder="Select Date" formControlName="date" class="saleForm-input cursor-pointer" [disabled]="!getSaleFormGroup(i).get('soldAsDescribed')?.value || !hasValidDate()" readonly (click)="datePicker2.open()">
+                        <mat-datepicker-toggle matIconSuffix [for]="datePicker2" (click)="$event.stopPropagation(); datePicker2.open()"></mat-datepicker-toggle>
+                        <mat-datepicker #datePicker2></mat-datepicker>
+                      </mat-form-field>
+                      <div *ngIf="getSaleFormGroup(i).get('date')?.touched && getSaleFormGroup(i).get('date')?.invalid" class="error-message">
+                        <span>*required</span>
+                      </div>
+                    </label>
+                    <label class="relative">
+                      <span class="saleForm-label">Select Time<span class="text-alert-400" *ngIf="hasValidDate() && getSaleFormGroup(i).get('soldAsDescribed')?.value">*</span></span>
+                      <div class="relative">
+                        <span class="time-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_13313_323454)">
+                                <path d="M10.0003 18.3337C14.6027 18.3337 18.3337 14.6027 18.3337 10.0003C18.3337 5.39795 14.6027 1.66699 10.0003 1.66699C5.39795 1.66699 1.66699 5.39795 1.66699 10.0003C1.66699 14.6027 4.50833 18.3337 8.00033 18.3337Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 5V10L13.3333 11.6667" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                                <defs>
+                                <clipPath id="clip0_13313_323454">
+                                <rect width="20" height="20" fill="white"/>
+                                </clipPath>
+                                </defs>
+                            </svg>
+                        </span>
+                        <input matInput [ngxTimepicker]="timePicker" placeholder="Select Time" formControlName="time" class="saleForm-input" [disabled]="!getSaleFormGroup(i).get('soldAsDescribed')?.value || !hasValidDate()" [ngClass]="{'error-border': getSaleFormGroup(i).get('time')?.touched && getSaleFormGroup(i).get('time')?.invalid}">
+                      </div>
+                      <ngx-material-timepicker #timePicker></ngx-material-timepicker>
+                      <div *ngIf="getSaleFormGroup(i).get('time')?.touched && getSaleFormGroup(i).get('time')?.invalid" class="error-message">
+                        <span>*required</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+                <div class="flex flex-col">
+                  <p class="fiduciary-statement">Add Purchaser Details</p>
+                  <div class="flex gap-6">
+                    <label class="relative">
+                      <span class="saleForm-label">Name<span class="text-alert-400" *ngIf="!hasValidDate() || !getSaleFormGroup(i).get('soldAsDescribed')?.value">*</span></span>
+                      <input type="text" formControlName="name" class="saleForm-input" [disabled]="data.openingSurvey.decedentHeir.isMarried && getSaleFormGroup(i).get('soldAsDescribed')?.value" placeholder="Enter Name" [ngClass]="{'error-border': getSaleFormGroup(i).get('name')?.touched && getSaleFormGroup(i).get('name')?.invalid}">
+                      <div *ngIf="getSaleFormGroup(i).get('name')?.touched && getSaleFormGroup(i).get('name')?.invalid" class="error-message">
+                        <span>*required</span>
+                      </div>
+                    </label>
+                    <label class="relative">
+                      <span class="saleForm-label">Price<span class="text-alert-400" *ngIf="!hasValidDate() || !getSaleFormGroup(i).get('soldAsDescribed')?.value">*</span></span>
+                      <div class="relative">
+                        <span class="prepend">US $</span>
+                        <input type="text" class="saleForm-input !pl-[62px]" formControlName="value" [disabled]="data.openingSurvey.decedentHeir.isMarried && getSaleFormGroup(i).get('soldAsDescribed')?.value" placeholder="Enter Price" (blur)="formatValue(i)" [ngClass]="{'error-border': getSaleFormGroup(i).get('value')?.touched && getSaleFormGroup(i).get('value')?.invalid}" (keypress)="restrictInput($event)">
+                        <div *ngIf="getSaleFormGroup(i).get('value')?.touched && getSaleFormGroup(i).get('value')?.invalid" class="error-message">
+                          <span>*required</span>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="footer" style="margin-top: 0;">
+          <button class="footer__button footer__button--cancel" (click)="onBack()">
+            {{ showSaleForms ? 'Back' : 'Cancel' }}
+          </button>
+          <button class="footer__button footer__button--save" [disabled]="saleForms.invalid" (click)="onSaveSaleForms()">Save</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</ng-container>
+
+<ng-container *ngIf="data.mode === 'success'">
+  <div class="sold-personal-asset">
+    <div class="success-container">
+      <div class="success-message">
+        <img src="assets/images/brand/survey_complete.gif" alt="">
+        <h3 class="completed-text">Form Completed!</h3>
+        <p class="description">Thank you! Your form has been completed successfully.</p>
+        <button class="close-btn" (click)="onCancel(true)">Close Window</button>
+      </div>
+    </div>
+  </div>
+</ng-container>

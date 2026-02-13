@@ -1,0 +1,125 @@
+{
+  "matterType": "Opening",
+  "matterName": "Toshiba10",
+  "matterId": "50",
+  "status": "",
+  "isArchive": false,
+  "attorneyId": "atr50",
+  "courtId": "Court_123",
+  "judgeId": "",
+  "client": {
+    "firstName": "Dipesh",
+    "lastName": "gaur",
+    "middleName": "",
+    "suffix": null,
+    "title": null,
+    "emailAddress": "testGaur@test.com",
+    "primaryPhoneNumber": "9876554433",
+    "streetAddress": "Street address",
+    "city": "Delhi",
+    "state": "UP",
+    "country": "India",
+    "zipCode": "223344"
+  },
+  "createdOn": "2023-08-31T17:49:17.1661045Z",
+  "uploadedOn": "2023-08-31T17:49:17.1661732Z",
+  "stage": "Opening",
+  "stageStatus": "Survey",
+  "openingSurvey": {
+    "documentKey": "matter_c6dae743cce54153b6a29b04bf74638d",
+    "decedentContactInformation": {
+      "prefix": "Mr",
+      "firstName": "testName",
+      "middleName": "testMiddle",
+      "lastName": "testLast",
+      "dateOfBirth": "2000-03-02T18:30:00Z",
+      "company": "testCompany",
+      "emails": [
+        {
+          "emailAddress": "test2@gmail.com",
+          "type": "Home",
+          "isPrimary": true
+        },
+        {
+          "emailAddress": "test3@gmail.com",
+          "type": "work",
+          "isPrimary": false
+        }
+      ],
+      "addresses": [
+        {
+          "streetAddress1": "test1",
+          "streetAddress2": null,
+          "state": "delhi",
+          "county": "India",
+          "zipCode": "110097",
+          "city": "Akshardham",
+          "addressType": "work",
+          "isPrimary": true
+        },
+        {
+          "streetAddress1": "test2",
+          "streetAddress2": null,
+          "state": "delhi",
+          "county": "India",
+          "zipCode": "110098",
+          "city": "Akshardham",
+          "addressType": "home",
+          "isPrimary": false
+        }
+      ],
+      "phoneNumbers": [
+        {
+          "phoneNumber": "972938923",
+          "type": "home",
+          "isPrimary": false
+        },
+        {
+          "phoneNumber": "9384923",
+          "type": "work",
+          "isPrimary": true
+        }
+      ]
+    },
+    "decedentInformation": {
+      "deathCertificateFilePath": null,
+      "filedBankruptcy": true,
+      "deniedABond": false,
+      "lowCreditScore": false,
+      "ssNumber": "8723923"
+    },
+    "decedentAssets": {
+      "anyPaidVehical": false,
+      "anyRealEstate": null,
+      "anyJointBankAccount": false,
+      "anyUncashedChecks": null,
+      "anyOwnBusiness": null,
+      "anyInvestments": false,
+      "anyLifeInsurancePolicies": true,
+      "anyValuableProperty": null,
+      "anyExpectedMoney": false
+    },
+    "decedentHeir": {
+      "isMarried": true,
+      "anyChildren": false,
+      "anyDeceasedChild": false,
+      "anyUncashedChecks": true,
+      "isBiologicalChildren": false
+    }
+  },
+  "caseNumber": null,
+  "county": null,
+  "courtName": null,
+  "dateOfDeath": null,
+  "inventorySurvey": {
+    "documentKey": null,
+    "contactInformation": null,
+    "additionalAsset": null,
+    "decedentDept": null,
+    "id": "f191685d5a7f4448aa50651b450cc71f",
+    "typeName": "inventorysurvey"
+  },
+  "tenantId": "90900",
+  "id": "c6dae743cce54153b6a29b04bf74638d",
+  "typeName": "matter"
+}

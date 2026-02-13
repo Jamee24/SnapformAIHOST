@@ -1,0 +1,81 @@
+<header id="header" class="flex px-6 border-b border-solid border-secondary-300 gap-9">
+  <div class="py-2 flex items-center">
+    <a href="javascript:void(0);" class="flex items-center" (click)="navigateToProbate()">
+      <img src="assets/images/brand/logo.png" class="w-25 h-6" alt="Snapform AI Logo">
+    </a>
+  </div>
+  <div class="flex-auto">
+    <app-tab-menu [tabItems]="tabItems" [tabTypeCase]="2" [tabType]="'navigation'"></app-tab-menu>
+  </div>
+
+  <div class="flex items-center relative">
+    <div class="flex items-center gap-4">
+      <a href="/help" target="_blank" rel="noopener noreferrer" class="w-[71px] h-8 flex items-center gap-1 rounded-full 
+         border border-[#0D99FF] bg-[#F1F9FF]
+         text-[#0D99FF] text-sm font-medium
+         pt-[6px] pb-[6px] pl-[6px] pr-[10px] hover:bg-[#E3F2FF] transition">
+
+        <span class="flex items-center justify-center w-4 h-4">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="9" stroke="#0D99FF" stroke-width="2" />
+            <path d="M10 14V12" stroke="#0D99FF" stroke-width="2" stroke-linecap="round" />
+            <path d="M8 8.5C8 7.12 9.12 6 10.5 6C11.88 6 13 7.12 13 8.5C13 9.88 11.88 11 10.5 11" stroke="#0D99FF"
+              stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+
+        Help
+      </a>
+
+
+
+      <button type="button" class="h-8 justify-start items-center gap-2 inline-flex relative text-left"
+        [matMenuTriggerFor]="menu">
+        <div
+          class="w-8 h-8 p-2.5 bg-sky-50 rounded-[100px] border border-sky-500 flex-col justify-center items-center gap-2.5 inline-flex">
+          <div class="text-center text-sky-500 text-xs font-medium capitalize leading-tight">
+            {{initialsSignal() || "NN"}}
+          </div>
+        </div>
+
+
+        <div class="text-gray-900 text-[14px] font-[500] capitalize leading-tight whitespace-nowrap text-family">
+          {{loggedInNameSignal()}}
+        </div>
+        <span _ngcontent-ng-c1274494909="" aria-hidden="true" ng-reflect-name="angle-down" ng-reflect-height="h-5"
+          ng-reflect-width="w-5" role="icon" class=" w-5 i-icon">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0.225 2.18184C0.073432 2.00813 0 1.79419 0 1.58117C0 1.3261 0.106248 1.07193 0.312496 0.891824C0.489064 0.737704 0.709376 0.663632 0.92656 0.666592L8.93596 0.666504V0.667864C9.13284 0.678552 9.32812 0.752464 9.48748 0.891824C9.86716 1.2237 9.90628 1.80059 9.575 2.18184L5.58908 6.75314C5.41564 6.95242 5.16404 7.06674 4.89996 7.06674C4.63596 7.06674 4.38436 6.95242 4.21092 6.75314L0.225 2.18184Z"
+              fill="#68717C" />
+          </svg>
+        </span>
+      </button>
+      <mat-menu #menu="matMenu" xPosition="before">
+        <!-- *ngIf="!isSSO" -->
+        <button type="button" (click)="myProfile()"
+          class="w-[180px] py-4 pl-4 flex items-center gap-[8px] font-sans  text-typo-900 text-sm font-medium  transition-all hover:bg-primary-50"><span
+            aria-hidden="true" ng-reflect-name="profileText" role="icon" class="h-5 w-5 i-icon">
+            <i-icon [name]="'myprofile'" class="w-[20px] h-[20px] text-inherit"></i-icon>
+          </span>
+          <span class="profileText">My Profile</span>
+        </button>
+        <button *ngIf="!isSSO" type="button" (click)="changePassword()"
+          class="w-[180px] py-4 pl-4 flex items-center gap-[8px] font-sans text-typo-900 text-sm font-medium border-t border-secondary-200 transition-all hover:bg-primary-50"><span
+            aria-hidden="true" ng-reflect-name="cpText" role="icon" class="h-5 w-5 i-icon">
+            <i-icon [name]="'changepassword'" class="w-[20px] h-[20px] text-inherit"></i-icon>
+          </span>
+          <span class="cpText">Change Password</span>
+        </button>
+        <button type="button" (click)="logout();"
+          class="w-[180px] py-4 pl-4 flex items-center gap-[8px] font-sans text-alert-400 text-sm font-medium  border-t border-secondary-200 transition-all hover:bg-primary-50"><span
+            aria-hidden="true" ng-reflect-name="logout" role="icon" class="h-5 w-5 i-icon">
+            <i-icon [name]="'logout'" class="w-[20px] h-[20px] text-inherit"></i-icon>
+          </span>
+          <span class="text-inherit">Sign Out</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+
+</header>

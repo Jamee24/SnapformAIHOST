@@ -1,0 +1,76 @@
+<div class="h-full flex">
+  <aside class="bg-sidebar w-[264px] h-full py-6 px-5 flex-shrink-0">
+    <nav>
+      <ul class="flex flex-col">
+        <li>
+          <button
+            class="text-left w-full py-3 transition-all duration-200 ease-in-out"
+            [ngClass]="{
+              'bg-light-gray rounded-lg px-2 border-lighter':
+                activeMenuItem === 'user-management'
+            }"
+            (click)="setActiveMenuItem('user-management')"
+          >
+            <span
+              class="flex items-center gap-2 text-sm text-dark font-primary font-normal"
+              [ngClass]="{
+                'text-brand font-medium': activeMenuItem === 'user-management'
+              }"
+            >
+              <i-icon [name]="'user'"></i-icon>
+              User Management
+            </span>
+          </button>
+        </li>
+        <li *ngIf="!featureFlagService.isFeatureOn('subscriptionbilling_tab')">
+          <button
+            class="text-left w-full py-3 transition-all duration-200 ease-in-out"
+            [ngClass]="{
+              'bg-light-gray rounded-lg px-2 border-lighter':
+                activeMenuItem === 'subscription-billing'
+            }"
+            (click)="setActiveMenuItem('subscription-billing')"
+          >
+            <span
+              class="flex items-center gap-2 text-sm text-dark font-primary font-normal"
+              [ngClass]="{
+                'text-brand font-medium':
+                  activeMenuItem === 'subscription-billing'
+              }"
+            >
+              <i-icon [name]="'billing'"></i-icon>
+              Subscription & Billing
+            </span>
+          </button>
+        </li>
+        <li>
+          <button
+            class="text-left w-full py-3 transition-all duration-200 ease-in-out"
+            [ngClass]="{
+              'bg-light-gray rounded-lg px-2 border-lighter':
+                activeMenuItem === 'account-information'
+            }"
+            (click)="setActiveMenuItem('account-information')"
+          >
+            <span
+              class="flex items-center gap-2 text-sm text-dark font-primary font-normal"
+              [ngClass]="{
+                'text-brand font-medium':
+                  activeMenuItem === 'account-information'
+              }"
+            >
+              <i-icon [name]="'user-outline'"></i-icon>
+              Account Information
+            </span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+  <section class="px-6 py-6 w-full flex flex-col h-full">
+    <div class="flex-grow overflow-y-auto pr-6">
+      <router-outlet></router-outlet>
+    </div>
+    <app-footer [showLegalLinks]="true"></app-footer>
+  </section>
+</div>

@@ -1,0 +1,86 @@
+<div class="help-center">
+  <div class="help-wrapper">
+
+    <div class="search-wrapper">
+
+      <div>
+        <h2>Help Center</h2>
+        <p class="subtitle">Find answers and learn how to use our platform</p>
+      </div>
+
+      <div class="search-box">
+        <input type="text" placeholder="Search" [(ngModel)]="searchTerm" (input)="filterArticles()" />
+      </div>
+    </div>
+
+    <div class="main-wrapper">
+
+      <!-- SIDEBAR -->
+      <aside class="help-sidebar">
+        <ul class="topic-list">
+          <li
+            *ngFor="let cat of categories"
+            [class.active]="selectedCategory === cat"
+            (click)="selectCategory(cat)"
+          >
+            {{ cat }}
+          </li>
+        </ul>
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="help-content">
+
+        <div class="articles">
+
+          <!-- If there ARE results -->
+          <ng-container *ngIf="filteredArticles.length > 0; else noResultsTpl">
+
+            <div
+              class="article-card"
+              *ngFor="let article of filteredArticles"
+              #articleCard
+              [class.expanded]="expandedArticle === article.file"
+            >
+
+              <div class="article-header">
+                <div class="article-info">
+                  <h3>{{ article.title }}</h3>
+                  <p>{{ article.summary }}</p>
+                </div>
+
+                <button class="read-more" (click)="openArticle(article, articleCard)">
+                  {{ expandedArticle === article.file ? 'Read Less' : 'Read More' }}
+                </button>
+              </div>
+
+              <div
+                class="expanded-content"
+                *ngIf="expandedArticle === article.file"
+                [innerHTML]="expandedContentMap[article.file]"
+              >
+              </div>
+
+            </div>
+
+          </ng-container>
+
+          <!-- If there are NO results -->
+          <ng-template #noResultsTpl>
+            <div class="article-card no-results-card">
+              <div class="article-header">
+                <div class="article-info">
+                  <h3>No results found.</h3>
+                  <p>Try a different keyword or clear the search.</p>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+</div>

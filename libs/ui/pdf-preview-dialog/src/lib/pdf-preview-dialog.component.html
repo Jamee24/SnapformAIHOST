@@ -1,0 +1,25 @@
+<div class="w-full h-[calc(100vh_-_120px)]">
+  <ngx-extended-pdf-viewer *ngIf="fileUrl" [src]="fileUrl" [customToolbar]="additionalButtons"></ngx-extended-pdf-viewer>
+</div>
+
+<ng-template #additionalButtons>
+  
+    <div id="toolbarViewer" class="pdfToolBar">
+        <!-- <div id="toolbarViewerLeft">
+          <pdf-toggle-sidebar></pdf-toggle-sidebar>
+          <div class="toolbarButtonSpacer"></div>
+          <pdf-find-button [showFindButton]="true" [textLayer]="true"></pdf-find-button>
+          <pdf-paging-area></pdf-paging-area>
+        </div> -->
+        <!-- <pdf-zoom-toolbar ></pdf-zoom-toolbar> -->
+        <div id="toolbarViewerRight">
+            <!-- <pdf-open-file></pdf-open-file> -->
+            <!-- <pdf-presentation-mode></pdf-presentation-mode> -->
+            <pdf-print class="pdfToolBarButton"></pdf-print>
+            <!-- <app-open-in-new-tab></app-open-in-new-tab> -->
+            <pdf-download class="pdfToolBarButton"></pdf-download>
+            <!-- <div class="verticalToolbarSeparator hiddenSmallView"></div>
+            <pdf-toggle-secondary-toolbar></pdf-toggle-secondary-toolbar> -->
+        </div>
+    </div>
+</ng-template>

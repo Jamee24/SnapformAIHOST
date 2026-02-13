@@ -1,0 +1,24 @@
+.tabs-list {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-bottom: 1px solid #E1E3E5;
+}
+
+.tabs-list li {
+  padding: 10px 16px;
+  border-bottom: 2px solid transparent;
+  color: #6c757d;
+  transition: color 0.3s, border-bottom 0.3s;
+  color: #2E4360;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.tabs-list li.active {
+  color: #0D99FF;
+  border-bottom: 2px solid #0D99FF;
+  font-weight: 500;
+}

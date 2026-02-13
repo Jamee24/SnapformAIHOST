@@ -1,0 +1,78 @@
+.top-bar {
+    .title {
+        color: #121B26;
+        font-feature-settings: 'liga' off, 'clig' off;
+        font-family: Inter;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 24px;
+    }
+    .right-section {
+        .search-bar {
+            input {
+                padding: 8px 12px 8px 30px;
+                border-radius: 8px;
+                border: 1px solid #CDD0D3;
+                background: #FFF;
+                display: flex;
+                width: 260px;
+                height: 36px;
+                align-items: center;
+                gap: 6px;
+                outline: none;
+                color: #2E4360;
+                font-weight: 400;
+                &:hover, &:focus {
+                    border-color: #0D99FF;
+                }
+            }
+            input::placeholder {
+                color: #2E4360;
+                font-feature-settings: 'liga' off, 'clig' off;
+                font-style: normal;
+                font-weight: 400;
+            }
+        }
+        .toggle-views {
+            display: flex;
+            border-radius: 6px;
+            border: 1px solid #CDD0D3;
+            position: relative;
+            cursor: pointer;
+            width: 80px;
+            .grid-view {
+                width: 50%;
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;            
+                &.active {
+                    background-color: #E7F5FF;
+                    border: 1px solid #0D99FF;
+                    border-radius: 6px 0px 0px 6px;
+                }
+            }
+            .separator {
+                background-color: #0D99FF;
+                width: 1px;
+                position: absolute;
+                height: 34px;
+                left: 50%;
+                top: 0%;
+            }
+            .table-view {
+                width: 50%;
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center; 
+                &.active {
+                    background-color: #E7F5FF;
+                    border: 1px solid #0D99FF;
+                    border-radius: 0px 6px 6px 0px;
+                }
+            }
+        }
+    }
+}

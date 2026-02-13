@@ -1,0 +1,4 @@
+export const Link = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+<path d="M6.64844 9.27052C7.73035 10.717 9.78002 11.0128 11.2265 9.93086C11.3517 9.83679 11.4704 9.73432 11.5806 9.62406L13.081 8.12379C14.336 6.82459 14.2997 4.75413 13.0005 3.49903C11.7331 2.27506 9.72362 2.27506 8.45555 3.49903" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.3506 6.73094C8.26873 5.28449 6.21904 4.98871 4.77259 6.07063C4.6474 6.16469 4.52871 6.26717 4.41843 6.37743L2.91815 7.87774C1.66305 9.17694 1.69937 11.2473 2.99858 12.5025C4.26601 13.7271 6.27547 13.7271 7.54353 12.5025" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`

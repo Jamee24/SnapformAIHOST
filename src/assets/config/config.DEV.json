@@ -1,0 +1,15 @@
+{
+	"environmentName": "DEV",
+	"backendUrl": "https://kps-dev-apigateway.taazaahost.com/graphql/",
+	"webApiKey": null,
+	"apiGateWayUrl": "https://kps-dev-apigateway.taazaahost.com/graphql/",
+	"openingSurveyUrl": "",
+  "clientId": "",
+  "tenantId": "",
+	"remoteJs": "https://kps-dev-client-survey.taazaahost.com/remoteEntry.js",
+	"surveyUrl": "https://kps-dev-client-survey.taazaahost.com/",
+	"redirectURI": "https://kps-dev-law-firm.taazaahost.com",
+	"authority": "https://login.microsoftonline.com/",
+	"flagFeatureId": "cNrYL48cboLVDCrDskmSet"
+}
+

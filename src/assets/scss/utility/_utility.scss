@@ -1,0 +1,24 @@
+// Position
+@for $j from 1 to 11 {
+  .p-t#{$j} {
+    @include pos(r, 0px + $j null null);
+  }
+}
+
+// FONT SIZE
+@for $j from 1 to 50 {
+  .fontsize-#{$j} {
+    font-size: 0px + $j !important;
+  }
+}
+
+// FONT WWIGHT
+$step: 100;
+
+@for $j from 3 to 8 {
+  $k: $j * $step;
+
+  .fw#{$k} {
+    font-weight: $k !important;
+  }
+}

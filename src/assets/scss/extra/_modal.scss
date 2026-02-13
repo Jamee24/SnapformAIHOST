@@ -1,0 +1,71 @@
+// CUSTOM CSS SCROLLBAR RESET DEFAULT
+// * {
+//   scrollbar-color: darken($white, 20%) $theme-gray-100;
+//   scrollbar-width: thin;
+// }
+
+.full-screen-dialog {
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important; /* Removes the default rounded corners */
+}
+
+.full-screen-dialog .mat-dialog-container {
+  height: 100%;
+  padding: 0; /* Optional: remove padding if needed */
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  background-color: $theme-gray-100;
+}
+
+*::-webkit-scrollbar-track {
+  @include box-shadow(inset 0 0 6px rgba(0, 0, 0, 0.3));
+  border-radius: 10px;
+  background-color: $theme-gray-100;
+}
+
+*::-webkit-scrollbar-thumb {
+  @include box-shadow(inset 0 0 6px rgba(0, 0, 0, 0.3));
+  border-radius: 10px;
+  background-color: darken($white, 20%);
+}
+
+.kpModalWrapper {
+  &.addMatterModal {
+    max-width: 920px !important;
+    width: 100% !important;
+  }
+
+  .mat-mdc-dialog-container {
+    .mdc-dialog__container {
+      .mdc-dialog__surface {
+        @apply rounded-2xl;
+
+        .mat-mdc-dialog-content {
+          @include experimental-value(max-height, calc(100vh - 125px) !important);
+        }
+      }
+    }
+  }
+}
+
+// html {
+//   &.cdk-global-scrollblock {
+//     body {
+//       overflow: hidden;
+//     }
+//   }
+// }
+
+#toast-container {
+
+  &>.toast-success,
+  &>.toast-error {
+    font-size: 12px;
+  }
+}

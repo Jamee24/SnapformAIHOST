@@ -1,0 +1,31 @@
+.text-align {
+  text-align: center;
+  /* width: 600px; */
+  padding-top: 16px;
+  font-family: Inter;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  color: #121b26;
+}
+
+
+.isImage{
+   height:800px;
+}
+
+// .isImage img{
+//   height: 100%;
+// }
+
+
+.filePopup  ::ng-deep .mat-mdc-dialog-content {
+  max-height: 80vh !important;
+  overflow: hidden !important;
+}
+
+
+.filePopup  ::ng-deep  .mdc-dialog .mdc-dialog__content {
+  padding-right: 0 !important;
+  overflow: hidden !important;
+}

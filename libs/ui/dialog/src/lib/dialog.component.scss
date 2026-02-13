@@ -1,0 +1,45 @@
+.cg-modal {
+  @apply fixed top-0 left-0 h-full w-full z-[999] overflow-x-hidden overflow-y-auto outline-none transition-all duration-300 bg-black bg-opacity-20 invisible opacity-0;
+
+  &.cg-modal-show {
+    @apply block visible opacity-100;
+
+    .cg-modal-dialog {
+      @apply scale-100 delay-500;
+    }
+  }
+
+  .cg-modal-dialog {
+    @apply max-w-[520px] w-auto mx-auto my-3 min-h-[calc(100vh-32px)] relative pointer-events-none flex transition-all scale-0;
+    &.top {
+      @apply items-start;
+    }
+    &.center {
+      @apply items-center;
+    }
+    &.cg-modal-sm {
+      @apply max-w-[454px];
+    }
+    &.cg-modal-lg {
+      @apply max-w-[790px];
+    }
+    &.cg-modal-xl {
+      @apply max-w-[900px];
+    }
+    &.cg-modal-xxl {
+      @apply max-w-[1100px];
+    }
+  }
+
+  .cg-modal-content {
+    @apply bg-white rounded-3xl flex flex-col w-full pointer-events-auto relative shadow-md p-5 gap-5 transition-all;
+  }
+
+  .cg-modal-header {
+    // @apply px-7 py-7;
+    @apply gap-5;
+  }
+  .cg-modal-body {
+    // @apply px-7 py-7;
+  }
+}

@@ -1,0 +1,59 @@
+<section class="top-bar float-right">
+    <ng-container *ngIf="config.title">
+        <h2 class="title">{{ config.title }}</h2>
+    </ng-container>
+    <div class="right-section flex gap-3" *ngIf="config.hasSearch || config.hasViewToggle">
+        <ng-container *ngIf="config.hasSearch">
+            <div class="search-bar relative flex items-center">
+                <svg class="absolute left-2" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.60156 7.84393C2.60156 4.94865 4.94865 2.60156 7.84393 2.60156C10.7392 2.60156 13.0863 4.94865 13.0863 7.84393C13.0863 10.7392 10.7392 13.0863 7.84393 13.0863C4.94865 13.0863 2.60156 10.7392 2.60156 7.84393ZM7.84393 1.10156C4.12022 1.10156 1.10156 4.12022 1.10156 7.84393C1.10156 11.5676 4.12022 14.5863 7.84393 14.5863C9.35617 14.5863 10.7521 14.0885 11.8768 13.2477L13.8314 15.1972C14.1247 15.4897 14.5996 15.4891 14.8921 15.1958C15.1846 14.9026 15.184 14.4277 14.8907 14.1352L12.9721 12.2215C13.9786 11.0436 14.5863 9.51475 14.5863 7.84393C14.5863 4.12022 11.5676 1.10156 7.84393 1.10156Z" fill="#68717C"/>
+                </svg>
+                <input type="text" class="font-sans text-sm" [(ngModel)]="inputValue" (input)="onInputChange($event)" [placeholder]="config.placeholder">
+                <svg *ngIf="inputValue" (click)="resetInput()" class="absolute right-2 cursor-pointer" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 4L4 12M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="config.hasViewToggle">
+            <div class="toggle-views">
+                <span class="grid-view" [ngClass]="activeView === 'grid' ? 'active' : ''" (click)="toggleView('grid')">
+                    <!-- Active state -->
+                    <svg *ngIf="activeView === 'grid'" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M1 3.33333C1 1.58319 1.01874 1 3.33333 1C5.64793 1 5.66667 1.58319 5.66667 3.33333C5.66667 5.08348 5.67405 5.66667 3.33333 5.66667C0.992618 5.66667 1 5.08348 1 3.33333Z" stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.33398 3.33333C8.33398 1.58319 8.35272 1 10.6673 1C12.9819 1 13.0007 1.58319 13.0007 3.33333C13.0007 5.08348 13.008 5.66667 10.6673 5.66667C8.3266 5.66667 8.33398 5.08348 8.33398 3.33333Z" stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M1 10.6673C1 8.91718 1.01874 8.33398 3.33333 8.33398C5.64793 8.33398 5.66667 8.91718 5.66667 10.6673C5.66667 12.4175 5.67405 13.0007 3.33333 13.0007C0.992618 13.0007 1 12.4175 1 10.6673Z" stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.33398 10.6673C8.33398 8.91718 8.35272 8.33398 10.6673 8.33398C12.9819 8.33398 13.0007 8.91718 13.0007 10.6673C13.0007 12.4175 13.008 13.0007 10.6673 13.0007C8.3266 13.0007 8.33398 12.4175 8.33398 10.6673Z" stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- Inactive state -->
+                    <svg *ngIf="activeView === 'table'" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M1 3.33333C1 1.58319 1.01874 1 3.33333 1C5.64793 1 5.66667 1.58319 5.66667 3.33333C5.66667 5.08348 5.67405 5.66667 3.33333 5.66667C0.992618 5.66667 1 5.08348 1 3.33333Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.33398 3.33333C8.33398 1.58319 8.35272 1 10.6673 1C12.9819 1 13.0007 1.58319 13.0007 3.33333C13.0007 5.08348 13.008 5.66667 10.6673 5.66667C8.3266 5.66667 8.33398 5.08348 8.33398 3.33333Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M1 10.6654C1 8.91522 1.01874 8.33203 3.33333 8.33203C5.64793 8.33203 5.66667 8.91522 5.66667 10.6654C5.66667 12.4155 5.67405 12.9987 3.33333 12.9987C0.992618 12.9987 1 12.4155 1 10.6654Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.33398 10.6654C8.33398 8.91522 8.35272 8.33203 10.6673 8.33203C12.9819 8.33203 13.0007 8.91522 13.0007 10.6654C13.0007 12.4155 13.008 12.9987 10.6673 12.9987C8.3266 12.9987 8.33398 12.4155 8.33398 10.6654Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="separator"></span>
+                <span class="table-view" [ngClass]="activeView === 'table' ? 'active' : ''" (click)="toggleView('table')">
+                    <!-- Active state -->
+                    <svg *ngIf="activeView === 'table'" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.66602 12.5078H13.6664" stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.66602 8.50781H13.6664" stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.66602 4.50781H13.6664" stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.0069 4.4967V4.53936M3.17974 4.50587C3.17974 4.60188 3.10184 4.67972 3.00583 4.67972C2.90982 4.67972 2.83203 4.60188 2.83203 4.50587C2.83203 4.40986 2.90982 4.33203 3.00583 4.33203C3.10184 4.33203 3.17974 4.40986 3.17974 4.50587Z" stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.0069 8.58264V8.6253M3.17974 8.59184C3.17974 8.68784 3.10184 8.76564 3.00583 8.76564C2.90982 8.76564 2.83203 8.68784 2.83203 8.59184C2.83203 8.49584 2.90982 8.41797 3.00583 8.41797C3.10184 8.41797 3.17974 8.49584 3.17974 8.59184Z" stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.0069 12.4967V12.5394M3.17974 12.5059C3.17974 12.6019 3.10184 12.6797 3.00583 12.6797C2.90982 12.6797 2.83203 12.6019 2.83203 12.5059C2.83203 12.4098 2.90982 12.332 3.00583 12.332C3.10184 12.332 3.17974 12.4098 3.17974 12.5059Z" stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- Inactive state -->
+                    <svg *ngIf="activeView === 'grid'" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.66602 12.5078H13.6664" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.66602 8.50781H13.6664" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.66602 4.50781H13.6664" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.0069 4.49866V4.54131M3.17974 4.50782C3.17974 4.60384 3.10184 4.68167 3.00583 4.68167C2.90982 4.68167 2.83203 4.60384 2.83203 4.50782C2.83203 4.41182 2.90982 4.33398 3.00583 4.33398C3.10184 4.33398 3.17974 4.41182 3.17974 4.50782Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.0069 8.58459V8.62726M3.17974 8.59379C3.17974 8.68979 3.10184 8.76759 3.00583 8.76759C2.90982 8.76759 2.83203 8.68979 2.83203 8.59379C2.83203 8.49779 2.90982 8.41992 3.00583 8.41992C3.10184 8.41992 3.17974 8.49779 3.17974 8.59379Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.0069 12.4987V12.5413M3.17974 12.5079C3.17974 12.6039 3.10184 12.6817 3.00583 12.6817C2.90982 12.6817 2.83203 12.6039 2.83203 12.5079C2.83203 12.4118 2.90982 12.334 3.00583 12.334C3.10184 12.334 3.17974 12.4118 3.17974 12.5079Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+        </ng-container>
+    </div>
+</section>

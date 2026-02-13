@@ -1,0 +1,27 @@
+@import './base';
+
+.manageMatterWrapper {
+  overflow-x: hidden;
+  @include experimental-value(min-height, calc(100vh - 51px));
+
+  .asidePanel {
+     width: 325px;
+    // padding-left: 34px !important;
+  }
+//  ===================
+  .contentPanel {
+    width: calc(100% - 330px);
+  }
+}
+
+
+.customFonts{
+  font-family: 'Inter', sans-serif;
+
+}
+
+
+
+
+
+

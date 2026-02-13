@@ -1,0 +1,17 @@
+<div 
+  class="skeleton-container" 
+  role="status" 
+  aria-busy="true"
+  aria-label="Loading content">
+  
+  <!-- Render skeleton items based on count -->
+  <div
+    *ngFor="let item of items; let i = index"
+    [ngClass]="getClasses()"
+    [ngStyle]="getStyles()"
+    [attr.data-skeleton-index]="i">
+  </div>
+  
+  <!-- Screen reader text -->
+  <span class="sr-only">Loading...</span>
+</div>

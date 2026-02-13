@@ -1,0 +1,161 @@
+@import 'src/styles.scss';
+
+.ts-card-radio {
+  @apply relative;
+
+  & * {
+    @apply transition-all;
+
+    &:before {
+      @apply transition-all;
+    }
+  }
+
+  & > input[type='radio'] {
+    @apply opacity-0 absolute;
+    &:focus {
+      & + span,
+      & + .ts-block {
+        @apply ring-2 ring-primary-400;
+      }
+    }
+    &:checked {
+      & + span,
+      & + .ts-block {
+        @apply bg-primary-50 border-primary-400;
+
+        &:before {
+          @apply bg-primary-400 border-primary-400 shadow-[inset_0_0_0_2px_rgba(255,255,255,1)];
+        }
+
+        & > span {
+          @apply border-primary-400;
+
+          &:before {
+            @apply bg-primary-400;
+          }
+        }
+      }
+    }
+  }
+
+  .ts-block {
+    @apply cursor-pointer min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs before:content-[''];
+    &:before {
+      @apply h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full;
+    }
+  }
+
+  & > span {
+    @apply cursor-pointer;
+  }
+}
+
+.border-grey {
+    border: 1px solid #CDD0D3;
+}
+
+.btnCancel{
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+}
+
+
+.btnSave{
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+}
+
+.customHover{
+    transition: all ease-in-out 0.1s;
+}
+.customHover{
+    border: 1px solid #CDD0D3;
+}
+
+.customHover:hover{
+     border: 1px solid #0D99FF;
+    // box-shadow: 0 0 4px #0D99FF;
+}
+
+.customHover:focus{
+    border: 2px solid #0D99FF;
+}
+.border-filled{
+    border: 1px solid #041325;
+}
+
+// .customHover:hover.border-filled {
+//     border: none !important; 
+// }
+
+.interFont{
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: #121B26 !important;
+}
+
+.clientTextFont{
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    font-family: "Inter", sans-serif !important;
+}
+
+.addMatterText{
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #121B26 !important;
+    font-family: "Inter", sans-serif !important;
+
+}
+
+
+.matterDetailsText{
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    font-family: "Inter", sans-serif !important;
+}
+
+
+
+.inputBox{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+
+.inputBox input{
+    width: calc(100% - 62px);
+    outline: none;
+    height: 100%;
+}
+
+
+
+
+.estText{
+    color: #121B26;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    position: absolute;
+    top: 12px;
+}
+
+.estText:after{
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 24px;
+    background-color: #E1E3E5;
+    right: -7px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+}
+
+.mdc-dialog__surface {
+    overflow-y: visible !important; /* Allow dropdown to overflow */
+}  

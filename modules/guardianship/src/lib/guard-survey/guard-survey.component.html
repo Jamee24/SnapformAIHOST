@@ -1,0 +1,14 @@
+<div class="survey-nav">
+    <div class="tabs">
+      <h2 class="heading">Survey Forms</h2>
+      <button
+        *ngFor="let tab of tabs"
+        [class.active]="activeTab === tab"
+        (click)="selectTab(tab)"
+        class="tab"
+      >
+        {{ tab }}
+      </button>
+    </div>
+</div>
+<ng-template #guardSurveyComponentRef></ng-template>

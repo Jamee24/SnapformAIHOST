@@ -1,0 +1,348 @@
+.ng13-org-chart-entity {
+    margin: 0 1em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: margin .25s;
+}
+
+.ng13-org-chart-entity-box-desecent {
+    position: relative;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #0070B0;
+    background-color: #0070b0;
+    border-radius: 8px;
+    box-shadow: 0 .5rem 1rem #777 !important;
+    // max-width: 500px;
+    // max-height: 500px;
+    // min-width: 32px;
+    // min-height: 32px;
+    overflow: hidden;
+    transition: max-width .25s, max-height .25s, border-radius .25s, padding .25s, margin .25s;
+}
+
+.ng13-org-chart-entity-box-spouse {
+    margin-left:80px;
+    position: relative;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #0070B0;
+    background-color: #0070b0;
+    border-radius: 8px;
+    box-shadow: 0 .5rem 1rem #777 !important;
+    max-width: 500px;
+    max-height: 500px;
+    min-width: 32px;
+    min-height: 32px;
+    overflow: hidden;
+    transition: max-width .25s, max-height .25s, border-radius .25s, padding .25s, margin .25s;
+}
+
+.ng13-org-chart-entity-box {
+    position: relative;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #0070B0;
+    background-color: #0070b0;
+    border-radius: 8px;
+    box-shadow: 0 .5rem 1rem #777 !important;
+    max-width: 500px;
+    max-height: 500px;
+    min-width: 32px;
+    min-height: 32px;
+    overflow: hidden;
+    transition: max-width .25s, max-height .25s, border-radius .25s, padding .25s, margin .25s;
+}
+
+.spouse {
+    display: flex;
+}
+
+.g13-org-chart-connector-container {
+    display: inline-flex;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-bottom: 5px;
+}
+
+.ng13-org-chart-sub-container {
+    display: flex;
+    flex-direction: column;
+}
+.ng13-org-chart-connector-container {
+    display: flex;
+}
+
+.ng13-org-chart-entity-border {
+    border-left: 1px solid #000040;
+    border-top: 1px solid #000040;
+}
+.ng13-org-chart-connector {
+    flex: 1;
+}
+
+// * {
+//     margin: 0;
+//     padding: 0;
+//     font-family: sans-serif,Arial;
+//     font-size: 10pt;
+// }
+
+// .tree {
+//     white-space: nowrap;
+//     min-width: 800px;
+//     min-height: 500px;
+// }
+
+.tree ul {
+    padding-top: 20px;
+    position: relative;
+    transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+}
+
+.tree li {
+    float: left;
+    text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 20px 5px 0 5px;
+    transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    
+}
+/*We will use ::before and ::after to draw the connectors*/
+.tree li::before, .tree li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 50%;
+    border-top: 1px solid #ccc;
+    width: 50%;
+    height: 20px;
+}
+
+.tree li::after {
+    right: auto;
+    left: 50%;
+    border-left: 1px solid #ccc;
+}
+
+/*We need to remove left-right connectors from elements without any siblings*/
+.tree li:only-child::after, .tree li:only-child::before {
+    display: none;
+}
+/*Remove space from the top of single children*/
+.tree li:only-child {
+    padding-top: 0;
+}
+/*Remove left connector from first child and right connector from last child*/
+.tree li:first-child::before, .tree li:last-child::after {
+    border: 0 none;
+}
+
+/*Adding back the vertical connector to the last nodes*/
+.tree li:last-child::before {
+    border-right: 1px solid #ccc;
+    border-radius: 0 5px 0 0;
+    -webkit-border-radius: 0 5px 0 0;
+    -moz-border-radius: 0 5px 0 0;
+}
+
+.tree li:first-child::after {
+    border-radius: 5px 0 0 0;
+    -webkit-border-radius: 5px 0 0 0;
+    -moz-border-radius: 5px 0 0 0;
+}
+/*Time to add downward connectors from parents*/
+.tree ul ul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 1px solid #ccc;
+    width: 0;
+    height: 20px;
+}
+
+.tree li .treeBox {
+    // padding: 5px 10px;
+    text-decoration: none;
+    color: #666;
+    font-family: arial, verdana, tahoma;
+    font-size: 11px;
+    display: inline-block;
+    width: 180px;
+    height: 70px;
+    border-radius: 8px !important;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    border: 1px solid #E1E3E5;
+    padding: 8px 12px 16px 12px;
+}
+
+.tree li div .male {
+   
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+}
+
+.tree li div .female {  
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+}
+
+// .tree li div .spacer {
+//     background-color: lightblue;
+//     display: inline-block;
+//     width: 10px;
+// }
+/*Time for some hover effects*/
+/*We will apply the hover effect the the lineage of the element also*/
+.tree li .treeBox:hover, .tree li .treeBox:hover + ul li .treeBox {
+    background: #EFF0F1;
+    // color: #000;
+    // border: 1px solid #E1E3E5;
+}
+/*Connector styles on hover*/
+.tree li .treeBox:hover + ul li::after,
+.tree li .treeBox:hover + ul li::before,
+.tree li .treeBox:hover + ul::before,
+.tree li .treeBox:hover + ul ul::before {
+    border-color: #E5E5E5;
+}
+
+// .tree {
+//     white-space: nowrap;
+//     min-width: 1800px;
+//     min-height: 500px;
+//     overflow-x: scroll;
+//     }
+
+
+.nameText{
+    font-size: 11px;
+    font-weight: 600;
+    color: #121B26;
+    font-family: "Inter", sans-serif;
+}
+
+
+.descriptionText{
+    font-size: 12px;
+    font-weight: 400;
+    font-family: "Inter", sans-serif;
+    color: #2E4360;
+    // position: relative;
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+// .descriptionText::before{
+//     content: "";
+//     position: absolute;
+//     width: 6px;
+//     height: 6px;
+//     border-radius: 50%;
+//     background-color: #CDD0D3;
+//     left: 50;
+//     top: 50%;
+// }
+
+.textContent{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+
+.collapseBtn{
+    width: 60px;
+    height: 26px;
+    background-color: #0D99FF;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    top: 98px;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transform: translate(-50%, -50%);
+    color: #fff;
+}
+
+.rotated {
+    transform: rotate(180deg);
+    transition: transform 0.4s ease; /* Optional: Add a smooth transition effect */
+}
+
+.custodianBox{
+    width: 150px;
+    height: 70px;
+    border-radius: 8px !important;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    border: 1px solid #E1E3E5;
+    padding: 8px 12px 16px 12px;
+    position: relative;
+}
+
+
+.custodianBox::before{
+    content: "";
+    position: absolute;
+    background-color: #b6b6b6;
+    width: 10px;
+    height: 1px;
+    left: -12px;
+    top: 50%;
+
+}
+
+
+.mainBox{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.custodianName{
+    font-size: 11px;
+    font-weight: 400;
+    color: #000;
+}
+
+.custodianNumber{
+    font-size: 12px;
+    font-weight: 400;
+    color: #000;
+}

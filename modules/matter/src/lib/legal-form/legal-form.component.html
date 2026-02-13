@@ -1,0 +1,449 @@
+﻿<style>
+    div#toast-container {
+        background-image: linear-gradient(purple, red) !important;
+        border-radius: 22px !important;
+        box-shadow: -5px 8px 16px 0px rgba(0, 0, 0, 0.3) !important;
+        margin-bottom: 2px !important;
+    }
+
+    div#toast-container.ng-tns-c2308121496-47.ng-star-inserted.ng-trigger.ng-trigger-flyInOut.ngx-toastr.toast-info {
+        background-color: blue !important;
+    }
+
+    .ng-tns-c2308121496-44.ng-star-inserted.ng-trigger.ng-trigger-flyInOut.ngx-toastr.toast-info {
+        background-color: blue !important;
+    }
+
+    .toast-title {
+        color: purple !important;
+        font-size: 16px !important;
+    }
+
+    .circle-checkmark {
+        font-family: sans-serif;
+        background: #00AE59;
+        color: white;
+        padding: 1px 4px;
+        border-radius: 50%;
+    }
+
+    .cross-checkmark {
+        font-family: sans-serif;
+        background: #f4511e;
+        color: white;
+        padding: 1px 4px;
+        border-radius: 50%;
+    }
+
+    ul {
+        list-style-type: none;
+    }
+
+    li {
+        margin: 4px 0;
+    }
+
+    li::before {
+        font-family: sans-serif;
+        content: '\2713';
+        color: white;
+        display: inline-block;
+        width: 1em;
+        background: lightblue;
+        padding-left: 3px;
+        border-radius: 50%;
+        margin-right: 1em;
+    }
+
+    /* Search input hover and focus styles */
+    input[type="text"]:hover,
+    input[type="text"]:focus {
+        border-color: #0D99FF !important;
+    }
+</style>
+<div class="manageMatterWrapper">
+    <!-- Header -->
+    <div class="text-gray-900 text-lg font-semibold leading-7 flex justify-between mb-6">
+        <b *ngIf="!isEsignTabEnabled">
+            Legal Forms
+            <span style="font-family: Arial Regular; font-weight: 400; font-size: 16px;color: #121b26; ">
+                (Showing {{legalFormVisibleTotalCount}} of {{getTotalLegalFormCount()}} total forms)
+            </span>
+        </b>
+        <!-- Tabs Left esignature_tab-->
+        <div class="tabs" *ngIf="isEsignTabEnabled">
+            <div class="tab" [class.active]="currentTab === 'allforms'" (click)="selectTab('allforms')">
+                <span [class.active]="currentTab === 'allforms'">All Forms</span>
+                <span class="count" [class.active]="currentTab === 'allforms'">
+                    {{ legalFormVisibleTotalCount ? legalFormVisibleTotalCount : 0 }}
+                </span>
+            </div>
+            <div class="tab" *ngIf="!isHamiltonCounty && isEsignedEnabled()" [class.active]="currentTab === 'esigned'"
+                (click)="selectTab('esigned')">
+                <span [class.active]="currentTab === 'esigned'">E-Signed Forms</span>
+                <span class="count" [class.active]="currentTab === 'esigned'">{{ esignedFormsCount || 0 }}</span>
+            </div>
+        </div>
+
+        <!-- Filters Right -->
+        <div class="flex gap-3">
+            <div class="relative max-w-md">
+                <div class="absolute top-3 pl-3 flex items-center pointer-events-none">
+                    <i-icon name="search" [width]="'w-4'" [height]="'h-4'"></i-icon>
+                </div>
+                <input type="text" [ngModel]="currentTab === 'allforms' ? searchTitle : searchESignedTitle"
+                    (ngModelChange)="currentTab === 'allforms' ? (searchTitle = $event) : (searchESignedTitle = $event)"
+                    placeholder="Search..."
+                    class="w-48 pl-10 pr-10 py-2 border-gray text-dark text-base font-primary font-normal rounded-lg focus:outline-none">
+                <svg *ngIf="(currentTab === 'allforms' && searchTitle) || (currentTab === 'esigned' && searchESignedTitle)" 
+                     (click)="resetSearchInput()" 
+                     class="absolute right-3 top-3 cursor-pointer" 
+                     width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 4L4 12M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <button *ngIf="isFileSelected || isCheckItemMin" [disabled]="isReadOnlyMode"
+                [class.pointer-events-none]="isReadOnlyMode" [class.opacity-50]="isReadOnlyMode" class="download-btn"
+                (click)="isCheckItemMin ? downloadMultipleSignedAndUnSignedFiles() : openDownloadWindow()">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.69931 2.71953C8.69931 2.33293 8.38591 2.01953 7.99931 2.01953C7.61271 2.01953 7.29931 2.33293 7.29931 2.71953V7.64569L6.21703 6.48015C5.95396 6.19685 5.51105 6.18044 5.22775 6.4435C4.94446 6.70656 4.92805 7.14948 5.19111 7.43277L7.48635 9.90458C7.6188 10.0472 7.80467 10.1283 7.99932 10.1283C8.19397 10.1283 8.37983 10.0472 8.51228 9.90457L10.8074 7.43276C11.0704 7.14945 11.054 6.70654 10.7707 6.44349C10.4874 6.18044 10.0445 6.19685 9.78144 6.48016L8.69931 7.64561V2.71953ZM3.57969 9.78211C3.57969 9.39551 3.26629 9.08211 2.87969 9.08211C2.49309 9.08211 2.17969 9.39551 2.17969 9.78211V10.8416C2.17969 12.3979 3.44176 13.66 4.99809 13.66H11.0009C12.5572 13.66 13.8193 12.3979 13.8193 10.8416V9.78211C13.8193 9.39551 13.5059 9.08211 13.1193 9.08211C12.7327 9.08211 12.4193 9.39551 12.4193 9.78211V10.8416C12.4193 11.6247 11.784 12.26 11.0009 12.26H4.99809C4.21496 12.26 3.57969 11.6247 3.57969 10.8416V9.78211Z"
+                        fill="#68717C" />
+                </svg>
+                <!-- handling both tabs -->
+                <span *ngIf="isFileSelected || isCheckItemMin">Download Selected ({{ isCheckItemMin ?
+                    selectedESignedFormsCount : count }})</span>
+                <span *ngIf="!isFileSelected && !isCheckItemMin">Download</span>
+            </button>
+
+
+            <div class="flex items-center gap-4" *ngIf="currentTab === 'allforms'">
+                <div class="flex items-center gap-2">
+                    <span class="text-gray-900 text-sm font-normal capitalize leading-tight"
+                        [class.opacity-50]="isReadOnlyMode">Show Relevant Forms Only</span>
+                    <input type="checkbox" [(ngModel)]="isShowAllClicked" (change)="showAllLegalForms($event)"
+                        name="primaryEmail" [disabled]="isReadOnlyMode" [class.pointer-events-none]="isReadOnlyMode"
+                        [class.opacity-50]="isReadOnlyMode"
+                        class="relative w-[36px] h-[22px] bg-gray-300 checked:bg-none checked:bg-primary-400 border-2 border-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 ring-1 ring-transparent focus:border-primary-400 focus:ring-primary-400 ring-offset-white focus:outline-none appearance-none before:inline-block before:w-4 before:h-4 before:bg-white before:translate-y-[-3px] before:translate-x-0 checked:before:translate-x-full before:shadow before:rounded-full before:transform before:ring-0 before:transition before:ease-in-out before:duration-200" />
+                </div>
+                <a href="javascript:void(0);" class="text-gray-800 text-sm font-medium hover:text-alert-400 deleteIcon">
+                </a>
+            </div>
+            <div class="flex items-center gap-4" *ngIf="currentTab === 'allforms'">
+                <div>
+                    <app-filter-dropdown [filters]="filters" [isSingleSelection]="true" [isDisabled]="isReadOnlyMode"
+                        (filtersChanged)="onFiltersChanged($event)">
+                    </app-filter-dropdown>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Body -->
+    <div class="table-container" #tableContainer>
+        <!-- ================= -->
+        <!-- All Forms Table 01 -->
+        <!-- ================= -->
+        <table *ngIf="currentTab === 'allforms'" aria-labelledby="tableDescription"
+            class="border border-secondary-300 rounded-lg parent-table w-full">
+        <thead class="bg-secondary-200 border-secondary-300">
+            <tr>
+                <th class="w-12" *ngIf="!isReadOnlyMode">
+                </th>
+                <th>Form No.</th>
+                <th>Title</th>
+                <th>Stage</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngIf="legalFormListDuplicate && getVisibleFilteredForms().length > 0; else loadingOrNoData">
+                <ng-container *ngFor="let legalForm of getVisibleFilteredForms(); let i = index">
+                    <tr *ngIf="checkingDataForCounty(legalForm)">
+                        <ng-container *ngIf="legalForm.visible">
+                            <td class="w-12 text-center" *ngIf="!isReadOnlyMode">
+                                <label class="checkbox-wrapper" [class.disabled]="isReadOnlyMode">
+                                    <!-- real checkbox (hidden) -->
+                                    <input type="checkbox" name="checkbox_{{i}}" id="checkbox_{{i}}"
+                                        class="checkbox-native" [(ngModel)]="legalForm.isChecked"
+                                        (change)="checkForSelectedValue(legalForm,$event)"
+                                        [disabled]="isReadOnlyMode" />
+                                    <!-- custom UI -->
+                                    <div class="custom-checkbox" [class.checked]="legalForm.isChecked">
+                                        <span class="checkmark" *ngIf="legalForm.isChecked"></span>
+                                    </div>
+                                </label>
+                            </td>
+                            <td class="pl-2" *ngIf="legalForm.visible">
+                                <a class="form-link cursor-pointer" (click)="openDialog(legalForm, false)">
+                                    <span [innerHTML]="getHighlightedFormName(legalForm)">
+                                    </span>
+                                </a>
+                            </td>
+                            <td class="truncate-cell max-w-[420px]" [attr.data-full-text]="legalForm.title">
+                                <span [innerHTML]="getHighlightedFormTitle(legalForm.title, 50)"></span>
+                                <span *ngIf="isEsignedEnabled(legalForm)"
+                                    class="ml-2 px-[10px] py-[6px] rounded-md text-xs font-semibold font-sans capitalize text-success-500 bg-success-100">
+                                    E-Sign Enabled
+                                </span>
+                            </td>
+                            <td>{{ legalForm.stage }}</td>
+                            <td>
+                                <!-- <span class="circle-checkmark" *ngIf="!legalForm.status">&#10003;</span> -->
+                                <i-icon *ngIf="!legalForm.status" name="checkTickGreen" [width]="'w-5'"
+                                    [height]="'h-5'"></i-icon>
+                                <span style="color: white" class="cross-checkmark"
+                                    *ngIf="legalForm.status">&#x2717;</span>
+                            </td>
+                            <td>
+                                <i-icon name="three-dots" [width]="'w-5'" [height]="'h-5'" class="cursor-pointer"
+                                    #ddTrigger="matMenuTrigger" [matMenuTriggerFor]="dd"
+                                    [class.pointer-events-none]="isReadOnlyMode"
+                                    [class.opacity-50]="isReadOnlyMode"></i-icon>
+                                <mat-menu #dd="matMenu">
+                                    <button (click)="openDialog(legalForm, false)" mat-menu-item>
+                                        <span>View Form </span>
+                                    </button>
+                                    <button (click)="openDialog(legalForm, true)" mat-menu-item>
+                                        <span>View Blank Form</span>
+                                    </button>
+                                    <button *ngIf="isSelfSignEnabled() && isEsignedEnabled(legalForm, true)"
+                                        (click)="legalForm?.isSingleSigner ? onSignNow(legalForm) : sendForESignModel(legalForm, true, false)"
+                                        mat-menu-item>
+                                        <span>Sign Now</span>
+                                    </button>
+                                    <button (click)="sendForESignModel(legalForm, false)" mat-menu-item
+                                        *ngIf="isEsignedEnabled(legalForm)">
+                                        <span>Send for E-Sign</span>
+                                    </button>
+                                </mat-menu>
+                            </td>
+                        </ng-container>
+                    </tr>
+                </ng-container>
+            </ng-container>
+            <ng-template #loadingOrNoData>
+                <tr *ngIf="!legalFormListDuplicate; else noData">
+                    <td [attr.colspan]="isReadOnlyMode ? 5 : 6" class="text-center py-8 text-gray-500">
+                        <div class="flex justify-center items-center">
+                            <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500"></div>
+                            <span class="ml-2">Loading...</span>
+                        </div>
+                    </td>
+                </tr>
+                <ng-template #noData>
+                    <tr>
+                        <td [attr.colspan]="isReadOnlyMode ? 5 : 6" class="!text-center py-8 text-gray-500">No Data
+                            Found
+                        </td>
+                    </tr>
+                </ng-template>
+            </ng-template>
+        </tbody>
+    </table>
+    <!-- ======================= -->
+    <!-- E-Signed Forms Table 02 -->
+    <!-- ======================= -->
+    <table *ngIf="currentTab === 'esigned' && isEsignTabEnabled" aria-labelledby="tableDescription"
+        class="border border-secondary-300 rounded-lg parent-table w-full">
+        <thead class="bg-secondary-200 border-secondary-300">
+            <tr>
+                <th class="w-12" *ngIf="!isReadOnlyMode"></th>
+                <th>Form No.</th>
+                <th>Title</th>
+                <th>Date Sent</th>
+                <th>Document Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngIf="getFilteredESignedForms().length > 0; else noESignedDataFound">
+                <ng-container *ngFor="let form of getFilteredESignedForms(); let i = index">
+                    <!-- Parent Row -->
+                    <tr class="border-b border-[#E1E3E5]">
+                        <td class="w-12 text-center" *ngIf="!isReadOnlyMode">
+                            <label class="checkbox-wrapper"
+                                [class.disabled]="isReadOnlyMode || form.status?.toLowerCase() === 'cancelled'|| form.status?.toLowerCase() === 'in progress'"
+                                title="Only signed form can be downloaded">
+                                <!-- real checkbox (hidden) -->
+                                <input type="checkbox" id="checkbox_{{ i }}" name="checkbox_{{ i }}"
+                                    class="checkbox-native" [(ngModel)]="form.isChecked"
+                                    (change)="onCheckSignedForm(form, $event)"
+                                    [disabled]="isReadOnlyMode || form.status?.toLowerCase() === 'cancelled'|| form.status?.toLowerCase() === 'in progress'" />
+                                <!-- custom UI -->
+                                <div class="custom-checkbox" [class.checked]="form.isChecked">
+                                    <span class="checkmark" *ngIf="form.isChecked"></span>
+                                </div>
+                            </label>
+                        </td>
+                        <td class="pl-2">
+                            <div class="flex items-center">
+                                <button class="mr-1 p-1" (click)="form.expanded = !form.expanded">
+                                    <svg *ngIf="!form.expanded" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                        <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <svg *ngIf="form.expanded" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                <a class="form-link" [class.cursor-pointer]="form.status?.toLowerCase() !== 'cancelled'"
+                                    (click)="form.status?.toLowerCase() === 'cancelled' ? '' : viewFileFromSignWell(form)">
+                                    <span [innerHTML]="getHighlightedFormNumber(form.formNumber)"></span>
+                                </a>
+                            </div>
+                        </td>
+                        <td class="max-w-[420px]">
+                            <span [innerHTML]="getHighlightedESignedFormTitle(form.title, 70)"></span>
+                        </td>
+                        <td>
+                            {{ form.uploadedAt | date:'MMM dd, yyyy' }}
+                        </td>
+                        <td>
+                            <span class="px-2 py-2 rounded-md text-xs font-semibold font-sans capitalize" [ngClass]="{
+                                'text-success-500 bg-success-100': form.status?.toLowerCase() === 'signed',
+                                'text-[#CC8A08] bg-[#FFF7E7]': form.status?.toLowerCase() === 'in progress',
+                                'text-[#364251] bg-[#EFF0F1]': form.status?.toLowerCase() === 'cancelled',
+                                }">
+                                {{ form.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <i-icon name="three-dots" [width]="'w-5'" [height]="'h-5'" class="cursor-pointer"
+                                [matMenuTriggerFor]="esignedMenu" matMenuTrigger
+                                [class.pointer-events-none]="isReadOnlyMode" [class.opacity-50]="isReadOnlyMode">
+                            </i-icon>
+                            <mat-menu #esignedMenu="matMenu">
+                                <button mat-menu-item (click)="viewFileFromSignWell(form)"
+                                    [disabled]="form.status?.toLowerCase() === 'cancelled'">
+                                    <span>View Form</span>
+                                </button>
+                                <button mat-menu-item *ngIf="form.status?.toLowerCase() === 'signed'"
+                                    (click)="downloadSignedPdf(form)"
+                                    [disabled]="form.status?.toLowerCase() === 'cancelled'">
+                                    <span>Download</span>
+                                </button>
+                                <button mat-menu-item *ngIf="form.status?.toLowerCase() !== 'signed'"
+                                    (click)="cancelSignedPdf(form.fileId)"
+                                    [disabled]="form.status?.toLowerCase() === 'cancelled'">
+                                    <span>Cancel</span>
+                                </button>
+                                <button mat-menu-item 
+                                    (click)="viewESignHistory(form)" >
+                                    <span>View E-Sign History</span>
+                                </button>
+                            </mat-menu>
+                        </td>
+                    </tr>
+                    <!-- Child Rows - Signature Details -->
+                    <tr *ngIf="form.expanded">
+                        <td colspan="6" class="!p-0">
+                            <div class="bg-[#FBFBFB]">
+                                <h4 class="text-sm font-sans font-semibold text-secondary-900 py-5 pl-[70px]">Signature
+                                    Details</h4>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full border-collapse child-table">
+                                        <thead>
+                                            <tr class="text-xs text-gray-700 border-b">
+                                                <th class="w-12 text-center"></th>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Date Signed</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <ng-container *ngFor="let receipt of form.receiptList; let j = index">
+                                                <tr>
+                                                    <td class="w-12 text-center"></td>
+                                                    <td class="w-[320px]">
+                                                        {{ receipt.signedBy }}
+                                                    </td>
+                                                    <td>{{ receipt.signedByEmail}}</td>
+                                                    <td>
+                                                        {{ receipt.status?.toLowerCase() === 'signed' ?
+                                                        (receipt.lastUpateAt | date:'MMM dd, yyyy') : 'N/A' }}
+                                                    </td>
+                                                    <td>
+                                                        <span class="flex items-center capitalize"
+                                                            *ngIf="receipt.status?.toLowerCase() === 'signed'">
+                                                            <i-icon name="success_signed" [width]="'w-5'"
+                                                                [height]="'h-5'" class="inline-block mr-1"></i-icon>
+                                                            {{ receipt.status }}
+                                                        </span>
+                                                        <span class="flex items-center capitalize"
+                                                            *ngIf="receipt.status?.toLowerCase() === 'created' || receipt.status?.toLowerCase() === 'sent' ">
+                                                            <i-icon name="sent_signed" [width]="'w-4'" [height]="'h-4'"
+                                                                class="inline-block mr-1"></i-icon>
+                                                            {{ receipt.status }}
+                                                        </span>
+                                                        <span class="flex items-center capitalize"
+                                                            *ngIf="receipt.status?.toLowerCase() === 'viewed' ">
+                                                            <i-icon name="viewed_signed" [width]="'w-4'"
+                                                                [height]="'h-4'" class="inline-block mr-1"></i-icon>
+                                                            {{ receipt.status }}
+                                                        </span>
+                                                        <span class="flex items-center capitalize"
+                                                            *ngIf="receipt.status?.toLowerCase() === 'cancelled' ">
+                                                            <i-icon name="cancelled_signed" [width]="'w-4'"
+                                                                [height]="'h-4'" class="inline-block mr-1"></i-icon>
+                                                            {{ receipt.status }}
+                                                        </span>
+                                                    </td>
+                                                    <td class="w-[130px]">
+                                                        <i-icon name="three-dots" [width]="'w-5'" [height]="'h-5'"
+                                                            class="cursor-pointer"
+                                                            [matMenuTriggerFor]="esignedReceipntMenu" matMenuTrigger
+                                                            [class.pointer-events-none]="isReadOnlyMode"
+                                                            [class.opacity-50]="isReadOnlyMode">
+                                                        </i-icon>
+                                                        <mat-menu #esignedReceipntMenu="matMenu">
+                                                            <button
+                                                                [disabled]="form.status?.toLowerCase() === 'cancelled'"
+                                                                [ngClass]="{'disabled opacity-50 pointer-events-none': receipt.status?.toLowerCase() === 'signed' || form.status?.toLowerCase() === 'cancelled'}"
+                                                                (click)="resendESignForm(form.fileId, receipt.signedByEmail)"
+                                                                *ngIf="!canUserSignReceipt(receipt)"
+                                                                mat-menu-item>
+                                                                <span>Send Reminder</span>
+                                                            </button>
+                                                            <button
+                                                                [disabled]="form.status?.toLowerCase() === 'cancelled'"
+                                                                [ngClass]="{'disabled opacity-50 pointer-events-none': receipt.status?.toLowerCase() === 'signed' || form.status?.toLowerCase() === 'cancelled'}"
+                                                                *ngIf="receipt.signingUrl && canUserSignReceipt(receipt)"
+                                                                (click)="signWellComponent.openSignWell(receipt.signingUrl)"
+                                                                mat-menu-item>
+                                                                <span>Sign Now</span>
+                                                            </button>
+                                                        </mat-menu>
+                                                    </td>
+                                                </tr>
+                                            </ng-container>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-container>
+            </ng-container>
+            <ng-template #noESignedDataFound>
+                <tr>
+                    <td [attr.colspan]="isReadOnlyMode ? 5 : 6" class="!text-center py-8 text-gray-500">
+                        No Data Found
+                    </td>
+                </tr>
+            </ng-template>
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<app-dialog #pdfPreviewTemplate size="xxl" dialogTitle="Legal Forms {{legalFormInfo?.legalFormName}}">
+    <app-pdf-preview-dialog [fileUrl]="fileUrl"></app-pdf-preview-dialog>
+</app-dialog>
+<app-signwell-page #signWellComponent (signCompleted)="onSignCompleted($event)" (signClosed)="onSignClosed($event)"
+    style="display: none;"></app-signwell-page>
+<app-esign-history-sidebar></app-esign-history-sidebar>

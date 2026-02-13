@@ -1,0 +1,76 @@
+.case-information {
+  padding: 24px 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h3 {
+  margin: 0;
+  color: #121b26;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  &::before {
+    content: '';
+    display: inline-block;
+    border-radius: 2px;
+    background: #0d99ff;
+    width: 4px;
+    height: 24px;
+    margin-right: 8px;
+  }
+}
+
+.edit-button {
+  border-radius: 6px;
+  border: 1px solid #cdd0d3;
+  background: #fff;
+  display: inline-flex;
+  height: 32px;
+  padding: 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  color: #121b26;
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.details-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.detail-wrapper {
+  width: 24%;
+  box-sizing: border-box;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  max-width: 250px;
+  box-sizing: border-box;
+  margin-top: 24px;
+}
+
+.label {
+  color: #6d7b90;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.value {
+  color: #121b26;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 500;
+}

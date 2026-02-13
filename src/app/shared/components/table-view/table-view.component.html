@@ -1,0 +1,99 @@
+<div class="table-wrapper">
+  <!-- Table -->
+  <table class="data-table">
+    <!-- Table Header (Always visible) -->
+    <thead class="table-head">
+      <tr>
+        <th 
+          *ngFor="let header of config.headers; let i = index"
+          [class.sortable]="isSortable(header)"
+          [class.sorted]="sortColumn === header"
+          [ngClass]="getColumnWidth(i)"
+          class="font-sans"
+          (click)="onHeaderClick(header)"
+          (keydown.enter)="onHeaderClick(header)"
+          [tabindex]="isSortable(header) ? 0 : -1"
+          role="columnheader">
+          
+          <div class="header-content">
+            <span>{{ header }}</span>
+            
+            <!-- Sort Icon -->
+            <span *ngIf="isSortable(header)" class="sort-icons">
+              <i-icon 
+                *ngIf="sortColumn !== header || sortDirection === 'asc'"
+                [class.active]="sortColumn === header && sortDirection === 'asc'"
+                [ngClass]="{'rotate-0': sortColumn !== header || sortDirection === 'asc'}"
+                [name]="'chevron'"
+                [width]="'w-4'"
+                [height]="'h-4'"
+                class="sort-icon sort-up transition-transform">
+              </i-icon>
+              <i-icon 
+                *ngIf="sortColumn === header && sortDirection === 'desc'"
+                [name]="'chevron'"
+                [width]="'w-4'"
+                [height]="'h-4'"
+                class="sort-icon sort-down active rotate-180 transition-transform">
+              </i-icon>
+            </span>
+          </div>
+        </th>
+      </tr>
+    </thead>
+
+    <!-- Table Body - Loading Skeleton -->
+    <tbody class="table-body" *ngIf="isLoading">
+      <tr *ngFor="let skeletonRow of getSkeletonRows()" class="data-row">
+        <td *ngFor="let column of config.columns; let i = index" [ngClass]="getColumnWidth(i)" class="font-sans" [attr.data-label]="config.headers[i]">
+          <div class="skeleton-loader">
+            <div class="skeleton-line"></div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+
+    <!-- Table Body - Actual Data -->
+    <tbody class="table-body" *ngIf="!isLoading && displayData.length > 0">
+      <tr *ngFor="let row of displayData" class="data-row">
+        <td 
+          *ngFor="let column of config.columns; let i = index"
+          [class.clickable]="isClickable(column)"
+          [ngClass]="getColumnWidth(i)"
+          class="font-sans"
+          (click)="onCellClick(row, column)"
+          [attr.data-label]="config.headers[i]">
+          
+          <!-- Badge Column -->
+          <span 
+            *ngIf="isBadgeColumn(column)" 
+            class="text-xs font-normal px-2 py-1.5 rounded-md border"
+            [ngClass]="getBadgeClass(row[column])">
+            {{ row[column] }}
+          </span>
+          
+          <!-- Regular Column with Highlight -->
+          <span 
+            *ngIf="!isBadgeColumn(column) && shouldHighlightColumn(column)"
+            [innerHTML]="getCellValue(row, column, config.headers[i]) | highlight: config.searchQuery || ''">
+          </span>
+          
+          <!-- Regular Column without Highlight -->
+          <span 
+            *ngIf="!isBadgeColumn(column) && !shouldHighlightColumn(column)">
+            {{ getCellValue(row, column, config.headers[i]) }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- No Data Message -->
+  <div *ngIf="!isLoading && displayData.length === 0" class="no-data">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" class="no-data-icon">
+      <circle cx="32" cy="32" r="32" fill="#F3F4F6"/>
+      <path d="M32 20V44M20 32H44" stroke="#9CA3AF" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <p class="no-data-text">No Data Found</p>
+  </div>
+</div>

@@ -1,0 +1,423 @@
+<div class="header" *ngIf="data.mode !== 'undo'">
+  <h1>Transfer Real Asset</h1>
+  <button (click)="onCancel()">
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M6 6L18 18"
+        stroke="#68717C"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M18 6L6 18"
+        stroke="#68717C"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+</div>
+<ng-container *ngIf="(!data.mode || data.mode === 'edit') && !showAssetDistributionForm">
+  <div class="wrapper transfer-real-asset">
+    <div class="mid-section">
+      <div class="form-container">
+        <form [formGroup]="transferRealAssetForm">
+          <div formArrayName="realProperties" class="form-scrollable">
+            <div *ngFor="let realProperty of realProperties.controls; let i = index" [formGroupName]="i">
+              <p class="address-display">{{ i + 1 }}. {{ getAddressDisplay(data.selectedRealAssets.realProperty[i]) }}</p>
+              <div class="real-property-form">
+                <div class="left-section">
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="haveWillAdmittedToProbate" (change)="onWillAdmittedToProbateChange(i)" />
+                    Will admitted to probate on
+                  </label>
+                  <div class="amount-field-wrapper" *ngIf="realProperty.get('haveWillAdmittedToProbate')?.value">
+                    <mat-form-field class="date-picker-field" [ngClass]="{'invalid-field': realProperty.get('willAdmittedToProbateOn')?.errors?.['required']}">
+                      <input matInput [matDatepicker]="datePicker1" placeholder="Select Date" class="date-field cursor-pointer" formControlName="willAdmittedToProbateOn" readonly (click)="datePicker1.open()">
+                      <mat-datepicker-toggle matIconSuffix [for]="datePicker1" (click)="$event.stopPropagation(); datePicker1.open()"></mat-datepicker-toggle>
+                      <mat-datepicker #datePicker1></mat-datepicker>
+                    </mat-form-field>
+                    <div *ngIf="realProperty.get('willAdmittedToProbateOn')?.errors?.['required']" class="error-message">
+                      <span>*required</span>
+                    </div>
+                  </div>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="debtsPaidOrSecured" />
+                    Decedent's known debts have been paid or secured to be paid.
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="sufficientAssetsToPayDebts" />
+                    Sufficient other assets are in hand to pay decedent's known debts.
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="estateInsolventTransferForSupport" />
+                    Estate is insolvent and the transfer shall apply toward the allowance for support.
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="isApplicantAppointedByCourt" (change)="onApplicantAppointedByCourtChange(i)" />
+                    <div class="flex-col">
+                      <div class="mb-1" *ngIf="realProperty.get('isApplicantAppointedByCourt')?.value">
+                        <mat-form-field class="date-picker-field" [ngClass]="{'invalid-field': realProperty.get('applicantAppointedByCourtOn')?.errors?.['required']}">
+                          <input matInput [matDatepicker]="datePicker2" placeholder="Select Date" class="date-field cursor-pointer" formControlName="applicantAppointedByCourtOn" readonly (click)="datePicker2.open()">
+                          <mat-datepicker-toggle matIconSuffix [for]="datePicker2" (click)="$event.stopPropagation(); datePicker2.open()"></mat-datepicker-toggle>
+                          <mat-datepicker #datePicker2></mat-datepicker>
+                        </mat-form-field>
+                        <div *ngIf="realProperty.get('applicantAppointedByCourtOn')?.errors?.['required']" class="error-message">
+                          <span>*required</span>
+                        </div>
+                      </div>
+                      <span class="label-text">Applicant was appointed by this Court and is the qualified and acting executor or administrator of decedent's estate.</span>
+                    </div>
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="executorFailedToFileBeforeDischarge" />
+                    Executor or administrator of decedent's estate failed to file this application before being discharged.
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="applicantExecutorInAnotherState" />
+                    Applicant is the executor or administrator appointed in another state. There is and has been no ancillary administration in Ohio. The real property to be transferred is located in this county.
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="transferSubjectToWrittenContract" />
+                    The transfer is subject to a written contract for the sale and conveyance of the real property, entered into but uncompleted by decedent before death. A copy of the contract is attached.
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="noAdministrationOrContemplated" />
+                    There has been no administration and none is contemplated [R.C. 2113.61(D)].
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="transferPursuantToWill" />
+                    The transfer is pursuant to decedent's Will.
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="transferPursuantToStatutes" />
+                    The transfer is pursuant to the statutes of descent and distribution.
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="transferPursuantToSummaryRelease" />
+                    The transfer is pursuant to summary release from administration [R.C. 2113.031(D)(3)].
+                  </label>
+                </div>
+                <div class="vertical-line"></div>
+                <div class="right-section">
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="haveRealPropertyTrasnferred" (change)="onRealPropertyTransferredChange(i)" />
+                    The real property to be transferred is subject to a charge in favor of the surviving spouse, as computed pursuant to R.C. 2106.11 on attached Exhibit A and as shown on the accompanying Certificate of Transfer, in respect of the unpaid balance of the specific monetary share, which is part of the surviving spouse's total intestate share, in the amount of
+                  </label>
+                  <div class="amount-field-wrapper" *ngIf="realProperty.get('haveRealPropertyTrasnferred')?.value">
+                    <div class="relative">
+                      <span class="currency-symbol">$</span>
+                      <input type="text" formControlName="transferredAmount" (blur)="formatValue(i, 'transferredAmount')" (keypress)="restrictInput($event)" class="amount-field" [ngClass]="{'invalid-field': realProperty.get('transferredAmount')?.errors?.['required']}" />
+                    </div>
+                    <div *ngIf="realProperty.get('transferredAmount')?.errors?.['required']" class="error-message">
+                      <span>*required</span>
+                    </div>
+                  </div>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="haveElectionExercised" />
+                    Spousal elections have been exercised.
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="haveFiledDisclaimer" />
+                    Disclaimers or assignments have been filed.
+                  </label>
+                  <label class="label-text">
+                    <input type="checkbox" formControlName="isTransferInterestInMentionHouse" (change)="onInterestInMentionHouseChange(i)" />
+                    The transfer is of decedent's entire interest in the mansion house to the surviving spouse, who hereby elects to take such interest as part or all of the intestate share and/or allowance for support. [If this paragraph is checked, the following must be completed, and both the surviving spouse and applicant must sign this form]
+                  </label>
+                  <div class="amount-field-wrapper" *ngIf="realProperty.get('isTransferInterestInMentionHouse')?.value">
+                    <div class="flex justify-between mb-5">
+                      <div>
+                        <label class="label-text" style="margin-bottom: 8px;">Interest in mansion house</label>
+                        <div class="relative">
+                          <span class="currency-symbol">$</span>
+                          <input type="text" formControlName="interestInMentionHouse" (blur)="formatValue(i, 'interestInMentionHouse')" (keypress)="restrictInput($event)" class="amount-field" style="width: 160px;" [ngClass]="{'invalid-field': realProperty.get('interestInMentionHouse')?.errors?.['required']}" />
+                        </div>
+                        <div *ngIf="realProperty.get('interestInMentionHouse')?.errors?.['required']" class="error-message">
+                          <span>*required</span>
+                        </div>
+                      </div>
+                      <div>
+                        <label class="label-text" style="margin-bottom: 8px;">Interest in household goods in house</label>
+                        <div class="relative">
+                          <span class="currency-symbol">$</span>
+                          <input type="text" formControlName="interestInHouseholdGoods" (blur)="formatValue(i, 'interestInHouseholdGoods')" (keypress)="restrictInput($event)" class="amount-field" style="width: 160px;" [ngClass]="{'invalid-field': realProperty.get('interestInHouseholdGoods')?.errors?.['required']}" />
+                        </div>
+                        <div *ngIf="realProperty.get('interestInHouseholdGoods')?.errors?.['required']" class="error-message">
+                          <span>*required</span>
+                        </div>
+                      </div>
+                    </div>
+                    <label class="label-text" style="margin-bottom: 8px;">Interest in lots or farm land adjacent to house and used in conjunction with it, which are described in the Certificate of Transfer and which spouse hereby elects to include</label>
+                    <div class="relative">
+                      <span class="currency-symbol">$</span>
+                      <input type="text" formControlName="interestInFarmLand" (blur)="formatValue(i, 'interestInFarmLand')" (keypress)="restrictInput($event)" class="amount-field" style="width: 160px;" [ngClass]="{'invalid-field': realProperty.get('interestInFarmLand')?.errors?.['required']}" />
+                    </div>
+                    <div *ngIf="realProperty.get('interestInFarmLand')?.errors?.['required']" class="error-message">
+                      <span>*required</span>
+                    </div>
+                    <div class="flex justify-between mt-5">
+                      <div style="width: 230px">
+                        <label class="label-text" style="margin-bottom: 8px;">Less: Decedent's share of liens on any and all of the above</label>
+                        <div class="relative">
+                          <span class="currency-symbol">$</span>
+                          <input type="text" formControlName="decedentShare" (blur)="formatValue(i, 'decedentShare')" (keypress)="restrictInput($event)" class="amount-field" style="width: 160px;" [ngClass]="{'invalid-field': realProperty.get('decedentShare')?.errors?.['required'] || realProperty.get('decedentShare')?.errors?.['invalid']}"/>
+                        </div>
+                        <div *ngIf="realProperty.get('decedentShare')?.errors?.['required']" class="error-message">
+                          <span>*required</span>
+                        </div>
+                        <div *ngIf="realProperty.get('decedentShare')?.errors?.['invalid']" class="error-message">
+                          <span>Decedent's share exceeds the total interest.</span>
+                        </div>
+                      </div>
+                      <div style="width: 240px">
+                        <label class="label-text" style="margin-bottom: 8px;">Balance of Specific Monetary Share Remaining</label>
+                        <div class="relative">
+                          <span class="currency-symbol remaining-currency">$</span>
+                          <input type="text" formControlName="remainingBalanceOfMonetaryShare" class="amount-field remaining-field" readonly />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="data.selectedRealAssets.realProperty.length > 1 && i === 0" class="mb-4 flex items-center gap-2 justify-end">
+                <p class="copy-text">Want to copy the same info into below sections?</p>
+                <button class="copy-to-all-button" (click)="copyToAll()" [disabled]="isCopyToAllDisabled()">Copy To All</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="footer">
+        <button
+          class="footer__button footer__button--cancel"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+        <button
+          class="footer__button footer__button--save"
+          [disabled]="transferRealAssetForm.invalid || isFormInvalid()"
+          (click)="onSubmit()"
+        >
+          Save & Next
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="(!data.mode || data.mode === 'edit') && showAssetDistributionForm">
+  <div class="transfer-real-asset">
+    <div class="wrapper asset-distribution">
+      <div class="mid-section">
+        <div class="distribution-form-container">
+          <p class="asset-distribution-heading">Transfer Real Assets</p>
+          <div class="asset-distribution-container">
+            <form [formGroup]="assetDistributionForm">
+              <div formArrayName="distributions">
+                <div *ngFor="let distribution of distributions.controls; let i = index" [formGroupName]="i">
+                  <div class="flex gap-6 mb-8">
+                    <div>
+                      <span class="field-label">Asset</span>
+                      <div class="asset-info-box">
+                        {{ getAddressDisplay(data.selectedRealAssets.realProperty[i]) }}
+                      </div>
+                    </div>
+                    <div formArrayName="transferees">
+                      <div *ngFor="let transferee of getTransferees(i).controls; let j = index" [formGroupName]="j" class="mb-5 relative">
+                        <div class="transferee-percentage-row">
+                          <div class="relative">
+                            <div class="field-label-container">
+                              <div class="field-label">Select Transferee</div>
+                              <div class="add-more-transferee" *ngIf="j === 0" (click)="addMoreTransferee(i)">+ Add More Transferee</div>
+                            </div>
+                            <mat-form-field class="dropdown-field" appearance="fill" [ngClass]="{'invalid-field': transferee.get('name')?.invalid && transferee.get('name')?.touched}">
+                              <mat-select formControlName="name" placeholder="Select Transferee" (selectionChange)="onTransfereeChange($event, i, j)">
+                                <mat-select-trigger>
+                                  <span *ngIf="transferee.get('name')?.value" class="inline-flex gap-1">
+                                    {{ getBeneficiaryDisplay(transferee.get('name')?.value, i) }}
+                                    <button (click)="clearSelection(i, j, $event)">
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                      </svg>
+                                    </button>
+                                  </span>
+                                  <span *ngIf="!transferee.get('name')?.value">Select Transferee</span>
+                                </mat-select-trigger>
+                                <mat-option *ngFor="let beneficiary of filteredBeneficiaryOptionsPerAsset[i]" [value]="beneficiary.value" [ngStyle]="{'display': !beneficiary.isCustom && !beneficiary.disabled ? 'flex' : 'none'}">
+                                  {{ beneficiary.display }}
+                                </mat-option>
+                                <mat-option value="add-new" style="color: #0d99ff !important; font-weight: 600;">+ Add New Transferee</mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                            <div *ngIf="transferee.get('name')?.invalid && transferee.get('name')?.touched" class="error-message validation-message">
+                              <span>*required</span>
+                            </div>
+                          </div>
+                          <div class="flex-col" [ngStyle]="{ 'margin-top': j !== 0 ? '22px' : '0' }">
+                            <div class="relative" *ngIf="j === 0">
+                              <mat-radio-group class="flex gap-4" formControlName="percentageOrFraction" (change)="onPercentageOrFractionChange(i, j)">
+                                <mat-radio-button value="percentage">Percent</mat-radio-button>
+                                <mat-radio-button value="fraction">Fraction</mat-radio-button>
+                              </mat-radio-group>
+                            </div>
+                            <div class="relative" *ngIf="transferee.get('percentageOrFraction')?.value === 'percentage'">
+                              <input formControlName="percentage" type="text" class="percentage-field" (keypress)="restrictInput($event)" [ngClass]="{'invalid-field': transferee.get('percentage')?.invalid && transferee.get('percentage')?.touched}" />
+                              <span class="percentage-symbol">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M15.8334 4.16675L4.16675 15.8334" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                  <path d="M5.41659 7.49992C6.56718 7.49992 7.49992 6.56718 7.49992 5.41659C7.49992 4.26599 6.56718 3.33325 5.41659 3.33325C4.26599 3.33325 3.33325 4.26599 3.33325 5.41659C3.33325 6.56718 4.26599 7.49992 5.41659 7.49992Z" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                  <path d="M14.5833 16.6667C15.7339 16.6667 16.6667 15.7339 16.6667 14.5833C16.6667 13.4327 15.7339 12.5 14.5833 12.5C13.4327 12.5 12.5 13.4327 12.5 14.5833C12.5 15.7339 13.4327 16.6667 14.5833 16.6667Z" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                              <div *ngIf="transferee.get('percentage')?.errors?.['required'] && transferee.get('percentage')?.touched" class="error-message validation-message">
+                                <span>*required</span>
+                              </div>
+                              <div *ngIf="(transferee.get('percentage')?.errors?.['min'] || transferee.get('percentage')?.errors?.['max']) && transferee.get('percentage')?.touched" class="error-message validation-message">
+                                <span>Invalid Percentage</span>
+                              </div>
+                            </div>
+                            <div class="relative" *ngIf="transferee.get('percentageOrFraction')?.value === 'fraction'">
+                              <mat-form-field class="dropdown-field fraction-field" appearance="fill" [ngClass]="{'invalid-field': transferee.get('fraction')?.invalid && transferee.get('fraction')?.touched}">
+                                <mat-select formControlName="fraction" placeholder="Select Fraction">
+                                  <mat-option value="1/2">1/2</mat-option>
+                                  <mat-option value="1/3">1/3</mat-option>
+                                  <mat-option value="1/4">1/4</mat-option>
+                                  <mat-option value="1/5">1/5</mat-option>
+                                </mat-select>
+                              </mat-form-field>
+                              <div *ngIf="transferee.get('fraction')?.invalid && transferee.get('fraction')?.touched" class="error-message validation-message">
+                                <span>*required</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div *ngIf="getTransferees(i).length > 1" class="delete-transferee" (click)="removeTransferee(i, j)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path fill-rule="evenodd" clip-rule="evenodd" d="M11.4519 2.08008H8.1561C7.37675 2.07804 6.69277 2.59986 6.49058 3.35375C6.48663 3.36847 6.48315 3.38332 6.48014 3.39826L6.19775 4.80194H3.18826C2.79062 4.80194 2.46826 5.1243 2.46826 5.52194C2.46826 5.91959 2.79062 6.24194 3.18826 6.24194H16.4119C16.8095 6.24194 17.1319 5.91959 17.1319 5.52194C17.1319 5.1243 16.8095 4.80194 16.4119 4.80194H13.4073L13.1219 3.39695C13.119 3.3826 13.1156 3.36834 13.1119 3.3542C12.9107 2.60226 12.2289 2.08008 11.4519 2.08008ZM11.9379 4.80194L11.7165 3.71176C11.6793 3.59826 11.5727 3.52008 11.4519 3.52008H8.15504H8.15257V3.52008C8.03027 3.51966 7.92349 3.59773 7.88596 3.71158L7.6666 4.80194H11.9379ZM4.21469 7.31952C4.61128 7.29054 4.95627 7.58855 4.98525 7.98514L5.47481 14.6856L5.47482 14.6857C5.54856 15.6965 6.39044 16.4791 7.403 16.4791H12.1974C13.2108 16.4791 14.0519 15.6965 14.1256 14.6865L14.1256 14.6864L14.6152 7.98515C14.6441 7.58856 14.9891 7.29055 15.3857 7.31952C15.7823 7.34849 16.0803 7.69347 16.0513 8.09006L15.5618 14.7913L15.5618 14.7914C15.4332 16.5536 13.9658 17.9191 12.1974 17.9191H7.403C5.63545 17.9191 4.1673 16.5536 4.03864 14.7906L4.03864 14.7905L3.54907 8.09007C3.5201 7.69349 3.81811 7.3485 4.21469 7.31952Z" fill="#EA0F0B"/>
+                            </svg>                            
+                          </div>
+                        </div>
+                        <div class="backdrop" *ngIf="showBackdrop" (click)="cancelNewTransfereeForm()"></div>
+                        <div class="transferee-form-wrapper" *ngIf="transferee.get('showAdditionalFields')?.value">
+                          <div class="new-transferee-form">
+                            <form [formGroup]="newTransfereeForm">
+                              <div class="field-row">
+                                <div class="field">
+                                  <label>Name<sup class="text-red-400">*</sup></label>
+                                  <input formControlName="name" type="text" placeholder="Enter Name" [ngClass]="{'invalid-field': newTransfereeForm.get('name')?.touched && newTransfereeForm.get('name')?.invalid}" />
+                                  <div *ngIf="newTransfereeForm.get('name')?.touched && newTransfereeForm.get('name')?.invalid" class="error-message">*required</div>
+                                </div>
+                                <div class="field">
+                                  <label>Street Address<sup class="text-red-400">*</sup></label>
+                                  <input formControlName="streetAddress" type="text" placeholder="Enter Street Address" [ngClass]="{'invalid-field': newTransfereeForm.get('streetAddress')?.touched && newTransfereeForm.get('streetAddress')?.invalid}" />
+                                  <div *ngIf="newTransfereeForm.get('streetAddress')?.touched && newTransfereeForm.get('streetAddress')?.errors?.['required']" class="error-message">*required</div>
+                                </div>
+                                <div class="field">
+                                  <label>City<sup class="text-red-400">*</sup></label>
+                                  <input formControlName="city" type="text" placeholder="Enter City" [ngClass]="{'invalid-field': newTransfereeForm.get('city')?.touched && newTransfereeForm.get('city')?.invalid}" />
+                                  <div *ngIf="newTransfereeForm.get('city')?.touched && newTransfereeForm.get('city')?.invalid" class="error-message">*required</div>
+                                </div>
+                              </div>
+                              <div class="field-row">
+                                <div class="field" style="width: 212px;">
+                                  <label>State<sup class="text-red-400">*</sup></label>
+                                  <app-searchable-dropdown
+                                    [items]="states"
+                                    [displayKey]="'name'"
+                                    [valueKey]="'value'"
+                                    [placeholder]="'Select State'"
+                                    [isSelected]="newTransfereeForm.get('state')?.value || 'OH'"
+                                    (valueSelected)="onStateSelect($event)"
+                                  ></app-searchable-dropdown>
+                                  <div *ngIf="newTransfereeForm.get('state')?.touched && newTransfereeForm.get('state')?.invalid" class="error-message">*required</div>
+                                </div>
+                                <div class="field" style="width: 212px;">
+                                  <label>Zip Code<sup class="text-red-400">*</sup></label>
+                                  <input formControlName="zipCode" appNumeric minlength="5" maxlength="6" required type="text" placeholder="Enter Zip Code" [ngClass]="{'invalid-field': newTransfereeForm.get('zipCode')?.touched && newTransfereeForm.get('zipCode')?.invalid}" />
+                                  <div *ngIf="newTransfereeForm.get('zipCode')?.touched && newTransfereeForm.get('zipCode')?.invalid" class="error-message">
+                                    <div *ngIf="newTransfereeForm.get('zipCode')?.errors?.['required']">*required</div>
+                                    <div *ngIf="newTransfereeForm.get('zipCode')?.errors?.['minlength']">Zipcode must be 5 characters long.</div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="buttons">
+                                <button type="button" (click)="cancelNewTransfereeForm()">Cancel</button>
+                                <button type="button" (click)="saveNewTransferee()" [disabled]="newTransfereeForm.invalid">Add</button>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="distribution-footer">
+          <button
+            class="footer__button footer__button--cancel"
+            (click)="onBack()"
+          >
+            Back
+          </button>
+          <button
+            class="footer__button footer__button--save"
+            [disabled]="assetDistributionForm.invalid"
+            (click)="onSave()"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="data.mode === 'success'">
+  <div class="transfer-real-asset">
+    <div class="success-container">
+      <div class="success-message">
+        <img src="assets/images/brand/survey_complete.gif" alt="">
+        <h3 class="completed-text">Form Completed!</h3>
+        <p class="description">Thank you! Your form has been completed successfully.</p>
+        <button class="close-btn" (click)="onCancel(true)">Close Window</button>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="data.mode === 'undo'">
+  <div class="transfer-real-asset">
+    <div class="remove-wrapper">
+      <div class="remove-header">
+          <div class="header__title">Confirmation</div>
+          <div class="cursor-pointer" (click)="onCancel()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 6L18 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M18 6L6 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+          </div>
+      </div>
+      <div class="dialog-body">
+        <p class="description">Are you sure you want to remove this from completed and move to available assets?</p>
+      </div>
+      <div class="remove-footer">
+          <button class="remove-footer__button remove-footer__button--cancel" (click)="onCancel()">No, Cancel</button>
+          <button class="remove-footer__button remove-footer__button--save !bg-[#EA0F0B]" (click)="onSuccess()">Yes, Remove</button>
+      </div>
+    </div>
+  </div>
+</ng-container>

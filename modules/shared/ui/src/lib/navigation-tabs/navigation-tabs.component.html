@@ -1,0 +1,10 @@
+<div class="tabs-container">
+    <ul class="tabs-list">
+        <li *ngFor="let tab of tabs; let i = index"
+            [class.active]="isActiveTab(tab.route)">
+            <a [routerLink]="tab.route">{{ tab.label }}</a>
+        </li>
+
+    </ul>
+    
+</div>

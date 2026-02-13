@@ -1,0 +1,87 @@
+.trial-expired-modal {
+  .modal-content {
+    background: white;
+    width: 461px;
+    border-radius: 16px;
+    border: 1px solid #E5E7EB;
+    padding: 36px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+  }
+
+  .icon-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom:20px;
+  }
+
+  .title {
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #2E4360;
+    margin: 0 0 5px;
+  }
+
+  .description {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #374151;
+    margin: 0 0 17px;
+    line-height: 1.5;
+
+    strong {
+      font-weight: 600;
+    }
+  }
+
+  .light-description {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #6B7280;
+    margin: 0 0 20px;
+    line-height: 1.5;
+  }
+
+  .upgrade-button {
+    width: 100%;
+    padding: 9px 16px;
+    // background: var(--primary-400, #0EA5E9);
+    color: white;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    margin: 0 0 20px;
+    transition: background-color 0.2s;
+    &:focus, &:active {
+      outline: none;
+    }
+    &:hover {
+      background: #3B82F6;
+    }
+  }
+
+  .continue-link {
+    background: none;
+    border: none;
+    color: #374151;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 0;
+    margin: 0;
+
+    &:hover {
+      color: #111827;
+    }
+  }
+}

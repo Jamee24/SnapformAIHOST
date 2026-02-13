@@ -1,0 +1,14 @@
+{
+  "environmentName": "PRODUCTION",
+  "backendUrl": "https://public-api.66.181.74.114.nip.io/graphql/",
+  "webApiKey": null,
+  "apiGateWayUrl": "https://public-api.66.181.74.114.nip.io/graphql/",
+  "openingSurveyUrl": "",
+  "clientId": "",
+  "tenantId": "",
+  "remoteJs": "https://survey.pkesq.com/remoteEntry.js",
+  "surveyUrl": "https://survey.pkesq.com/",
+  "redirectURI": "https://app.pkesq.com",
+  "authority": "https://login.microsoftonline.com/7315d587-1845-43d6-a7d2-2c51c11bcd98",
+  "flagFeatureId": "A5CYieMBKdCBQketCLpJW5"
+}

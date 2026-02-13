@@ -1,0 +1,36 @@
+a {
+  text-decoration: none;
+}
+
+.custom-button {
+  padding: 5px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-button:hover {
+  background-color: rgb(231 245 255 / var(--tw-bg-opacity));
+  border-color: rgb(13 153 255 / var(--tw-text-opacity));
+}
+
+.i-icon {
+  margin-right: 5px; /* Adjust as needed */
+}
+
+
+.fontText{
+  font-weight: 500;
+  color: #121B26;
+  font-family: "Inter", sans-serif;
+
+}
+
+
+.fontFamily{
+  font-family: "Inter", sans-serif;
+}

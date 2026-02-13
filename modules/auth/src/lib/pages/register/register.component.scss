@@ -1,0 +1,9 @@
+.auth-container {
+  font-family: 'Inter', sans-serif;
+  .left-screen {
+    background: #f8f6f3 url('/assets/images/auth/left-screen-bg.png') no-repeat
+      center center;
+    background-size: cover;
+    padding: 50px;
+  }
+}

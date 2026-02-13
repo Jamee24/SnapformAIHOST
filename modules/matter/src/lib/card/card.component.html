@@ -1,0 +1,113 @@
+<div class="card">
+    <div class="card-body flex flex-col gap-4">
+        <div class="flex items-center gap-2">
+            <!-- <ng-container *ngIf="hasAvatar; else icon"> -->
+            <ng-container *ngIf="hasAvatar">
+                <span class="avatar" [appColorScheme]="index">{{ getAvatarLetters(item?.title) }}</span>
+            </ng-container>
+            <!-- <ng-template #icon>
+                <span class="title-icon">
+                    <ng-content select="[title-icon]"></ng-content>
+                </span>
+            </ng-template> -->
+            <h4 class="card-title" [attr.title]="item.title">
+                {{ item.title.length > 25 ? ( item.title | slice: 0: 25 ) + '...' : item.title }}
+            </h4>
+            <ng-container *ngIf="showStatus">
+                <span class="card-status" [ngClass]="item.isActive ? 'active' : 'inactive'">
+                    {{ item.isActive ? "Active" : "Inactive" }}
+                </span>
+                <ng-container *ngIf="item.isPrimaryAddress || item.isPrimary">
+                    <span class="card-status primary" title="Primary">Primary</span>
+                </ng-container>
+            </ng-container>
+            <div class="actions" *ngIf="hideAction">
+                <ng-container *ngIf="!showMenuIcon; else menuIconBlock">
+                    <button class="mr-4" (click)="handleEditClick(index)">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M11.4561 17.0358H17.5M9.18401 5.00071L13.7276 8.48998M10.65 3.16233C11.2964 2.38982 12.4583 2.27655 13.2469 2.90978C13.2905 2.94413 14.6912 4.03232 14.6912 4.03232C15.5575 4.55599 15.8266 5.66925 15.2912 6.51882C15.2627 6.56432 7.34329 16.4704 7.34329 16.4704C7.07981 16.7991 6.67986 16.9931 6.25242 16.9978L3.21961 17.0358L2.53628 14.1436C2.44055 13.7369 2.53628 13.3098 2.79975 12.9811L10.65 3.16233Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <ng-container *ngIf="!hideDeleteAction">
+                        <button (click)="handleDeleteClick(index)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path fill-rule="evenodd" clip-rule="evenodd" d="M11.4524 2.08008H8.15659C7.37723 2.07804 6.69325 2.59986 6.49107 3.35375C6.48712 3.36847 6.48364 3.38332 6.48063 3.39826L6.19824 4.80194H3.18875C2.7911 4.80194 2.46875 5.1243 2.46875 5.52194C2.46875 5.91959 2.7911 6.24194 3.18875 6.24194H16.4124C16.81 6.24194 17.1324 5.91959 17.1324 5.52194C17.1324 5.1243 16.81 4.80194 16.4124 4.80194H13.4078L13.1224 3.39695C13.1195 3.3826 13.1161 3.36834 13.1124 3.3542C12.9112 2.60226 12.2294 2.08008 11.4524 2.08008ZM11.9384 4.80194L11.7169 3.71176C11.6798 3.59826 11.5732 3.52008 11.4524 3.52008H8.15553H8.15305V3.52008C8.03076 3.51966 7.92398 3.59773 7.88645 3.71158L7.66709 4.80194H11.9384ZM4.21518 7.31952C4.61177 7.29054 4.95676 7.58855 4.98573 7.98514L5.4753 14.6856L5.47531 14.6857C5.54905 15.6965 6.39093 16.4791 7.40349 16.4791H12.1979C13.2113 16.4791 14.0524 15.6965 14.1261 14.6865L14.1261 14.6864L14.6157 7.98515C14.6446 7.58856 14.9896 7.29055 15.3862 7.31952C15.7828 7.34849 16.0808 7.69347 16.0518 8.09006L15.5623 14.7913L15.5623 14.7914C15.4336 16.5536 13.9663 17.9191 12.1979 17.9191H7.40349C5.63593 17.9191 4.16778 16.5536 4.03913 14.7906L4.03912 14.7905L3.54956 8.09007C3.52059 7.69349 3.81859 7.3485 4.21518 7.31952Z" fill="#68717C"/>
+                            </svg>
+                        </button>
+                    </ng-container>
+                </ng-container>
+                <ng-template #menuIconBlock>
+                    <button (click)="toggleMenu()" aria-label="More options">
+                        <!-- 3 dot icon SVG -->
+                        <i-icon [name]="'three-dots'"></i-icon>
+                    </button>
+                    <div class="menu-options" *ngIf="menuOpen">
+                        <ng-container *ngFor="let option of menuOptions">
+                            <button (click)="selectMenuOption(option)" 
+                                    [disabled]="(option.label === 'Set as Primary' && (item.isPrimary || item.isPrimaryAddress)) || (option.label === 'Delete' && (item.isPrimary || item.isPrimaryAddress))">
+                                <i-icon *ngIf="option.icon" [name]="option.icon" [width]="'w-4'" [height]="'h-4'" 
+                                        [ngClass]="{
+                                            'text-red-500': option.danger && (option.label === 'Delete' && !(item.isPrimaryAddress)),
+                                            'text-gray-400 cursor-not-allowed': (option.label === 'Set as Primary' || option.label === 'Delete') && (item.isPrimary || item.isPrimaryAddress)
+                                        }"></i-icon>
+                                <span class="menu-option-label" 
+                                      [ngClass]="{
+                                          'text-red-500': option.danger && (option.label === 'Delete' && !(item.isPrimaryAddress)),
+                                          'text-gray-400 cursor-not-allowed': (option.label === 'Set as Primary' || option.label === 'Delete') && (item.isPrimary || item.isPrimaryAddress)
+                                      }">{{ option.label }}</span>
+                            </button>
+                        </ng-container>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+
+        <!-- Phone Number Field -->
+        <ng-container *ngIf="item[phoneNumberField]">
+            <div class="flex items-center gap-3">
+                <span class="icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9.60976 10.3933C12.934 13.7166 13.6881 9.87194 15.8047 11.987C17.8452 14.027 19.018 14.4357 16.4327 17.0203C16.1088 17.2805 14.0513 20.4116 6.82048 13.1827C-0.411252 5.95301 2.71797 3.89338 2.97829 3.56963C5.56987 0.977879 5.97153 2.15749 8.01205 4.19745C10.1286 6.31342 6.28553 7.07002 9.60976 10.3933Z" fill="#041325"/>
+                    </svg>
+                </span>
+                <span class="text" [attr.title]="formatPhoneNumber(item[phoneNumberField])">{{ formatPhoneNumber(item[phoneNumberField]) }}</span>
+            </div>
+        </ng-container>
+
+        <!-- Primary Field -->
+        <ng-container *ngIf="item.primary && phoneNumberField !== 'primary'">
+            <div class="flex items-center gap-3">
+                <span class="icon">
+                    <ng-content select="[primary-icon]"></ng-content>
+                </span>
+                <span class="text" [attr.title]="item.primary">
+                    {{ item.primary.length > 40 ? ( item.primary | slice: 0: 40 ) + '...' : item.primary }}
+                </span>
+            </div>
+        </ng-container>
+        
+        <!-- Secondary Field -->
+        <ng-container *ngIf="item.secondary && phoneNumberField !== 'secondary'">
+            <div class="flex items-center gap-3">
+                <span class="icon">
+                    <ng-content select="[secondary-icon]"></ng-content>
+                </span>
+                <span class="text" [attr.title]="item.secondary">
+                    {{ item.secondary.length > 40 ? ( item.secondary | slice: 0: 40 ) + '...' : item.secondary }}
+                </span>
+            </div>
+        </ng-container>
+        
+        <!-- Ternary Field -->
+        <ng-container *ngIf="item.ternary && phoneNumberField !== 'ternary'">
+            <div class="flex items-center gap-3">
+                <span class="icon">
+                    <ng-content select="[ternary-icon]"></ng-content>
+                </span>
+                <span class="text" [attr.title]="item.ternary">
+                    {{ item.ternary.length > 40 ? ( item.ternary | slice: 0: 40 ) + '...' : item.ternary }}
+                </span>
+            </div>
+        </ng-container>
+    </div>
+</div>

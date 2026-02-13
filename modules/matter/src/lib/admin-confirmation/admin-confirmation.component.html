@@ -1,0 +1,73 @@
+
+<section class="add-attorney-wrapper">
+      <header class="modalHeader"> 
+        <h2 class="modalTitle">Reassign Active Matters Before Deactivation</h2>
+        <button (click)="closeDialog()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 6L18 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 6L6 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>  
+        </button>
+      </header>
+  
+      <ng-container *ngIf="isLoading; else content">
+          <main class="modalContentWrapper">
+              <p class="text-center text-lg font-bold">Loading...</p>
+          </main>
+      </ng-container>
+  
+      <ng-template #content>
+          <ng-container *ngIf="associatedData.length > 0; else noMatterAssignedDialog">
+              <main class="modalContentWrapper h-80">
+                <h4>Are you sure you want to {{ data.action === 'inactive' ? 'deactivate': 'delete' }} <span class="activeName"> “{{ name }}” ?</span> </h4>
+                <p>{{ name }} is currently assigned to {{associatedData.length}} {{ dependent }}(s) in the system. Please select the {{ type }}(s) to whom the {{ dependent }}(s) will be reassigned:</p>
+              
+                <div class="attorneyTableWrapper">
+                  <table aria-describedby="">
+                    <thead>
+                      <tr>
+                        <th>Matter ID</th>
+                        <th>Matter Name</th>
+                        <th>Reassign {{ titleCase(type) }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of associatedData; let i = index">
+                        <td>{{ item.matterId }}</td>
+                        <td>{{ item.matterName }}</td>
+                        <td>
+                          <div class="attorney-list">
+                              <mat-form-field appearance="fill">
+                                <mat-label>Select {{ titleCase(type) }}</mat-label>
+                                <mat-select>
+                                  <mat-option (click)="onAttorneyChange(attorney, item)" *ngFor="let attorney of attorneys" [value]="attorney.iid">
+                                    {{ attorney.name }}
+                                  </mat-option>
+                                </mat-select>
+                              </mat-form-field>
+                            </div>
+                        </td>
+                      </tr>      
+                    </tbody>
+                  </table>
+                </div>
+              </main>
+          </ng-container>
+      
+          <ng-template #noMatterAssignedDialog>
+              <main class="modalContentWrapper">
+                  <h4>Are you sure you want to {{ data.action === 'inactive' ? 'deactivate': 'delete' }} <span class="activeName"> “{{ name }}”?</span> </h4>
+              </main>
+          </ng-template>
+      </ng-template>
+      
+      <footer class="footerBtnsWrapper">
+        <button class="btnCancel" mat-dialog-close (click)="handleFail()">No, Cancel</button>
+        <ng-container *ngIf="data.action === 'inactive'; else deleteBtn">
+          <button class="btnInactive" [disabled]="isDisabled" (click)="handleSuccess()">Yes, Deactivate</button> 
+        </ng-container>
+        <ng-template #deleteBtn>
+          <button class="btnDelete" [disabled]="isDisabled" (click)="handleSuccess()">Yes, Delete</button> 
+        </ng-template>
+      </footer>
+</section>

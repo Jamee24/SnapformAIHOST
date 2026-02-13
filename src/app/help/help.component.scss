@@ -1,0 +1,367 @@
+/* ===== Global Background ===== */
+/* ===== Global Background ===== */
+
+.app-help {
+  background: #FBFBFB !important;
+  width: 100%;
+  min-height: 100vh;
+  display: block;
+}
+
+
+html, body, app-root {
+  margin: 0;
+  padding: 0;
+  background-color: #FBFBFB !important;
+  height: 100%;
+}
+
+.no-results-card {
+  justify-content: center;
+  text-align: center;
+}
+
+.no-results-card .article-header {
+  justify-content: center;
+}
+
+.no-results-card .read-more {
+  display: none;
+}
+
+
+/* ===== Help Center Wrapper ===== */
+.help-center {
+  display: flex;
+  flex-direction: row;      /* ✅ force horizontal layout */
+  justify-content: center;
+  align-items: flex-start;
+  background: #FBFBFB;
+  min-height: 100%;
+  gap: 24px;
+  width: 100%;   /* full width */
+  margin: 0;           /* remove center margin */
+  padding: 20px 40px;
+}
+
+
+/* ===== Sidebar ===== */
+/* ===== Sidebar ===== */
+/* ===========================
+   SIDEBAR MAIN WRAPPER
+   =========================== */
+
+/* --- Sidebar container --- */
+.help-sidebar {
+  width: 280px;
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  overflow: hidden;   
+  height: 100%;       /* ⭐ IMPORTANT — fixes your white line issue */
+}
+
+.help-sidebar .topic-list li {
+  padding: 16px 24px;
+  font-size: 15px;
+  color: #1A1A1A;
+  border-bottom: 1px solid #E5E5E5;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  font-weight: 400;
+}
+
+/* Remove border from last item */
+.help-sidebar .topic-list li:last-child {
+  border-bottom: none;
+}
+
+/* ACTIVE STATE */
+.help-sidebar .topic-list li.active {
+  background: #F0F5FF !important;
+  font-weight: 600 !important;
+  color: #000 !important;
+}
+
+
+
+
+
+
+
+/* ===== Main Content Area ===== */
+/* ===== Main Content Area ===== */
+.help-content {
+  display: flex;
+  background: #FBFBFB;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+
+  /* ⭐ SCROLLABLE SECTION ⭐ */
+  height: 90vh;
+    
+    overflow-y: auto;
+    overflow-x: hidden; 
+}
+
+
+.help-wrapper{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 80%;
+}
+
+.search-wrapper{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.main-wrapper {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  width: 100%;
+  gap: 24px;
+
+  /* ⭐ gurrantees sidebar + content align properly ⭐ */
+  height: auto;
+}
+
+
+/* ===== Search Bar ===== */
+.search-box {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+
+  input {
+    width: 300px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      border-color: #0078ff;
+    }
+  }
+}
+
+/* ===== Article Cards ===== */
+.articles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* left alignment */
+  gap: 16px;
+  background-color: #FBFBFB;
+  width: 50vw;
+  overflow: visible; 
+}
+
+
+.article-card {
+  width: 100%;
+
+  background: #FFFFFF;
+  border: 1px solid #EEEEEE;
+  border-radius: 8px;
+
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: visible; 
+
+  /* auto height - matches figma dynamically */
+  height: auto !important;
+  min-height: auto;
+
+  box-shadow: 0px 1px 3px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+}
+
+
+.article-card:hover {
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.article-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.6;
+  max-width: 100%;
+}
+
+
+.article-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #222;
+  }
+
+  p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+
+  /* ⭐ MULTI-LINE ELLIPSIS SUPPORT ⭐ */
+  display: box;            /* ⚡ Standard fallback */
+  
+  -webkit-box-orient: vertical;
+  box-orient: vertical;    /* ⚡ Standard fallback */
+
+  line-clamp: 3;           /* Standard */
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 600px;
+}
+
+
+  .read-more {
+    border: none;
+    background: none;
+    color: #0078ff;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: flex-end;
+    font-size: 14px;
+
+    &:hover {
+      color: #005fcc;
+      text-decoration: underline;
+    }
+  }
+
+  .help-img {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  max-width: 90%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+@keyframes expand {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.expanded-content p img {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  max-width: 90%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.expanded-content p + img,
+.expanded-content img + p {
+  margin-top: 20px;
+}
+ 
+.help-header {
+  width: 100%;     /* full width */
+  padding: 20px 40px;
+  background-color: #FBFBFB;
+  display: flex;
+  align-items: center;
+}
+
+
+.help-top-logo {
+  height: 28px;
+  width: auto;
+}
+
+.expanded-content {
+  margin-top: 16px;
+  padding-top: 16px;
+
+  /* Remove separate card feel */
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+  
+  /* Optional: add a divider between summary and expanded section */
+  border-top: 1px solid #E5E7EB;
+
+  /* Keep nice text formatting */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  line-height: 1.7;
+  font-size: 15px;
+  color: #333;
+  overflow: visible;
+}
+.article-card.expanded {
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.10);
+  border-color: #dcdcdc;
+}
+
+
+
+/* headings inside article */
+.expanded-content h2,
+.expanded-content h3 {
+  margin-top: 0;
+  font-weight: 600;
+  color: #1F2A37; /* figma dark blue-ish */
+}
+
+.expanded-content h2 {
+  font-size: 24px;       /* match Figma */
+}
+
+.expanded-content h3 {
+  font-size: 18px;       /* subsection heading */
+}
+
+/* paragraphs */
+.expanded-content p {
+  margin: 0;
+  color: #4A5568;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* horizontal rule */
+.expanded-content hr {
+  border: none;
+  border-top: 1px solid #E5E7EB;
+  margin: 8px 0 0 0;
+}
+
+/* images */
+.expanded-content img {
+  width: 100%;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+
+
+
+

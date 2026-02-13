@@ -1,0 +1,55 @@
+<div class="left-section">
+    <div class="user-info">
+        <span class="back-button" (click)="goBack()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.83301 8.18298L12.833 8.18298" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.86621 12.1993L2.83288 8.18329L6.86621 4.16663" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back
+        </span>
+        <div class="profile">
+          <div class="avatar" [appColorScheme]="randomIndex">{{ getAvatarLetters(userData?.client?.firstName + " " + userData?.client?.lastName) }}</div>
+          <div class="user-details">
+            <h3>{{ userData?.client?.firstName || userData?.client?.lastName
+                ? (userData?.client?.firstName || '') + ' ' + (userData?.client?.lastName || '')
+                : '-' }}</h3>
+            <p>{{ userData?.client?.emailAddress || '-' }}</p>
+          </div>
+          <button class="edit-button" 
+            *ngIf="!isReadOnlyMode"  
+          (click)="onClientEdit()"
+            [disabled]="isReadOnlyMode"
+            [class.opacity-50]="isReadOnlyMode"
+            [class.cursor-not-allowed]="isReadOnlyMode"
+            [class.pointer-events-none]="isReadOnlyMode">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.4561 17.0358H17.5M9.18401 5.00071L13.7276 8.48998M10.65 3.16233C11.2964 2.38982 12.4583 2.27655 13.2469 2.90978C13.2905 2.94413 14.6912 4.03232 14.6912 4.03232C15.5575 4.55599 15.8266 5.66925 15.2912 6.51882C15.2627 6.56432 7.34329 16.4704 7.34329 16.4704C7.07981 16.7991 6.67986 16.9931 6.25242 16.9978L3.21961 17.0358L2.53628 14.1436C2.44055 13.7369 2.53628 13.3098 2.79975 12.9811L10.65 3.16233Z" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>                
+          </button>
+        </div>
+        <div class="info">
+            <div class="info-items">
+                <p class="heading">Phone Number</p>
+                <p class="description">{{ formatPhoneNumber(userData?.client?.primaryPhoneNumber) || '-' }}</p>
+            </div>
+            <div class="info-items">
+                <p class="heading">Address</p>
+                <p class="description">{{ formatAddress(userData?.client) || '-' }}</p>
+            </div>
+            <div class="info-items">
+                <p class="heading">Created On</p>
+                <p class="description">{{ formatDate(userData?.createdOn) || '-' }}</p>
+            </div>
+            <div class="info-items">
+                <p class="heading">Updated On</p>
+                <p class="description">{{ getRelativeTime(userData?.uploadedOn) || '-' }}</p>
+            </div>
+        </div>
+    </div>
+    <button class="close-matter-button" [ngClass]="userData?.status === 'active' ? 'close' : 'reopen'" (click)="onCloseMatter()"
+        [disabled]="isReadOnlyMode"
+        [class.opacity-50]="isReadOnlyMode"
+        [class.cursor-not-allowed]="isReadOnlyMode"
+        [class.pointer-events-none]="isReadOnlyMode"
+      >{{ userData?.status === 'active' ? "Close Matter" : "Reopen Matter" }}</button>
+</div>  

@@ -1,0 +1,14 @@
+{
+  "environmentName": "PROD1",
+  "backendUrl": "https://localhost",
+  "webApiKey": null,
+  "apiGateWayUrl": "https://public-api.snapformai.com/graphql",
+  "openingSurveyUrl": "",
+  "clientId": "",
+  "tenantId": "",
+  "remoteJs": "https://survey.snapformai.com/remoteEntry.js",
+  "surveyUrl": "https://survey.snapformai.com/",
+  "redirectURI": "http://localhost:5500",
+  "authority": "https://login.microsoftonline.com/7ce903ed-7887-4fcb-a13d-979254948e6b",
+  "flagFeatureId": "A5CYieMBKdCBQketCLpJW5"
+}

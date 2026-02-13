@@ -1,0 +1,112 @@
+<div class="w-full">
+    <form [formGroup]="dataForm" (ngSubmit)="onSubmit()">
+        <!-- First Name and Last Name fields -->
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <!-- First Name -->
+            <div class="flex flex-col">
+                <label class="block text-sm font-medium text-typo-900 mb-2" for="first-name">
+                    First Name<span class="text-red-500 ml-1">*</span>
+                </label>
+                <input trimInput type="text" data-locator="user-first-name" id="first-name" formControlName="firstName"
+                    placeholder="Enter First Name"
+                    class="auth-input"
+                    [ngClass]="{
+                        '!border-red-500': dataForm.get('firstName')?.invalid && dataForm.get('firstName')?.touched,
+                        'bg-gray-100 cursor-not-allowed opacity-60': dataForm.get('firstName')?.disabled
+                    }" />
+                <!-- Show error message if the field is required and invalid -->
+                <p *ngIf="dataForm.get('firstName')?.invalid && dataForm.get('firstName')?.touched"
+                    class="mt-2 text-xs text-red-500">
+                    First Name is required.
+                </p>
+            </div>
+            <!-- Last Name -->
+            <div class="flex flex-col">
+                <label class="block text-sm font-medium text-typo-900 mb-2" for="last-name">
+                    Last Name<span class="text-red-500 ml-1">*</span>
+                </label>
+                <input trimInput type="text" data-locator="user-last-name" id="last-name" formControlName="lastName"
+                    placeholder="Enter Last Name"
+                    class="auth-input"
+                    [ngClass]="{
+                        '!border-red-500': dataForm.get('lastName')?.invalid && dataForm.get('lastName')?.touched,
+                        'bg-gray-100 cursor-not-allowed opacity-60': dataForm.get('lastName')?.disabled
+                    }" />
+                <!-- Show error message if the field is required and invalid -->
+                <p *ngIf="dataForm.get('lastName')?.invalid && dataForm.get('lastName')?.touched"
+                    class="mt-2 text-xs text-red-500">
+                    Last Name is required.
+                </p>
+            </div>
+        </div>
+
+        <!-- Email field -->
+        <div class="flex flex-col mb-6">
+            <label class="block text-sm font-medium text-typo-900 mb-2" for="email">
+                Email<span class="text-red-500 ml-1">*</span>
+            </label>
+            <input trimInput (focusout)="checkEmailOnFocusOut()" type="email" data-locator="user-email" id="email"
+                formControlName="email" placeholder="Enter your email"
+                class="auth-input"
+                [ngClass]="{
+                    '!border-red-500': dataForm.get('email')?.invalid && dataForm.get('email')?.touched,
+                    'bg-gray-100 cursor-not-allowed opacity-60': dataForm.get('email')?.disabled
+                }" />
+            <!-- Show error message if email is required or invalid -->
+            <ng-container *ngIf="dataForm.get('email')?.invalid && dataForm.get('email')?.touched">
+                <p *ngIf="dataForm.get('email')?.errors?.['emailExists']" class="mt-2 text-xs text-red-500">
+                    This email is already in use.
+                </p>
+                <p *ngIf="dataForm.get('email')?.errors?.['invalidEmail']" class="mt-2 text-xs text-red-500">
+                    Please enter a valid email address.
+                </p>
+                <p *ngIf="dataForm.get('email')?.errors?.['required']" class="mt-2 text-xs text-red-500">
+                    Email is required.
+                </p>
+            </ng-container>
+        </div>
+
+        <!-- Password field -->
+        <div class="flex flex-col mb-6">
+            <label class="block text-sm font-medium text-typo-900 mb-2" for="password">
+                Password<span class="text-red-500 ml-1">*</span>
+            </label>
+            <div class="relative">
+                <input trimInput [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
+                    placeholder="Enter your password" data-locator="user-password"
+                    class="w-full pr-10 border auth-input"
+                    [ngClass]="{'!border-red-500': dataForm.get('password')?.invalid && dataForm.get('password')?.touched}" minlength="8"  />
+                <span class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
+                    (click)="toggleShowPassword()">
+                    <!-- Eye SVG for the toggle -->
+                    <ng-container *ngIf="!showPassword">
+                        <i-icon [name]="'eye-closed'" class="w-6 h-6 text-secondary-600"></i-icon>
+                    </ng-container>
+                    <ng-container *ngIf="showPassword">
+                        <i-icon [name]="'eye-open'" class="w-6 h-6 text-secondary-600"></i-icon>
+                    </ng-container>
+                </span>
+            </div>
+            <p class="text-muted text-xs py-1 text-secondary-600">
+                At least 8 characters, one uppercase letter, one number and a special character (! @ # $ % . _ )
+            </p>
+            <!-- Password error messages -->
+            <p *ngIf="dataForm.get('password')?.hasError('required') && dataForm.get('password')?.touched" class="mt-1 text-xs text-red-500">
+                Password is required.
+            </p>
+            <p *ngIf="dataForm.get('password')?.hasError('invalidPassword') && dataForm.get('password')?.touched" class="mt-1 text-xs text-red-500">
+                Password must be 8-64 characters and include an uppercase letter, a number, and a special symbol (! @ # $ % . _ )
+            </p>
+        </div>
+        <!-- Submit Button -->
+        <div class="flex items-center justify-center">
+            <button type="submit" data-locator="save-user" class="auth-btn-primary"
+                [disabled]="dataForm.invalid || isLoading">
+                <!-- Button content -->
+                <span *ngIf="!isLoading">Sign Up</span>
+                <!-- Loading spinner -->
+                <i-icon *ngIf="isLoading" [name]="'loader'" class="w-6 h-6 text-white animate-spin"></i-icon>
+            </button>
+        </div>
+    </form>
+</div>

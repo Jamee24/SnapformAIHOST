@@ -1,0 +1,320 @@
+options:
+  max-time: 120
+  size: 2x
+  docker: true
+definitions:
+  services:
+    docker:
+      # image: docker:dind
+      memory: 7128
+pipelines:
+   branches:
+    deploy/qa: #trigger when branch name matches with deploy/qa
+      - step:
+          services:
+            - docker
+          name: Law-Firm Build & Push Docker Image
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings
+            # Use $BITBUCKET_COMMIT to tag our docker image
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-qa/law-firm
+            - export REGISTRY_NAME=tcr.taazaa.cloud
+            - export BUILD_ENVIRONMENT=qa
+            - export CONTEXT_FOLDER=.
+            - export DOCKERFILE_PATH=./Dockerfile
+            # Build the Docker image (this will use the Dockerfile in the root of the repo)
+            - docker build -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+            - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT $IMAGE_NAME:latest
+            # Authenticate with the Azure Container Registry
+            - docker login $REGISTRY_NAME -u $TCR_USERNAME_TAAZAA -p $TCR_PASSWORD_TAAZAA
+            # Push the new Docker image to the Azure Container Registry
+            - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT
+            - docker push $IMAGE_NAME:latest
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "law-firm/**"
+
+      - step:
+          name: Law-Firm App manifests Update (Image Tag)
+          image: alpine/git
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            - export USER_EMAIL=tzbbsa@taazaa.com
+            - export BUILD_ENVIRONMENT=qa
+            - export USER_NAME=Taazaa-Admin
+            - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/kps-manifests.git
+            - export BRANCH_NAME=master
+            - export MANIFESTS_LOCATION=./helm/base/kps
+            - export MANIFESTS_FILE=values-qa.yaml
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-qa/law-firm
+            - export MGIT_REPONAME=kps-manifests
+            - git clone https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+            - cd $MGIT_REPONAME
+            - git fetch --all
+            - git checkout $BRANCH_NAME
+            - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_COMMIT}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - git add .
+            - git config user.email "${USER_EMAIL}"
+            - git config user.name "${USER_NAME}"
+            - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_COMMIT}"
+            - git push https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "law-firm/**"
+    deploy/stage: #trigger when branch name matches with deploy/stage
+      - step:
+          services:
+            - docker
+          name: Law-Firm Build & Push Docker Image
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings
+            # Use $BITBUCKET_COMMIT to tag our docker image
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-stage/law-firm
+            - export REGISTRY_NAME=tcr.taazaa.cloud
+            - export BUILD_ENVIRONMENT=stage
+            - export CONTEXT_FOLDER=.
+            - export DOCKERFILE_PATH=./Dockerfile
+            # Build the Docker image (this will use the Dockerfile in the root of the repo)
+            - docker build -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+            - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT $IMAGE_NAME:latest
+            # Authenticate with the Azure Container Registry
+            - docker login $REGISTRY_NAME -u $TCR_USERNAME_TAAZAA -p $TCR_PASSWORD_TAAZAA
+            # Push the new Docker image to the Azure Container Registry
+            - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT
+            - docker push $IMAGE_NAME:latest
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "law-firm/**"
+
+      - step:
+          name: Law-Firm App manifests Update (Image Tag)
+          image: alpine/git
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            - export USER_EMAIL=tzbbsa@taazaa.com
+            - export BUILD_ENVIRONMENT=stage
+            - export USER_NAME=Taazaa-Admin
+            - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/kps-manifests.git
+            - export BRANCH_NAME=master
+            - export MANIFESTS_LOCATION=./helm/base/kps
+            - export MANIFESTS_FILE=values-stage.yaml
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-stage/law-firm
+            - export MGIT_REPONAME=kps-manifests
+            - git clone https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+            - cd $MGIT_REPONAME
+            - git fetch --all
+            - git checkout $BRANCH_NAME
+            - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_COMMIT}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - git add .
+            - git config user.email "${USER_EMAIL}"
+            - git config user.name "${USER_NAME}"
+            - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_COMMIT}"
+            - git push https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "law-firm/**"
+    deploy/production: #trigger when branch name matches with deploy/production
+      - step:
+          services:
+            - docker
+          name: Law-Firm Build & Push Docker Image
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings
+            # Use $BITBUCKET_COMMIT to tag our docker image
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-prod/law-firm
+            - export REGISTRY_NAME=tcr.taazaa.cloud
+            - export BUILD_ENVIRONMENT=prod
+            - export CONTEXT_FOLDER=.
+            - export DOCKERFILE_PATH=./Dockerfile
+            # Build the Docker image (this will use the Dockerfile in the root of the repo)
+            - docker build -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+            - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT $IMAGE_NAME:latest
+            # Authenticate with the Azure Container Registry
+            - docker login $REGISTRY_NAME -u $TCR_USERNAME_TAAZAA -p $TCR_PASSWORD_TAAZAA
+            # Push the new Docker image to the Azure Container Registry
+            - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT
+            - docker push $IMAGE_NAME:latest
+          condition: 
+            changesets:
+              includePaths:
+                - "law-firm/**"
+
+      - step:
+          name: Law-Firm App manifests Update (Image Tag)
+          image: alpine/git
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            - export USER_EMAIL=tzbbsa@taazaa.com
+            - export BUILD_ENVIRONMENT=prod
+            - export USER_NAME=Taazaa-Admin
+            - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/kps-manifests.git
+            - export BRANCH_NAME=master
+            - export MANIFESTS_LOCATION=./helm/base/kps
+            - export MANIFESTS_FILE=values-prod.yaml
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-prod/law-firm
+            - export MGIT_REPONAME=kps-manifests
+            - git clone https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+            - cd $MGIT_REPONAME
+            - git fetch --all
+            - git checkout $BRANCH_NAME
+            - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_COMMIT}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - git add .
+            - git config user.email "${USER_EMAIL}"
+            - git config user.name "${USER_NAME}"
+            - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_COMMIT}"
+            - git push https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+          condition: 
+            changesets:
+              includePaths:
+                - "law-firm/**"
+    deploy/production1: #trigger when branch name matches with deploy/production1
+      - step:
+          services:
+            - docker
+          name: Law-Firm Build & Push Docker Image
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings
+            # Use $BITBUCKET_COMMIT to tag our docker image
+            - export IMAGE_NAME=tcr.taazaa.cloud/snapform-prod/law-firm
+            - export REGISTRY_NAME=tcr.taazaa.cloud
+            - export BUILD_ENVIRONMENT=prod
+            - export CONTEXT_FOLDER=.
+            - export DOCKERFILE_PATH=./Dockerfile
+            # Build the Docker image (this will use the Dockerfile in the root of the repo)
+            - docker build -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+            - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT $IMAGE_NAME:latest
+            # Authenticate with the Azure Container Registry
+            - docker login $REGISTRY_NAME -u $TCR_USERNAME_TAAZAA -p $TCR_PASSWORD_TAAZAA
+            # Push the new Docker image to the Azure Container Registry
+            - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT
+            - docker push $IMAGE_NAME:latest
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "law-firm/**"
+
+      - step:
+          name: Law-Firm App manifests Update (Image Tag)
+          image: alpine/git
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            - export USER_EMAIL=tzbbsa@taazaa.com
+            - export BUILD_ENVIRONMENT=prod
+            - export USER_NAME=Taazaa-Admin
+            - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/kps-manifests.git
+            - export BRANCH_NAME=snapform
+            - export MANIFESTS_LOCATION=./helm/base/kps
+            - export MANIFESTS_FILE=values-prod.yaml
+            - export IMAGE_NAME=tcr.taazaa.cloud/snapform-prod/law-firm
+            - export MGIT_REPONAME=kps-manifests
+            - git clone https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+            - cd $MGIT_REPONAME
+            - git fetch --all
+            - git checkout $BRANCH_NAME
+            - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_COMMIT}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - git add .
+            - git config user.email "${USER_EMAIL}"
+            - git config user.name "${USER_NAME}"
+            - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_COMMIT}"
+            - git push https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "law-firm/**"                
+    deploy/dev: #trigger when branch name matches with deploy/dev
+      - step:
+          services:
+            - docker
+          name: Law-Firm Build & Push Docker Image
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings
+            # Use $BITBUCKET_COMMIT to tag our docker image
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-dev/law-firm
+            - export REGISTRY_NAME=tcr.taazaa.cloud
+            - export BUILD_ENVIRONMENT=dev
+            - export CONTEXT_FOLDER=.
+            - export DOCKERFILE_PATH=./Dockerfile
+            # Build the Docker image (this will use the Dockerfile in the root of the repo)
+            - docker build -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+            - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT $IMAGE_NAME:latest
+            # Authenticate with the Azure Container Registry
+            - docker login $REGISTRY_NAME -u $TCR_USERNAME_TAAZAA -p $TCR_PASSWORD_TAAZAA
+            # Push the new Docker image to the Azure Container Registry
+            - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT
+            - docker push $IMAGE_NAME:latest
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "law-firm/**"
+      - step:
+          name: Law-Firm App manifests Update (Image Tag)
+          image: alpine/git
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            - export USER_EMAIL=tzbbsa@taazaa.com
+            - export BUILD_ENVIRONMENT=dev
+            - export USER_NAME=Taazaa-Admin
+            - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/kps-manifests.git
+            - export BRANCH_NAME=master
+            - export MANIFESTS_LOCATION=./helm/base/kps
+            - export MANIFESTS_FILE=values-dev.yaml
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-dev/law-firm
+            - export MGIT_REPONAME=kps-manifests
+            - git clone https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+            - cd $MGIT_REPONAME
+            - git fetch --all
+            - git checkout $BRANCH_NAME
+            - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_COMMIT}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - git add .
+            - git config user.email "${USER_EMAIL}"
+            - git config user.name "${USER_NAME}"
+            - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_COMMIT}"
+            - git push https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "law-firm/**"                                    

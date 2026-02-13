@@ -1,0 +1,19 @@
+
+<div class="relative flex">
+    <ng-container *ngIf="userDetails">
+        <app-profile-sidebar [userData]="userDetails"></app-profile-sidebar>
+        <section class="detail-wrap">
+            <header class="flex gap-2 mb-5">
+                <h2 class="matter-name">{{ userDetails?.matterName }}</h2>
+                <h4 class="matter-id">#{{ userDetails?.guardianshipId }}</h4>
+            </header>
+            <app-navigation-tabs [tabs]="tabItems"></app-navigation-tabs>
+            
+            <router-outlet></router-outlet>
+        </section>
+
+
+       
+    </ng-container>
+
+</div>

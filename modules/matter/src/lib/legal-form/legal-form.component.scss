@@ -1,0 +1,266 @@
+@import './base';
+@import './design-system';
+
+// Highlight styling for search results
+mark.search-highlight {
+  background-color: #fef08a;
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.layoutWrapper {
+  .layoutMain {
+    @include experimental-value(min-height, calc(100vh - 51px));
+    background-color: $theme-gray-50;
+    padding: 1.25rem 2.25rem;
+
+    &.gap-0 {
+      padding: 0px;
+    }
+  }
+}
+
+.truncate-cell {
+  position: relative;
+}
+
+.download-btn {
+  color: #121b26;
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  border-radius: 6px;
+  border: 1px solid #cdd0d3;
+  background: #fff;
+  display: flex;
+  padding: 8px 12px 8px 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+}
+
+.truncate-cell::after {
+  content: attr(data-full-text);
+  position: absolute;
+  left: 0;
+  top: 75%;
+  background-color: white;
+  border: 1px solid black;
+  padding: 4px;
+  z-index: 10;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.truncate-cell:hover::after {
+  visibility: visible;
+  opacity: 1;
+}
+
+// Show blue background when toggle is ON
+input[type='checkbox']:checked {
+  background-color: $primary-blue;
+  border-color: $primary-blue;
+}
+
+// Sticky header and scrollable table content
+.manageMatterWrapper {
+  .table-container {
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    border-radius: 8px;
+
+    // Sticky table header
+    table {
+      thead {
+        th {
+          position: sticky;
+          top: 0;
+          background-color: #eff0f1;
+          z-index: 20;
+        }
+      }
+    }
+  }
+}
+
+// Tab styles
+.tabs {
+  border-radius: 8px;
+  border: 1px solid #e1e3e5;
+  background: #fff;
+  display: flex;
+  height: 40px;
+  padding: 4px;
+  align-items: center;
+  gap: 8px;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  font-size: 12px;
+  min-width: 150px;
+  max-width: 200px;
+  &.active {
+    background-color: #0d99ff;
+    border-radius: 6px;
+    color: white;
+    height: 30px;
+    .count.active {
+      background-color: #fff;
+      color: #0d99ff;
+    }
+  }
+  span {
+    color: #2e4360;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    &.active {
+      font-weight: 500;
+      color: #fff;
+    }
+  }
+  .count {
+    background-color: #eff0f1;
+    border-radius: 10px;
+    font-size: 10px;
+    color: #2e4360;
+    transition: background-color 0.3s, color 0.3s;
+    height: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+  }
+  .count.active {
+    background-color: white;
+    color: #007bff;
+  }
+}
+.parent-table{
+  width: 100%;
+  tr  {
+    th, td {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 24px;
+      background-color: #eff0f1;
+      color: #2E4360;
+      padding:8px 10px;
+      border-left: 1px solid #E1E3E5;
+      text-align:left;
+    }
+    th:first-child {
+      border-left: none;
+    }
+    td:first-child {
+      border-right: 1px solid #E1E3E5;
+    }
+    td{
+      font-weight: 400;
+      font-size: 14px;
+      padding:12px 12px;
+      border-left: none;
+      background-color: transparent;
+      border-bottom:1px solid #E1E3E5;
+      color:#121B26;
+    }
+  }
+}
+.child-table {
+  tr {
+    th {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 24px;
+      background-color: #eff0f1;
+      color: #68717c;
+      padding:4px 12px;
+      border:none;
+    }
+    
+    td {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 24px;
+      color: #121b26;
+      padding:10px 12px;
+      background-color: transparent;
+      border-bottom:1px solid #E1E3E5;
+    }
+    td:first-child {
+      border-right: 1px solid transparent;
+    }
+    &:last-child  > td{
+      border-bottom: none;
+    }
+  }
+}
+
+
+
+
+
+.checkbox-wrapper {
+  cursor: pointer;
+}
+
+/* hide native checkbox but keep it focusable/screen-reader friendly */
+.checkbox-native {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* base box */
+.custom-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;               /* adjust to match your rounding */
+  border: 2px solid #d0d4dc;        /* grey border for unchecked */
+  background: #ffffff;              /* white */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease-in-out;
+}
+
+/* checked state (blue square) */
+.custom-checkbox.checked {
+  background: #0d99ff;
+  border-color: #0d99ff;
+}
+
+/* white tick */
+.custom-checkbox .checkmark {
+  width: 13px;
+  height: 7px;
+  border-left: 3px solid #ffffff;
+  border-bottom: 3px solid #ffffff;
+  transform: rotate(-45deg);
+}
+
+/* disabled style */
+.checkbox-wrapper.disabled {
+  cursor: not-allowed;
+}
+
+.checkbox-wrapper.disabled .custom-checkbox {
+  opacity: 0.5;
+}

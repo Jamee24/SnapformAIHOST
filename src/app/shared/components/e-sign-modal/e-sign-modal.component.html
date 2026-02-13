@@ -1,0 +1,101 @@
+<div class="relative w-full max-w-[600px] bg-white rounded-[16px] shadow-2xl">
+    <div class="flex justify-between items-center bg-[#EFF0F1] border border-[#E1E3E5] px-[24px] py-[14px]">
+        <h2 class="text-[#121B26] text-[16px] font-[600] font-sans">{{ modalTitle }}</h2>
+        <i-icon (click)="!isLoading && onCancel()" (keydown.enter)="!isLoading && onCancel()"
+            (keydown.space)="!isLoading && onCancel()" [name]="'close'"
+            [class]="'w-6 h-6 ' + (isLoading ? 'text-gray-400 cursor-not-allowed' : 'text-[#68717C] cursor-pointer')">
+        </i-icon>
+    </div>
+    <!-- Body -->
+    <div class="py-[20px] px-[25px] overflow-y-auto max-h-[400px]" [class.max-h-[400px]]="users.length > 8"
+        [class.overflow-y-auto]="users.length > 8">
+
+        <!-- Signature Requirements Section -->
+        <div class="mb-6" *ngIf="data.isMultiSignNow">
+            <p class="text-[#121B26] text-[14px] font-semibold mb-3">This document requires signatures from:</p>
+            <ul class="list-disc list-inside space-y-1 mb-4">
+                <li *ngFor="let user of users" class="text-[#121B26] text-[14px]">
+                    <span class="font-semibold mr-1">{{ user.role }}</span>
+                    <span class="text-gray-600">({{ user.role.toLowerCase() === 'attorney' ? 'you' : user.name }})</span>
+                </li>
+            </ul>
+            <p class="text-[#121B26] text-[14px]">
+                When you click Continue, we will email the <span class="font-medium">Client</span> a secure link to review and sign 
+                this document, while you sign it now in the application.
+            </p>
+        </div>
+
+        <!-- Signers Section -->
+        <div class="grid gap-6" [class.grid-cols-1]="users.length === 1" [class.grid-cols-2]="users.length > 1" *ngIf="data.isMultiSignNow">
+            <div *ngFor="let user of users; let i = index" class="space-y-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-[#121B26] text-[14px] font-medium">{{ user.fullName }}</span>
+                    <span class="text-[12px] font-medium px-2 py-1 rounded"
+                        [ngClass]="getRoleColorClass(user.role)">
+                        {{ user.role }}
+                    </span>
+                </div>
+                <input type="email" trimInput [(ngModel)]="user.email" 
+                    [placeholder]="user.role.toLowerCase() === 'attorney' ? user.email : 'Enter email address'"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50"
+                    [class.border-red-500]="user.email && (!isValidEmail(user.email) || isDuplicateEmail(user.email, i))"
+                    [class.border-gray-300]="!user.email || (isValidEmail(user.email) && !isDuplicateEmail(user.email, i))"
+                    [disabled]="isEmailDisabled(user.role)" 
+                    [class.pointer-events-none]="isEmailDisabled(user.role)" 
+                    [class.opacity-70]="isEmailDisabled(user.role)" 
+                    
+                    />
+                <div *ngIf="user.email && !isValidEmail(user.email)" class="text-red-500 text-xs">
+                    Please enter a valid email address
+                </div>
+                <div *ngIf="user.email && isValidEmail(user.email) && isDuplicateEmail(user.email, i)"
+                    class="text-red-500 text-xs">
+                    This email is already used
+                </div>
+            </div>
+        </div>
+
+        <!-- Non Multi-Sign Layout -->
+        <div class="grid gap-6" [class.grid-cols-1]="users.length === 1" [class.grid-cols-2]="users.length > 1" *ngIf="!data.isMultiSignNow">
+            <div *ngFor="let user of users; let i = index" class="space-y-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-[#121B26] text-[14px] font-medium">{{ user.name }}</span>
+                    <span class="text-[12px] font-medium px-1.5 py-0.5 rounded"
+                        [ngClass]="getRoleColorClass(user.role)">
+                        {{ user.role }}
+                    </span>
+                </div>
+                <input type="email" trimInput [(ngModel)]="user.email" placeholder="Enter recipient's email address"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    [class.border-red-500]="user.email && (!isValidEmail(user.email) || isDuplicateEmail(user.email, i))"
+                    [class.border-gray-300]="!user.email || (isValidEmail(user.email) && !isDuplicateEmail(user.email, i))"
+                    [disabled]="isEmailDisabled(user.role)" 
+                    [class.pointer-events-none]="isEmailDisabled(user.role)" 
+                    [class.opacity-70]="isEmailDisabled(user.role)" 
+                    />
+                <div *ngIf="user.email && !isValidEmail(user.email)" class="text-red-500 text-xs">
+                    Please enter a valid email address
+                </div>
+                <div *ngIf="user.email && isValidEmail(user.email) && isDuplicateEmail(user.email, i)"
+                    class="text-red-500 text-xs">
+                    This email is already used
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Footer -->
+    <div class="border-t border-[#E1E3E5] px-[24px] py-[10px]">
+        <div class="flex justify-end space-x-4">
+            <button type="button" (click)="onCancel()" [disabled]="isLoading"
+                [class]="'site-btn-cancel ' + (isLoading ? 'opacity-50 cursor-not-allowed' : '')">
+                Cancel
+            </button>
+            <button type="button" (click)="onSendInvites()" [disabled]="!hasValidEmails || isLoading"
+                [class]="'site-btn-primary ' + (!hasValidEmails || isLoading ? 'opacity-50 cursor-not-allowed' : '')">
+                <span *ngIf="isLoading"
+                    class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></span>
+                {{ isLoading ? 'Sending...' : (data.isMultiSignNow ? 'Continue to Sign' : 'Send Invites') }}
+            </button>
+        </div>
+    </div>
+</div>

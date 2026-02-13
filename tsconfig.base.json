@@ -1,0 +1,39 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@angular/*": ["./node_modules/@angular/*"],
+      "@kingprobate/admin": ["modules/admin/src/index.ts"],
+      "@kingprobate/dialog": ["libs/ui/dialog/src/index.ts"],
+      "@kingprobate/guardianship": ["modules/guardianship/src/index.ts"],
+      "@kingprobate/modules/add-matter": ["modules/add-matter/src/index.ts"],
+      "@kingprobate/modules/auth": ["modules/auth/src/index.ts"],
+      "@kingprobate/modules/guardianship": [
+        "modules/guardianship/src/index.ts"
+      ],
+      "@kingprobate/modules/icons": ["modules/icons/src/index.ts"],
+      "@kingprobate/modules/matter": ["modules/matter/src/index.ts"],
+      "@kingprobate/modules/matter/src": [
+        "modules/matter/src/lib/services/sidebar.service.ts"
+      ],
+      "@kingprobate/modules/shared/ui": ["modules/shared/ui/src/index.ts"],
+      "@kingprobate/pdf-preview-dialog": [
+        "libs/ui/pdf-preview-dialog/src/index.ts"
+      ]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

@@ -1,0 +1,87 @@
+<div class="custom-dropdown" (clickOutside)="closeDropdown()">
+  <div class="dropdown-trigger" [ngClass]="{'invalid': isMandatory && selectedOptions.length === 0 && fieldTouched}" (click)="toggleDropdown()">
+    <div class="fieldWrapper customField">
+      <span *ngIf="selectedOptions.length === 0" class="placeholder">Select Beneficiaries</span>
+      <span class="chipWrapper" *ngFor="let option of selectedOptions.slice(0, 2)">
+        {{ getDisplayText(option) }}
+        <button class="crossIconWrapper" (click)="removeSelectedOption(option)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </span>
+      <span *ngIf="selectedOptions.length > 2" class="example-additional-selection text-sm">
+        +{{ selectedOptions.length - 2 }} {{ selectedOptions.length === 3 ? 'other' : 'others' }}
+      </span>
+    </div>
+    <span class="dropdown-arrow">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M7 10l5 5 5-5H7z" fill="currentColor"/>
+      </svg>
+    </span>
+  </div>
+  <div *ngIf="isMandatory && selectedOptions.length === 0 && fieldTouched" class="error-message">
+    *required
+  </div>
+  <div class="multi-dropdown-menu" *ngIf="dropdownOpen">
+    <div class="dropdown-item" *ngFor="let option of options" (click)="onSelectionChange(option)" [ngClass]="{'selected': isSelected(option)}">
+      <span class="custom-checkbox" [class.checked]="isSelected(option)"></span>
+      {{ getDisplayText(option) }}
+    </div>
+    <div class="dropdown-item add-new" (click)="onSelectionChange({ value: 'add-new', name: '+ Add New Transferee', relationship: null })">
+      + Add New Transferee
+    </div>
+  </div>
+</div>
+
+<!-- New Transferee Form -->
+<div *ngIf="showNewTransfereeForm" class="backdrop">
+  <div class="new-transferee-form">
+      <form [formGroup]="newTransfereeForm">
+          <div class="field-row">
+              <div class="field">
+                <label>Name<sup class="text-red-400">*</sup></label>
+                <input formControlName="name" type="text" placeholder="Enter Name" [ngClass]="{'invalid-field': newTransfereeForm.get('name')?.touched && newTransfereeForm.get('name')?.invalid}" />
+                <div *ngIf="newTransfereeForm.get('name')?.touched && newTransfereeForm.get('name')?.invalid" class="error-message">*required</div>
+              </div>
+              <div class="field">
+                <label>Street Address<sup class="text-red-400">*</sup></label>
+                <input formControlName="streetAddress" type="text" placeholder="Enter Street Address" [ngClass]="{'invalid-field': newTransfereeForm.get('streetAddress')?.touched && newTransfereeForm.get('streetAddress')?.invalid}" />
+                <div *ngIf="newTransfereeForm.get('streetAddress')?.touched && newTransfereeForm.get('streetAddress')?.errors?.['required']" class="error-message">*required</div>
+              </div>
+              <div class="field">
+                <label>City<sup class="text-red-400">*</sup></label>
+                <input formControlName="city" type="text" placeholder="Enter City" [ngClass]="{'invalid-field': newTransfereeForm.get('city')?.touched && newTransfereeForm.get('city')?.invalid}" />
+                <div *ngIf="newTransfereeForm.get('city')?.touched && newTransfereeForm.get('city')?.invalid" class="error-message">*required</div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field" style="width: 212px">
+                <label>State<sup class="text-red-400">*</sup></label>
+                <app-searchable-dropdown
+                  [items]="states"
+                  [displayKey]="'name'"
+                  [valueKey]="'value'"
+                  [placeholder]="'Select State'"
+                  [isSelected]="newTransfereeForm.get('state')?.value || 'OH'"
+                  (valueSelected)="onStateSelect($event)"
+                ></app-searchable-dropdown>
+                <div *ngIf="newTransfereeForm.get('state')?.touched && newTransfereeForm.get('state')?.invalid" class="error-message">*required</div>
+              </div>
+              <div class="field" style="width: 212px">
+                <label>Zip Code<sup class="text-red-400">*</sup></label>
+                <input formControlName="zip" appNumeric minlength="5" maxlength="6" required type="text" placeholder="Enter Zip Code" [ngClass]="{'invalid-field': newTransfereeForm.get('zip')?.touched && newTransfereeForm.get('zip')?.invalid}" />
+                <div *ngIf="newTransfereeForm.get('zip')?.touched && newTransfereeForm.get('zip')?.invalid" class="error-message">
+                  <div *ngIf="newTransfereeForm.get('zip')?.errors?.['required']">*required</div>
+                  <div *ngIf="newTransfereeForm.get('zip')?.errors?.['minlength']">Zipcode must be 5 characters long.</div>
+                </div>
+              </div>
+            </div>
+            <div class="buttons">
+              <button type="button" (click)="cancelNewTransfereeForm()">Cancel</button>
+              <button type="button" (click)="saveNewTransferee()" [disabled]="newTransfereeForm.invalid">Add</button>
+            </div>
+      </form>
+  </div>
+</div>

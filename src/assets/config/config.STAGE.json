@@ -1,0 +1,14 @@
+{
+  "environmentName": "STAGE",
+  "backendUrl": "https://localhost",
+  "webApiKey": null,
+  "apiGateWayUrl": "https://kps-stage-apigateway.taazaahost.com/graphql",
+  "openingSurveyUrl": "",
+  "clientId": "",
+  "tenantId": "",
+  "remoteJs": "https://kps-stage-client-survey.taazaahost.com/remoteEntry.js",
+  "surveyUrl": "https://kps-stage-client-survey.taazaahost.com/",
+  "redirectURI": "https://kps-stage-law-firm.taazaahost.com/",
+  "authority": "https://login.microsoftonline.com/organizations",
+  "flagFeatureId": "64ajrxmsCz73YwYRitetiP"
+}

@@ -1,0 +1,405 @@
+<style type="text/css">
+    td.px-4.py-3.text-left.text-xs.hovertd:hover {
+        cursor: pointer;
+    }
+</style>
+<div class="matterDetail">
+    <div class="">
+
+        <div class="relative mb-6 flex justify-between items-center">
+            <h5 class="text-gray-900 text-base font-semibold leading-normal flex-auto customFonts">
+                Case Information
+            </h5>
+            <div class="flex gap-4">
+                <button type="button" 
+                    [disabled]="isReadOnlyMode" 
+                    [class.pointer-events-none]="isReadOnlyMode"
+                    [class.opacity-50]="isReadOnlyMode"
+                    class="h-8 pl-2 pr-3 py-2 rounded-md border justify-center items-center gap-0.5 inline-flex"
+                    (click)="openEditMatterModal()">
+                    <span _ngcontent-ng-c1925645983="" aria-hidden="true" ng-reflect-name="edit-pen" ng-reflect-height="h-4"
+                        ng-reflect-width="w-4" role="icon" class="h-4 w-4 i-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 21 20" fill="none" fit=""
+                            preserveAspectRatio="xMidYMid meet" focusable="false">
+                            <path
+                                d="M12.0655 17.0358H18.1094M9.79339 5.00071L14.3369 8.48998M11.2594 3.16233C11.9058 2.38982 13.0677 2.27655 13.8562 2.90978C13.8998 2.94413 15.3006 4.03232 15.3006 4.03232C16.1669 4.55599 16.436 5.66925 15.9005 6.51882C15.8721 6.56432 7.95266 16.4704 7.95266 16.4704C7.68919 16.7991 7.28924 16.9931 6.8618 16.9978L3.82898 17.0358L3.14565 14.1436C3.04993 13.7369 3.14565 13.3098 3.40913 12.9811L11.2594 3.16233Z"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </span>
+                    <div class="text-xs font-medium capitalize leading-none customFonts">
+                        Edit
+                    </div>
+                </button>
+                <ng-container *ngIf="isV2Url">
+                    <ng-container *ngIf="matterDetails.status === 'active' || matterDetails.status === ''">
+                        <button (click)="changeMatterStatus(true)" class="text-danger py-1 px-3 font-primary text-sm font-medium rounded-md border-danger">Close Matter</button>
+                    </ng-container>
+                    <ng-container *ngIf="matterDetails.status === 'closed'">
+                        <button (click)="changeMatterStatus(false)" class="text-success py-1 px-3 font-primary text-sm font-medium rounded-md border-success">Reopen Matter</button>
+                    </ng-container>
+                </ng-container>
+            </div>
+        </div>
+
+        <div class="relative grid grid-cols-4 gap-x-3 gap-y-10 matterDetailsWrapper">
+            <div class="flex-col justify-start items-start gap-1 inline-flex">
+                <div class="text-slate-500 text-sm font-medium leading-snug customFonts">
+                    Matter Name/Estate of
+                </div>
+                <div class="text-gray-900 text-base font-medium capitalize leading-normal customFonts">
+                    {{ matterDetails.matterName }}
+                </div>
+            </div>
+
+            <div class="flex-col justify-start items-start gap-1 inline-flex customFonts">
+                <div class="text-slate-500 text-sm font-medium capitalize leading-snug">
+                    Matter ID
+                </div>
+                <div class="text-gray-900 text-base font-medium capitalize leading-normal customFonts">
+                    {{ matterDetails.matterId }}
+                </div>
+            </div>
+
+            <div class="flex-col justify-start items-start gap-1 inline-flex">
+                <div class="text-slate-500 text-sm font-medium capitalize leading-snug customFonts">
+                    Court Name
+                </div>
+                <div class="text-gray-900 text-base font-medium capitalize leading-normal customFonts">
+                    <span *ngIf="matterDetails.courtName !== ''">
+                        {{
+            matterDetails.courtName
+                        }}
+                    </span><span *ngIf="matterDetails.courtName === ''">N/A</span>
+                </div>
+            </div>
+
+            <div class="flex-col justify-start items-start gap-1 inline-flex">
+                <div class="text-slate-500 text-sm font-medium capitalize leading-snug customFonts">
+                    Assigned Attorney
+                </div>
+                <div class="text-gray-900 text-base font-medium capitalize leading-normal customFonts">
+                    <span *ngIf="matterDetails.attorneyName">
+                        {{
+            matterDetails.attorneyName
+                        }}
+                    </span><span *ngIf="!matterDetails.attorneyName">N/A</span>
+                </div>
+            </div>
+
+            <div class="flex-col justify-start items-start gap-1 inline-flex">
+                <div class="text-slate-500 text-sm font-medium capitalize leading-snug customFonts">
+                    Address
+                </div>
+                <div *ngIf="address"
+                     class="text-gray-900 text-base font-medium capitalize leading-normal customFonts">
+                    {{ address }}
+                </div>
+                <div *ngIf="!address"
+                     class="text-gray-900 text-base font-medium capitalize leading-normal customFonts">
+                    N/A
+                </div>
+            </div>
+
+            <div class="flex-col justify-start items-start gap-1 inline-flex">
+                <div class="text-slate-500 text-sm font-medium capitalize leading-snug customFonts">
+                    Case Number
+                </div>
+                <div class="text-gray-900 text-base font-medium capitalize leading-normal customFonts">
+                    {{ matterDetails.caseNumber }}
+                    <span *ngIf="matterDetails.caseNumber === null">N/A</span>
+                </div>
+            </div>
+            <div class="flex-col justify-start items-start gap-1 inline-flex">
+                <div class="text-slate-500 text-sm font-medium capitalize leading-snug customFonts">
+                    County
+                </div>
+                <div class="text-gray-900 text-base font-medium capitalize leading-normal customFonts">
+                    {{ decedentAddress.county }}
+                    <span *ngIf="!decedentAddress.county">N/A</span>
+                </div>
+            </div>
+            <div class="flex-col justify-start items-start gap-1 inline-flex">
+                <div class="text-slate-500 text-sm font-medium leading-snug customFonts">
+                    Date of Birth
+                </div>
+                <div class="text-gray-900 text-base font-normal leading-normal customFonts">
+                    {{ dateOfBirth }}
+                    <span *ngIf="matterDetails.dateOfBirth === null">N/A</span>
+                </div>
+            </div>
+
+            <div class="flex-col justify-start items-start gap-1 inline-flex">
+                <div class="text-slate-500 text-sm font-medium leading-snug customFonts">
+                    Date of Death
+                </div>
+                <div class="text-gray-900 text-base font-normal capitalize leading-normal customFonts">
+                    {{ dateOfDeath }}
+                    <span *ngIf="matterDetails.dateOfDeath === null">N/A</span>
+                </div>
+            </div>
+
+            <div class="flex-col justify-start items-start gap-1 flex">
+                <div class="text-slate-400 text-sm font-medium capitalize leading-snug customFonts">
+                    Judge Name
+                </div>
+                <div class="text-[#2E4360] text-base font-medium capitalize leading-normal customFonts">
+                    <span *ngIf="matterDetails.judgeName !== null">
+                        {{
+            matterDetails.judgeName
+                        }}
+                    </span>
+                    <span *ngIf="matterDetails.judgeName === '' || matterDetails.judgeName === null">N/A</span>
+                </div>
+            </div>
+
+            <div class="flex-col justify-start items-start gap-1 flex">
+                <div class="text-slate-400 text-sm font-medium capitalize leading-snug customFonts">
+                    Signing Authority
+                    <span class="ml-1 align-middle"
+                          style="cursor: pointer; display: inline-block;"
+                          matTooltip="Select who (fiduciary or attorney) will sign court notices for Probate of Will, Inventory, and Account (Forms 2.2, 6.3, 13.5)"
+                          matTooltipClass="wide-tooltip">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="16"
+                             height="16"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             style="vertical-align: middle;">
+                            <circle cx="12" cy="12" r="10" stroke="#1976d2" stroke-width="2" fill="#fff" />
+                            <text x="12"
+                                  y="16"
+                                  text-anchor="middle"
+                                  font-size="14"
+                                  fill="#1976d2"
+                                  font-family="Arial"
+                                  font-weight="bold">
+                                i
+                            </text>
+                        </svg>
+                    </span>
+                </div>
+                <div class="text-[#2E4360] text-base font-medium leading-normal customFonts">
+                    <span *ngIf="matterDetails.signingAuthority">
+                        <ng-container *ngIf="matterDetails.signingAuthority === 'ATTORNEY'">
+                            Attorney
+                        </ng-container>
+                        <ng-container *ngIf="matterDetails.signingAuthority === 'FIDUCIARY'">
+                            Fiduciary
+                        </ng-container>
+                    </span>
+                    <span *ngIf="matterDetails.signingAuthority === '' || matterDetails.signingAuthority === null">N/A</span>
+                </div>
+            </div>
+
+            <div class="flex-col justify-start items-start gap-1 flex">
+                <div class="text-slate-400 text-sm font-medium capitalize leading-snug customFonts">
+                    Docket
+                </div>
+                <div class="text-[#2E4360] text-base font-medium leading-normal customFonts" *ngIf="checkForValidUrl(docketLink)">
+                    <a class="docket-link-wrap" style="color: deepskyblue;" [href]="getFormattedUrl(docketLink)" target="_blank" rel="noopener noreferrer">
+                        {{ docketLink }}
+                    </a>
+                    <span *ngIf="docketLink === '' || docketLink === null">N/A</span>
+                </div>
+                <div class="text-[#2E4360] text-base font-medium leading-normal customFonts" *ngIf="!checkForValidUrl(docketLink)">
+                    <span class="docket-link-wrap" style="color: rgb(46 67 96 / var(--tw-text-opacity));" rel="noopener noreferrer">
+                        {{ docketLink }}
+                    </span>
+                    <span *ngIf="docketLink === '' || docketLink === null">N/A</span>
+                </div>
+            </div>
+
+            <ng-container *ngIf="isV2Url">
+                <div class="flex-col justify-start items-start gap-1 inline-flex customFonts">
+                    <div class="text-secondary text-xs font-medium font-primary">
+                        Created On
+                    </div>
+                    <div class="text-deep text-sm font-medium font-primary">
+                        {{ matterDetails.createdOn | date : 'MM/dd/yyyy' }}
+                    </div>
+                </div>
+                <div class="flex-col justify-start items-start gap-1 inline-flex customFonts">
+                    <div class="text-secondary text-xs font-medium font-primary">
+                        Updated On
+                    </div>
+                    <div class="text-deep text-sm font-medium font-primary">
+                        {{ getDaysAgo(matterDetails.uploadedOn) }}
+                    </div>
+                </div>
+            </ng-container>
+
+        </div>
+
+        <div class="h-px bg-zinc-200 my-7"></div>
+        <div class="flex justify-between items-center">
+            <h5 class="text-gray-900 text-base font-semibold leading-normal flex-auto customFonts">
+                Documents
+            </h5>
+
+        </div>
+        <div class="tableLayout">
+            <div class="flex flex-col">
+                <div class="-m-1.5 overflow-x-auto">
+                    <div class="p-1.5 min-w-full inline-block align-middle">
+                        <div class="border rounded-lg overflow-hidden dark:border-gray-700">
+                            <div class="overflow-hidden">
+                                <table class="min-w-full divide-y divide-gray-300 bg-white dark:divide-gray-700 matterTable"
+                                       aria-labelledby="tableDescription">
+                                    <thead class="bg-secondary-200 dark:bg-gray-700 font-semibold text-typo-800">
+                                        <tr class="divide-x divide-gray-200 dark:divide-gray-700">
+                                            <th scope="col" class="px-4 py-3 text-left text-xs">
+                                                <span class="iconWrapper">
+                                                    Title
+                                                    <svg (click)="sort('title')" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M5.78906 10.75L7.99925 12.9602L10.2094 10.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M5.78906 4.93089L7.99925 2.7207L10.2094 4.93089" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+
+                                                </span>
+
+                                            </th>
+
+
+                                            <th scope="col" class="px-4 py-3 text-left text-xs">
+
+                                                <span class="iconWrapper">
+                                                    Survey
+                                                    <svg (click)="sort('type')" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M5.78906 10.75L7.99925 12.9602L10.2094 10.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M5.78906 4.93089L7.99925 2.7207L10.2094 4.93089" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+
+
+                                            </th>
+
+                                            <th scope="col" class="px-4 py-3 text-left text-xs">
+
+                                                <span class="iconWrapper">
+                                                    Type
+                                                    <svg (click)="sort('type')" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M5.78906 10.75L7.99925 12.9602L10.2094 10.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M5.78906 4.93089L7.99925 2.7207L10.2094 4.93089" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+
+
+                                            </th>
+                                            <th scope="col" class="px-4 py-3 text-left text-xs">
+                                                <span class="iconWrapper">
+                                                    Uploaded on
+                                                    <svg (click)="sort('uploadedOn')" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M5.78906 10.75L7.99925 12.9602L10.2094 10.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M5.78906 4.93089L7.99925 2.7207L10.2094 4.93089" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+
+
+                                            </th>
+                                            <th scope="col" class="px-4 py-3 text-left text-xs">
+                                                Action
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody *ngIf="documentListDuplicate.length>0" class="divide-y divide-gray-200 dark:divide-gray-700 text-typo-800 text-xs">
+                                        <ng-container *ngFor="let document of documentListDuplicate">
+                                            <tr>
+                                                <td class="px-4 py-3 text-left text-xs hovertd relative">
+                                                    <a (click)="viewDoc(document)" class="anchorTag tooltip" href="javascript:void(0)" style="color: deepskyblue">
+
+                                                        <div class="hello">
+                                                            {{document?.originalName ?? document.name || 'N/A'}}
+                                                        </div>
+
+                                                        <div class="tooltiptext">
+                                                            {{document?.originalName ?? document.name || 'N/A'}}
+                                                        </div>
+                                                    </a>
+                                                </td>
+
+                                                <td class="px-4 py-3 text-left text-xs">
+                                                    {{getType(document)}}
+                                                </td>
+
+                                                <td class="px-4 py-3 text-left text-xs">
+                                                    <span class="hello" *ngIf="document.uploadType=='DeathCertificate'">Death Certificate</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='LastWillAndTestament'">Last Will And Testament</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='FuneralBillAndPayment'">Funeral Bill And Payment</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='VehicleType'">Vehicle Type</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='BankStatement'">Bank Statement</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='InvestmentStatement'">Investment Statement</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='RetirementAccountStatement'">Retirement Account Statement</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='VehicleTitle'">Vehicle Title</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='LifeInsurancePolicy'">Life Insurance Policy</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='AdditionalAsset'">Additional Asset</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='AdditionalFuneralBillAndPayment'">Additional Funeral Bill And Payment</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='MedicalBill'">Medical Bill</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='CopiesOfBill'">Copies Of Bill</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='AccountingBankStatement'">Accounting Bank Statement</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='AdditionalIncome'">Additional Income</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='AdditionalExpenses'">Additional Expenses</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='AdditionalProperty'">Additional Property</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='PersonalPropertySold'">Personal Property Sold</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='PersonalPropertyNotSold'">Personal Property Not Sold</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='MortgageStatement'">Mortgage Statement</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='InvestmentStatementAccounts'">Investment Statement</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='VehicleTitles'">Vehicle Tiles</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='RetirementAccountStatementAccounts'">Retirement Statement</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='LifeInsurancePolicyAccounts'">Life Insurance Policy</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='AdditionalAssetAccounts'">Additional Asset</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='FuneralBillAndPaymentAccounts'">Funeral Bill And Payment</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='MedicalBillAndPaymentAccounts'">Medical Bill And Payment</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='OtherBillAccounts'">Other Bill</span>
+                                                    <span class="hello" *ngIf="document.uploadType=='PhotoId'">Photo ID for Verification</span>
+                                                </td>
+
+                                                <td class="px-4 py-3 text-left text-xs">
+                                                    <span *ngIf="document.uploadedOn!=''"> {{document.uploadedOn | date : 'MM/dd/yyyy'}}</span>
+                                                    <span *ngIf="document.uploadedOn=='' || document.uploadedOn==null"> N/A</span>
+                                                </td>
+                                                <td>
+                                                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu" [disabled]="isReadOnlyMode" [style.opacity]="isReadOnlyMode ? '0.3' : '1'" [style.pointer-events]="isReadOnlyMode ? 'none' : 'auto'">
+                                                        <mat-icon>
+                                                            <svg width="2" height="4" viewBox="0 0 4 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                <path d="M1.86211 3.22227C2.70258 3.22227 3.39023 2.53461 3.39023 1.69414C3.39023 0.853672 2.70258 0.166016 1.86211 0.166016C1.02164 0.166016 0.333984 0.853672 0.333984 1.69414C0.333984 2.53461 1.02164 3.22227 1.86211 3.22227ZM1.86211 4.75039C1.02164 4.75039 0.333984 5.43805 0.333984 6.27852C0.333984 7.11898 1.02164 7.80664 1.86211 7.80664C2.70258 7.80664 3.39023 7.11898 3.39023 6.27852C3.39023 5.43805 2.70258 4.75039 1.86211 4.75039ZM1.86211 9.33477C1.02164 9.33477 0.333984 10.0224 0.333984 10.8629C0.333984 11.7034 1.02164 12.391 1.86211 12.391C2.70258 12.391 3.39023 11.7034 3.39023 10.8629C3.39023 10.0224 2.70258 9.33477 1.86211 9.33477Z" fill="#041325" />
+                                                            </svg>
+                                                        </mat-icon>
+                                                    </button>
+                                                    <mat-menu #menu="matMenu">
+                                                        <button mat-menu-item (click)="downloadFile(document.key,document.name)">
+                                                            <span>Download</span>
+                                                        </button>
+                                                        <button mat-menu-item (click)="deleteDoc(document)">
+                                                            <span>Delete</span>
+                                                        </button>
+                                                        <button mat-menu-item (click)="viewDoc(document)">
+                                                            <span>Preview</span>
+                                                        </button>
+                                                    </mat-menu>
+
+                                                </td>
+                                            </tr>
+
+                                        </ng-container>
+                                        <tr>
+                                            <mat-paginator [length]="documentList.length"
+                                                           [pageSize]="10"
+                                                           [pageSizeOptions]="[5, 10, 25, 100]"
+                                                           (page)="onPageChange($event)"
+                                                           aria-label="Select page">
+                                            </mat-paginator>
+                                        </tr>
+                                    </tbody>
+                                    <tbody *ngIf="documentListDuplicate.length==0" class="divide-y divide-gray-200 dark:divide-gray-700 text-typo-800 text-xs">
+                                        <tr><td colspan="4" style="text-align:center"><b>No Records Found</b></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

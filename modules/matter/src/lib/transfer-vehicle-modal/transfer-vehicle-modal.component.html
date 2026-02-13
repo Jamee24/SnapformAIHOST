@@ -1,0 +1,31 @@
+
+<section class="add-attorney-wrapper">
+    <header class="modalHeader">
+        <h2 class="modalTitle">Confirmation</h2>
+        <button (click)="closeDialog()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 6L18 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18 6L6 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+    </header>
+
+    <ng-container *ngIf="isLoading; else content">
+        <main class="modalContentWrapper">
+            <p class="text-center text-lg font-bold">Loading...</p>
+        </main>
+    </ng-container>
+
+    <ng-template #content>
+        <ng-container>
+            <main class="modalContentWrapper h-80">
+                <h4><span>Are you sure you want to remove this asset from the list?</span> </h4>
+            </main>
+        </ng-container>
+    </ng-template>
+
+    <footer class="footerBtnsWrapper">
+        <button class="btnCancel" mat-dialog-close (click)="handleFail()">No, Cancel</button>
+        <button class="btnDelete" (click)="handleSuccess()">Yes, Delete</button>
+    </footer>
+</section>

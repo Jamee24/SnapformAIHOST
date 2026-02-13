@@ -1,0 +1,177 @@
+<div class="wrapper">
+    <div class="header">
+        <div class="header__title">Edit Matter</div>
+        <div class="cursor-pointer" (click)="closeDialog()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M6 6L18 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18 6L6 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+    </div>
+    <div class="dialog-body">
+        <form [formGroup]="guardMatterForm">
+            <div class="form-container">
+                <div class="flex w-full">
+                    <div class="w-full relative mb-5">
+                        <label class="label-text" for="guardType">Guardianship Type</label>
+                        <select (change)="guardianshipTypeChanged($event)" style="width:95% !important" id="guardType" formControlName="guardianshipType" class="input-field w-full">
+                            <option *ngFor="let type of guardTypes" [value]="type">{{ type }}</option>
+                        </select>
+                    </div>
+                    <div class="w-full relative mb-5">
+                        <label class="label-text" for="guardType">Select Type</label>
+                        <select [ngClass]="{
+                      'disable-select':isEstateSelected
+                        
+                    }" [disabled]="isEstateSelected" id="guardType" formControlName="type" class="input-field w-full">
+                            <option value="null" disabled selected>Select Type</option>
+                            <option *ngFor="let type of types" [value]="type">{{ type }}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex items-center gap-5 mb-5 w-full">
+                    <div class="w-full">
+                        <div class="relative flex flex-col w-full">
+                            <label class="label-text" for="matterName">Matter Name<sup class="text-alert-400 text-xs mt-1">*</sup></label>
+                            <span class="description">Guardianship of | </span>
+                            <input type="text" id="matterName" (keypress)="validateString($event)" formControlName="matterName" class="input-field" style="padding-left: 130px;" placeholder="Enter Name" />
+                            <div *ngIf="guardMatterForm.get('matterName')?.invalid && guardMatterForm.get('matterName')?.touched" class="absolute bottom-[-18px] error">
+                                <small class="text-alert-400 text-xs mt-1 block" *ngIf="guardMatterForm.get('matterName')?.errors?.['required']">Matter Name is required.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-5 mb-5 w-full">
+                    <div class="flex relative flex-col w-full">
+                        <label class="label-text" for="matterId">Matter ID<sup class="text-alert-400 text-xs mt-1">*</sup></label>
+                        <input type="text" id="matterId" formControlName="guardianshipId" class="input-field" placeholder="Enter Matter ID" (keydown)="restrictInput($event)" maxlength="12" />
+                        <div *ngIf="guardMatterForm.get('guardianshipId')?.invalid && guardMatterForm.get('guardianshipId')?.touched" class="error absolute bottom-[-18px]">
+                            <small class="text-alert-400 text-xs mt-1 block" *ngIf="guardMatterForm.get('guardianshipId')?.errors?.['required']">External Matter ID is required.</small>
+                            <small class="text-alert-400 text-xs mt-1 block" *ngIf="guardMatterForm.get('guardianshipId')?.errors?.['minlength']">Minimum 4 characters required.</small>
+                            <small class="text-alert-400 text-xs mt-1 block" *ngIf="guardMatterForm.get('guardianshipId')?.errors?.['maxlength']">External Matter ID cannot be more than 12 characters.</small>
+                        </div>
+                    </div>
+                    <div class="flex flex-col w-full">
+                        <label class="label-text" for="assignedAttorney">Court Name<sup class="text-alert-400 text-xs mt-1">*</sup></label>
+                        <app-searchable-dropdown [items]="courts"
+                                                 [displayKey]="'name'"
+                                                 [placeholder]="'Select Court'"
+                                                 [valueKey]="'iid'"
+                                                 [required]="true"
+                                                 [isSelected]="this.prefilledData?.courtId ? this.prefilledData?.courtId : null"
+                                                 (valueSelected)="onCourtSelect($event)"></app-searchable-dropdown>
+                    </div>
+                    <div class="flex flex-col w-full">
+                        <label class="label-text" for="assignedAttorney">Assigned Attorney<sup class="text-alert-400 text-xs mt-1">*</sup></label>
+                        <app-searchable-dropdown [items]="attorneys"
+                                                 [displayKey]="'name'"
+                                                 [valueKey]="'iid'"
+                                                 [placeholder]="'Select Attorney'"
+                                                 [required]="true"
+                                                 [isSelected]="this.prefilledData?.attorneyId ? this.prefilledData?.attorneyId : null"
+                                                 (valueSelected)="onAttorneySelect($event)"></app-searchable-dropdown>
+                        <div *ngIf="guardMatterForm.get('attorneyId')?.invalid && guardMatterForm.get('attorneyId')?.touched" class="error">
+                            <small class="text-alert-400 text-xs mt-1 block">
+                                Attorney is required.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full">
+                    <div class="w-full relative mb-5">
+                        <label class="label-text" for="address">Street Address</label>
+                        <input type="text" id="address" formControlName="streetAddress" class="input-field w-full" placeholder="Enter Street Address" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-5 mb-5 w-full">
+                    <div class="flex flex-col w-full">
+                        <label class="label-text" for="city">City</label>
+                        <input type="text" id="city" (keypress)="validateString($event)" formControlName="city" class="input-field" placeholder="Enter City" />
+                    </div>
+                    <div class="relative flex flex-col w-full">
+                        <label class="label-text" for="state">State</label>
+                        <app-searchable-dropdown [items]="states"
+                                                 [displayKey]="'name'"
+                                                 [valueKey]="'value'"
+                                                 [placeholder]="'Select State'"
+                                                 [isSelected]="guardMatterForm.get('state')?.value || 'OH'"
+                                                 (valueSelected)="onStateSelect($event)"></app-searchable-dropdown>
+                    </div>
+                    <div class="flex relative flex-col w-full">
+                        <label class="label-text" for="zipCode">Zip Code</label>
+                        <input type="text" id="zipCode" appNumeric formControlName="zipCode" maxlength="6" class="input-field" placeholder="Enter Zip Code" />
+                        <div *ngIf="guardMatterForm.get('zipCode')?.invalid && guardMatterForm.get('zipCode')?.touched" class="absolute bottom-[-18px] error">
+                            <small class="text-alert-400 text-xs mt-1 block" *ngIf="guardMatterForm.get('zipCode')?.errors?.['minlength']">Zipcode must be 5 characters long.</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-5 w-full">
+                    <div class="flex flex-col w-full" style="width: 268px;">
+                        <label class="label-text" for="postOffice">Post Office</label>
+                        <input type="text" id="postOffice" formControlName="postOffice" class="input-field" placeholder="Enter Post Office" />
+                    </div>
+                    <div class="flex flex-col w-full"></div>
+                </div>
+                <div class="date-dropdown">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText">Date of Birth<sup class="text-alert-400 text-xs mt-1">*</sup></label>
+                    <div class="mt-1.5 relative">
+                        <input 
+                            type="text" 
+                            placeholder="Enter Date of Birth" 
+                            [max]="maxDate" 
+                            class="input-field w-full cursor-pointer" 
+                            formControlName="dateOfBirth" 
+                            readonly 
+                            required 
+                            [matDatepicker]="dateOfBirthPicker" 
+                            (click)="dateOfBirthPicker.open()"
+                            (dateChange)="onDateChangeBirth($event)"
+                        />
+                        <div *ngIf="guardMatterForm.get('dateOfBirth')?.invalid && guardMatterForm.get('dateOfBirth')?.touched" class="error">
+                            <small class="text-alert-400 text-xs mt-1 block" *ngIf="guardMatterForm.get('dateOfBirth')?.errors?.['required']">Date Of Birth is required.</small>
+                        </div>
+                        <a href="javascript:void(0);"
+                           class="absolute top-[1px] right-0 py-2.5 px-2.5 leading-none"
+                           (click)="$event.stopPropagation(); dateOfBirthPicker.open()">
+                            <span aria-hidden="true" ng-reflect-name="calendar-outline" role="icon" class="h-5 w-5 i-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" style="width:20px" width="100%" height="100%" viewBox="0 0 18 20" fill="none" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                                    <path d="M1.57812 7.83691H16.4314" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M12.7031 11.0918H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M9.00391 11.0918H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M5.29688 11.0918H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M12.7031 14.3301H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M9.00391 14.3301H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M5.29688 14.3301H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M12.3711 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M5.63672 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5319 2.9834H5.4758C3.02856 2.9834 1.5 4.34668 1.5 6.85259V14.394C1.5 16.9393 3.02856 18.3341 5.4758 18.3341H12.5242C14.9791 18.3341 16.5 16.9629 16.5 14.457V6.85259C16.5077 4.34668 14.9868 2.9834 12.5319 2.9834Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </span>
+                        </a>
+                        <mat-datepicker #dateOfBirthPicker></mat-datepicker>
+                    </div>
+                </div>
+                <div class="flex items-center gap-5 mt-5 w-full">
+                    <div class="flex flex-col w-full">
+                        <label class="label-text" for="caseNumber">Case Number</label>
+                        <input type="text" id="caseNumber" formControlName="caseNumber" class="input-field" placeholder="Enter Case Number" />
+                    </div>
+                    <div class="flex flex-col w-full">
+                        <label class="label-text" for="assignedAttorney">Judge Name</label>
+                        <app-searchable-dropdown [items]="judges"
+                                                 [displayKey]="'name'"
+                                                 [valueKey]="'iid'"
+                                                 [placeholder]="'Select Judge'"
+                                                 [position]="'top'"
+                                                 [isSelected]="this.prefilledData?.judgeId ? this.prefilledData?.judgeId : null"
+                                                 (valueSelected)="onJudgeSelect($event)"></app-searchable-dropdown>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="footer">
+        <button class="footer__button footer__button--cancel" (click)="closeDialog()">Cancel</button>
+        <button class="footer__button footer__button--save" (click)="onSubmit()" [disabled]="guardMatterForm.invalid || submitted">Save Changes</button>
+    </div>
+</div>

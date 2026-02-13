@@ -1,0 +1,284 @@
+@import 'src/styles';
+@import 'src/assets/scss/design-system';
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+
+    input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 20px;
+
+        &:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+    }
+
+    input:checked + .slider {
+        background-color: #2196F3;
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(20px);
+    }
+}
+
+.toggle-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    text-align: center;
+    
+    &.active {
+        background-color: #E8F5E9;
+        color: #2E7D32;
+    }
+    
+    &.inactive {
+        background-color: #FFEBEE;
+        color: #C62828;
+    }
+}
+
+.table-container {
+    border: 1px solid #e1e3e5;  /* External border around the table */
+    border-radius: 8px;
+}
+  
+.selected {
+    background-color: #F1F9FF;
+}
+.hover-highlight:hover {
+    background-color: #f0f8ff; /* Change to your desired hover color */
+}
+  
+.table {
+    width: 100%;
+    border-collapse: collapse;  /* Ensure no double borders */
+    table-layout: fixed; /* Ensures columns take equal width */
+}
+
+.important-width {
+    width: 100% !important;
+}
+  
+thead {
+    background-color: #EFF0F1;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+  
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 0; /* Remove internal borders */
+    word-wrap: break-word; /* Ensure content wraps within cells */
+}
+
+.checkbox-column {
+    width: 50px; /* Fixed width for checkbox column */
+    border-right: 1px solid #ddd; /* Add border-right to the first column */
+}
+
+tbody tr {
+    border-bottom: 1px solid #ddd; /* Border for each row */
+}
+  
+tbody tr:last-child {
+    border-bottom: none; /* Remove border for the last row */
+}
+  
+thead th {
+    color: #2E4360;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+}
+  
+tbody td {
+    color: #2E4360;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background-color: #fff;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #0D99FF;
+    border-color: #0D99FF;
+}
+
+input[type="checkbox"]:checked::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    width: 12px;
+    height: 12px;
+    background-color: white;
+    clip-path: polygon(0% 20%, 20% 60%, 100% 0%, 80% 40%, 0% 100%);
+    transform: rotate(-15deg);
+}
+
+.additional-items-count {
+    color: #0D99FF;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.image {
+    border-radius: 6px;
+    background-size: cover;
+    background-position: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px 
+}
+
+.actions-container {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    .action-dropdown {
+        position: absolute;
+        left: calc(52% - (-6px));
+        top: 0;
+        display: flex;
+        padding: 4px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 6px;
+        border: 1px solid #E1E3E5;
+        box-shadow: 0px 4px 8px 0px rgba(205, 208, 211, 0.20);
+        background-color: #FFF;
+        width: 123px;
+        z-index: 999;
+        .edit-btn, .remove-btn {
+            color: #2E4360;
+            font-family: Inter;
+            font-size: 12px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            // gap: 4px;
+            padding: 6px;
+            width: 100%;
+            text-align: left !important;
+            &:hover {
+                border-radius: 6px;
+                background: #F1F9FF;
+            }
+        }
+    }
+}
+
+.badge {
+    border-radius: 6px;
+    border: 1px solid #D9F3E6;
+    background: #E6F7EE;
+    padding: 6px 8px;
+    color: #008B47;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.encrypted-value {
+    font-family: Inter, monospace; /* Fallback to monospace for consistent character width */
+    font-size: 14px; /* Ensure consistent font size */
+    letter-spacing: 0.1em; /* Add letter spacing for better readability */
+}
+
+.action-text {
+    color: #0D99FF;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cross-checkmark {
+    font-family: sans-serif;
+    background: #f4511e;
+    color: white;
+    padding: 1px 4px;
+    border-radius: 50%;
+}
+.circle-checkmark {
+    font-family: sans-serif;
+    background: #008000;
+    color: white;
+    padding: 1px 4px;
+    border-radius: 50%;
+}
+
+.tooltip-container {
+    position: relative;
+    display: inline-block;
+
+    .tooltip {
+        visibility: hidden;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 4px;
+        padding: 5px;
+        position: absolute;
+        z-index: 1;
+        bottom: 125%; /* Position above the button */
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-family: Inter;
+        font-size: 12px;
+    }
+
+    &:hover .tooltip {
+        visibility: visible;
+        opacity: 1;
+    }
+}

@@ -1,0 +1,639 @@
+name: Unified CI/CD Pipeline
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+  push:
+    branches:
+      - deploy/qa
+      - deploy/dev
+      - deploy/stage
+      - deploy/production
+
+jobs:
+  check-for-changes:
+    runs-on: [self-hosted, linux, taazaa.shared.runner.01]
+    outputs:
+      changed_services: ${{ steps.detect-changes.outputs.changed_services }}
+    steps:
+      - name: Checkout into a new folder
+        uses: actions/checkout@v4
+        with:
+          path: repo
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure Git safe directory
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/repo"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Verify variables.json exists
+        run: |
+          VAR_FILE="repo/.github/workflows/variables.json"
+          if [ ! -f "$VAR_FILE" ]; then
+            echo "❌ variables.json file missing at: $VAR_FILE"
+            exit 1
+          else
+            echo "✅ Found variables.json at: $VAR_FILE"
+          fi
+
+      - name: Validate variables.json syntax
+        run: jq empty repo/.github/workflows/variables.json
+
+      - name: Identify changed services with metadata
+        id: detect-changes
+        run: |
+          cd repo
+          services_file=".github/workflows/variables.json"
+          changed_services=()
+          
+          # Determine base reference based on event type
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            # For PRs, compare against the target branch
+            base_ref="origin/$GITHUB_BASE_REF"
+            echo "Using PR comparison base: $base_ref"
+          else
+            # For push events, compare against the previous commit
+            base_ref="HEAD^"
+            echo "Using push comparison base: $base_ref"
+          fi
+          
+          # Fetch if shallow repository
+          if git rev-parse --is-shallow-repository | grep -q true; then
+            git fetch --quiet
+          fi
+          
+          for service in $(jq -r 'keys[]' "$services_file"); do
+            path=$(jq -r --arg s "$service" '.[$s].changeset_path' "$services_file")
+            
+            # Check if path exists in the diff
+            if git diff --name-only "$base_ref" HEAD -- "$path" | grep -q .; then
+              svc_data=$(jq --argjson s "$service" '.[$s]' "$services_file" 2>/dev/null || jq --arg s "$service" '.[$s]' "$services_file")
+              svc_data=$(jq --arg s "$service" '.[$s]' "$services_file")
+              changed_services+=("$(jq -c --arg s "$service" '.[$s]' "$services_file")")
+              echo "✅ Detected change in $service"
+            else
+              echo "⏩ No changes in $service"
+            fi
+          done
+          
+          if [ ${#changed_services[@]} -eq 0 ]; then
+            echo "changed_services=[]" >> $GITHUB_OUTPUT
+            echo "🟢 No services changed"
+          else
+            json_output=$(printf "%s\n" "${changed_services[@]}" | jq -s .)
+            echo "changed_services<<EOF" >> $GITHUB_OUTPUT
+            echo "$json_output" >> $GITHUB_OUTPUT
+            echo "EOF" >> $GITHUB_OUTPUT
+            echo "🔴 Changed services: ${#changed_services[@]}"
+          fi
+
+  code-quality-security:
+    name: ${{ matrix.service.name }}-SecurityScanner
+    needs: [check-for-changes]
+    if: github.event_name == 'pull_request' && ( startsWith(github.head_ref, 'feature/') || startsWith(github.head_ref, 'release/') || startsWith(github.head_ref, 'bugfix/') || startsWith(github.head_ref, 'hotfix/')) && needs.check-for-changes.outputs.changed_services != '[]'
+    runs-on: [self-hosted, linux, taazaa.shared.runner.01]
+
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJson(needs.check-for-changes.outputs.changed_services) }}
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+      TCR_USERNAME: ${{ secrets.TCR_USERNAME }}
+      TCR_PASSWORD: ${{ secrets.TCR_PASSWORD }}
+      SONAR_ENVIRONMENT: sonar
+      SONAR_NODEJS_IMAGE: tcr.taazaa.cloud/shared/sonarqube-scan-nodejs-gh:1.0.0
+
+    services:
+      docker:
+        image: docker:dind
+        options: >-
+          --privileged
+          -v /var/run/docker.sock:/var/run/docker.sock
+
+    container:
+      image: tcr.taazaa.cloud/devops-shared/gh-dotnet-${{ matrix.service.dotnet_version }}  
+      options: >-
+        --privileged
+        -v /var/run/docker.sock:/var/run/docker.sock
+      credentials:
+        username: ${{ secrets.TCR_USERNAME }}
+        password: ${{ secrets.TCR_PASSWORD }}
+
+    steps:
+      - name: Setup Docker permissions
+        run: |
+          if [ -S /var/run/docker.sock ]; then
+            chmod 666 /var/run/docker.sock
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Docker Login
+        run: |
+          echo "$TCR_PASSWORD" | docker login tcr.taazaa.cloud -u $TCR_USERNAME --password-stdin
+
+      - name: Setup Java 17
+        if: ${{ !matrix.service.scanner_type }}
+        uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Verify Java installation
+        if: ${{ !matrix.service.scanner_type }}
+        run: |
+          java -version
+          echo $JAVA_HOME
+
+      - name: Run Tests with Sonar Coverage and Debugging
+        if: ${{ !matrix.service.scanner_type }}
+        shell: bash
+        run: |
+          set -euo pipefail      
+          echo "🔧 Starting for service: ${{ matrix.service.name }}"
+          export PROJECT_FOLDER=${{ matrix.service.project_path }}
+          cd $PROJECT_FOLDER
+          
+          # Find solution or project file
+          SOLUTION_FILE=$(find . -maxdepth 2 -name "*.sln" | head -n 1)
+          if [ -z "$SOLUTION_FILE" ]; then
+            echo "No solution file found, looking for project files..."
+            PROJECT_FILE=$(find . -maxdepth 2 -name "*.csproj" | head -n 1)
+            if [ -z "$PROJECT_FILE" ]; then
+              echo "❌ No solution or project files found in $PROJECT_FOLDER"
+              echo "Directory contents:"
+              ls -la
+              exit 1
+            else
+              echo "✅ Found project file: $PROJECT_FILE"
+              RESTORE_TARGET="$PROJECT_FILE"
+            fi
+          else
+            echo "✅ Found solution file: $SOLUTION_FILE"
+            RESTORE_TARGET="$SOLUTION_FILE"
+          fi
+          
+          # Check if test projects exist
+          TEST_PROJECT_COUNT=$(find . -name "*Tests.csproj" -o -name "*Test.csproj" | wc -l)
+          
+          if [ $TEST_PROJECT_COUNT -eq 0 ]; then
+            echo "⚠️ No test projects found for ${{ matrix.service.name }}"
+            echo "Performing build-only analysis..."
+            
+            export SONAR_PROJECT_KEY="${{ matrix.service.sonar_key }}"
+            export PROJECT_VERSION="${GITHUB_HEAD_REF:-main}-${GITHUB_RUN_NUMBER}"
+            export TOOL_DIR="${GITHUB_WORKSPACE}/tools/${GITHUB_RUN_ID}"
+            mkdir -p "$TOOL_DIR"
+            dotnet tool install dotnet-sonarscanner --tool-path "$TOOL_DIR"
+            export PATH="$TOOL_DIR:$PATH"
+            
+            dotnet restore "$RESTORE_TARGET" -s https://nuget.taazaa.cloud/v3/index.json -s https://api.nuget.org/v3/index.json
+            
+            dotnet-sonarscanner begin /key:$SONAR_PROJECT_KEY \
+              /d:"sonar.token=${{ secrets.SONAR_TOKEN }}" \
+              /d:"sonar.host.url=${{ secrets.SONAR_HOST_URL }}" \
+              /v:"$PROJECT_VERSION" \
+              /d:"sonar.scanner.scanAll=false"
+            
+            dotnet build "$RESTORE_TARGET" --no-restore
+            dotnet-sonarscanner end /d:"sonar.token=${{ secrets.SONAR_TOKEN }}"
+            
+            echo "HAS_TESTS=false" >> $GITHUB_ENV
+            exit 0
+          fi
+          
+          echo "HAS_TESTS=true" >> $GITHUB_ENV
+          export SONAR_PROJECT_KEY="${{ matrix.service.sonar_key }}"
+          export GITHUB_CLONE_DIR="${{ github.workspace }}"
+          export PROJECT_VERSION="${GITHUB_HEAD_REF:-main}-${GITHUB_RUN_NUMBER}"
+          export TEST_RESULTS="${GITHUB_WORKSPACE}/$PROJECT_FOLDER/test-results/test-result.xml"
+          export TOOL_DIR="${GITHUB_WORKSPACE}/tools/${GITHUB_RUN_ID}"
+          export COVERAGE_DIR="${GITHUB_WORKSPACE}/$PROJECT_FOLDER/TestResults"
+          mkdir -p "$COVERAGE_DIR" test-results "$TOOL_DIR"
+          dotnet tool install dotnet-sonarscanner --tool-path "$TOOL_DIR"
+          dotnet tool install coverlet.console --version 3.0.0 --tool-path "$TOOL_DIR"
+          export PATH="$TOOL_DIR:$PATH"
+          dotnet restore "$RESTORE_TARGET" -s https://nuget.taazaa.cloud/v3/index.json -s https://api.nuget.org/v3/index.json
+          
+          # Find test projects and add packages
+          for test_proj in $(find . -name "*Tests.csproj" -o -name "*Test.csproj"); do
+            echo "Adding test packages to: $test_proj"
+            dotnet add "$test_proj" package NunitXml.TestLogger --version 3.1.15
+            dotnet add "$test_proj" package JUnitTestLogger --version 1.1.0
+            dotnet add "$test_proj" package JunitXml.TestLogger --version 3.0.134
+            dotnet add "$test_proj" package coverlet.msbuild
+          done
+          
+          # Restore again after adding packages to update project.assets.json
+          echo "Restoring after package additions..."
+          dotnet restore "$RESTORE_TARGET" -s https://nuget.taazaa.cloud/v3/index.json -s https://api.nuget.org/v3/index.json
+          
+          # Detect the target framework from the test project
+          TEST_FRAMEWORK=""
+          if [ -f "tests/UnitTests/UnitTests.csproj" ]; then
+            TEST_FRAMEWORK=$(grep -oP '<TargetFramework>\K[^<]+' tests/UnitTests/UnitTests.csproj | head -n 1)
+          fi
+          
+          # If not found, try to find any test project
+          if [ -z "$TEST_FRAMEWORK" ]; then
+            TEST_PROJECT=$(find . -name "*Tests.csproj" -o -name "*Test.csproj" | head -n 1)
+            if [ -n "$TEST_PROJECT" ] && [ -f "$TEST_PROJECT" ]; then
+              TEST_FRAMEWORK=$(grep -oP '<TargetFramework>\K[^<]+' "$TEST_PROJECT" | head -n 1)
+            fi
+          fi
+          
+          # Default to net8.0 if still not found
+          if [ -z "$TEST_FRAMEWORK" ]; then
+            TEST_FRAMEWORK="net8.0"
+          fi
+          echo "Using target framework: $TEST_FRAMEWORK"
+          
+          # Build first to ensure proper restore
+          dotnet build "$RESTORE_TARGET" --no-restore
+          
+          # Run tests and collect coverage
+          set +e  # Temporarily disable exit on error
+          dotnet test --no-build --framework "$TEST_FRAMEWORK" \
+            --results-directory "$COVERAGE_DIR" \
+            --logger:"nunit;LogFilePath=$TEST_RESULTS" \
+            --collect:"XPlat Code Coverage" \
+            -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover,cobertura
+          TEST_EXIT_CODE=$?
+          set -e  # Re-enable exit on error
+          
+          echo "Test exit code: $TEST_EXIT_CODE"
+          
+          # Find the actual coverage files generated by the test run
+          OPENCOVER_FILE=$(find "$COVERAGE_DIR" -name "coverage.opencover.xml" -o -name "*.opencover.xml" | head -n 1)
+          COBERTURA_FILE=$(find "$COVERAGE_DIR" -name "coverage.cobertura.xml" -o -name "*.cobertura.xml" | head -n 1)
+          
+          if [ -z "$OPENCOVER_FILE" ] || [ -z "$COBERTURA_FILE" ]; then
+            echo "⚠️ Coverage files not found in expected location, searching..."
+            OPENCOVER_FILE=$(find "$COVERAGE_DIR" -type f -name "*opencover.xml" | head -n 1)
+            COBERTURA_FILE=$(find "$COVERAGE_DIR" -type f -name "*cobertura.xml" | head -n 1)
+          fi
+          
+          if [ -n "$OPENCOVER_FILE" ]; then
+            echo "✅ Found OpenCover file: $OPENCOVER_FILE"
+            export COV_PATH="$COBERTURA_FILE,$OPENCOVER_FILE"
+          else
+            echo "⚠️ No coverage files found, continuing without coverage"
+            export COV_PATH=""
+          fi
+          
+          # Run SonarScanner analysis
+          if [ -n "$COV_PATH" ]; then
+            dotnet-sonarscanner begin /key:$SONAR_PROJECT_KEY \
+              /d:"sonar.token=${{ secrets.SONAR_TOKEN }}" \
+              /d:"sonar.host.url=${{ secrets.SONAR_HOST_URL }}" \
+              /d:"sonar.cs.nunit.reportsPaths=$TEST_RESULTS" \
+              /d:"sonar.cs.opencover.reportsPaths=$COV_PATH" \
+              /v:"$PROJECT_VERSION" \
+              /d:"sonar.scanner.scanAll=false"
+          else
+            dotnet-sonarscanner begin /key:$SONAR_PROJECT_KEY \
+              /d:"sonar.token=${{ secrets.SONAR_TOKEN }}" \
+              /d:"sonar.host.url=${{ secrets.SONAR_HOST_URL }}" \
+              /d:"sonar.cs.nunit.reportsPaths=$TEST_RESULTS" \
+              /v:"$PROJECT_VERSION" \
+              /d:"sonar.scanner.scanAll=false"
+          fi
+          
+          dotnet build "$RESTORE_TARGET" --no-restore
+          
+          # Always run SonarScanner end regardless of test results
+          dotnet-sonarscanner end /d:"sonar.token=${{ secrets.SONAR_TOKEN }}"
+          
+          # Report test results but don't fail the pipeline (optional)
+          if [ $TEST_EXIT_CODE -ne 0 ]; then
+            echo "⚠️ Tests failed with exit code: $TEST_EXIT_CODE"
+            echo "TEST_FAILED=true" >> $GITHUB_ENV
+            # Uncomment the line below to make test failures block the pipeline
+            # exit $TEST_EXIT_CODE
+          else
+            echo "✅ All tests passed"
+            echo "TEST_FAILED=false" >> $GITHUB_ENV
+          fi     
+
+      # Node.js Scanning only for UI services
+      - name: SonarQube Scan for UI
+        if: ${{ matrix.service.scanner_type == 'nodejs' }}
+        continue-on-error: true
+        run: |
+          echo "🔧 Starting Node.js/UI scan for: ${{ matrix.service.name }}"
+          
+          # Navigate to project path
+          cd ${{ matrix.service.project_path }}
+          
+          # Try multiple common UI directory patterns
+          UI_SOURCE=""
+          for pattern in "src/UI" "UI" "ui" "client" "frontend" "src/client" "src/frontend" "ClientApp" "src" "."; do
+            if [ -d "$pattern" ]; then
+              # Check if it contains JS/TS files
+              if find "$pattern" -maxdepth 3 -type f \( -name "*.js" -o -name "*.jsx" -o -name "*.ts" -o -name "*.tsx" -o -name "*.vue" \) | grep -q .; then
+                UI_SOURCE="$pattern"
+                echo "✅ Found UI source at: $pattern"
+                break
+              fi
+            fi
+          done
+          
+          if [ -z "$UI_SOURCE" ]; then
+            echo "❌ No UI directory with JS/TS files found"
+            echo "Directory structure:"
+            ls -la
+            echo ""
+            echo "Searching for JS/TS files:"
+            find . -maxdepth 3 -type f \( -name "*.js" -o -name "*.jsx" -o -name "*.ts" -o -name "*.tsx" \) | head -20
+            exit 0
+          fi
+          
+          echo "Running SonarQube scan on: $UI_SOURCE"
+          
+          docker run --rm \
+            -e SONAR_HOST_URL="$SONAR_HOST_URL" \
+            -e SONAR_TOKEN="$SONAR_TOKEN" \
+            -e EXTRA_ARGS="-Dsonar.projectKey=${{ matrix.service.sonar_key }} \
+                          -Dsonar.projectName=${{ matrix.service.sonar_key }} \
+                          -Dsonar.sources=$UI_SOURCE \
+                          -Dsonar.projectVersion=${{ github.head_ref || github.ref_name }}-${{ github.run_number }} \
+                          -Dsonar.verbose=true" \
+            -v "${{ github.workspace }}:/usr/src" \
+            $SONAR_NODEJS_IMAGE
+          
+          echo "✅ UI scan completed"
+
+      - name: Install jq (required for Quality Gate check)
+        if: always()
+        run: |
+          if ! command -v jq &> /dev/null; then
+            echo "Installing jq..."
+            apt-get update -qq && apt-get install -y -qq jq > /dev/null 2>&1
+            echo "✅ jq installed successfully"
+          else
+            echo "✅ jq already installed"
+          fi
+
+      - name: Set scanMetadataReportFile path
+        id: set-scan-path
+        if: always()
+        run: |
+          if [ "${{ matrix.service.scanner_type }}" = "nodejs" ]; then
+            SCAN_PATH="${{ matrix.service.project_path }}/.scannerwork/report-task.txt"
+          else
+            SCAN_PATH="${{ matrix.service.project_path }}/.sonarqube/out/.sonar/report-task.txt"
+          fi
+          
+          echo "scan_path=$SCAN_PATH" >> $GITHUB_OUTPUT
+          
+          # Check if file exists and set a flag
+          if [ -f "$SCAN_PATH" ]; then
+            echo "scan_file_exists=true" >> $GITHUB_OUTPUT
+            echo "✅ Scan metadata file found at: $SCAN_PATH"
+          else
+            echo "scan_file_exists=false" >> $GITHUB_OUTPUT
+            echo "⚠️ Scan metadata file not found at: $SCAN_PATH"
+          fi
+      
+      - name: Quality Gate Check
+        continue-on-error: true
+        if: always() && env.HAS_TESTS == 'true' && steps.set-scan-path.outputs.scan_file_exists == 'true'
+        uses: sonarsource/sonarqube-quality-gate-action@master
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        with:
+          scanMetadataReportFile: ${{ steps.set-scan-path.outputs.scan_path }}
+          pollingTimeoutSec: 300    
+
+      - name: Docker Build & Trivy Scan
+        shell: bash
+        run: |
+          export IMAGE_TAG=${{ env.SONAR_ENVIRONMENT }}-${{ github.run_number }}
+          export IMAGE_NAME=${{ matrix.service.image_name }}
+          
+          # Define environment priority order
+          ENV_ORDER=("dev" "qa" "stage" "prod")
+          
+          # Function to get build arg value with fallback
+          get_build_arg_value() {
+            local key=$1
+            
+            # Try environments in priority order
+            for env in "${ENV_ORDER[@]}"; do
+              value=$(jq -r --arg k "$key" --arg env "$env" '.build_arg_values[$k][$env] // empty' <<< '${{ toJson(matrix.service) }}')
+              if [ -n "$value" ]; then
+                echo "$value"
+                return 0
+              fi
+            done
+            
+            # Fallback to first available value if none matched
+            first_env=$(jq -r --arg k "$key" '.build_arg_values[$k] | keys[0] // empty' <<< '${{ toJson(matrix.service) }}')
+            if [ -n "$first_env" ]; then
+              jq -r --arg k "$key" --arg env "$first_env" '.build_arg_values[$k][$env]' <<< '${{ toJson(matrix.service) }}'
+            else
+              echo ""
+            fi
+          }
+          
+          # Construct build command
+          BUILD_CMD="docker build -t $IMAGE_NAME:$IMAGE_TAG"
+          BUILD_CMD="$BUILD_CMD -f ${{ matrix.service.dockerfile }}"
+          
+          # Add build arguments with prioritized fallback
+          if [ -n "$(jq -e '.build_args' <<< '${{ toJson(matrix.service) }}')" ]; then
+              for key in $(jq -r '.build_args[]' <<< '${{ toJson(matrix.service) }}'); do
+                  value=$(get_build_arg_value "$key")
+                  if [ -n "$value" ]; then
+                      echo "Using build arg: $key=$value"
+                      BUILD_CMD="$BUILD_CMD --build-arg $key=\"$value\""
+                  else
+                      echo "⚠️ Warning: No value found for build arg: $key"
+                  fi
+              done
+          fi
+          
+          BUILD_CMD="$BUILD_CMD ${{ matrix.service.context_path }}"
+          
+          # Execute build command
+          echo "Executing: $BUILD_CMD"
+          eval "$BUILD_CMD"
+          docker tag $IMAGE_NAME:$IMAGE_TAG $IMAGE_NAME:latest
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $HOME/.cache:/root/.cache tcr.taazaa.cloud/dockerhub/aquasec/trivy:0.56.2 image --debug --format table --exit-code 0 --ignore-unfixed --vuln-type os,library --severity CRITICAL,HIGH --cache-dir /root/.cache/trivy $IMAGE_NAME:$IMAGE_TAG
+
+      - name: Final cleanup of runner workspace & Docker
+        if: always()
+        run: |
+          echo "🧹 Cleaning up workspace and Docker resources..."
+          docker system prune -af --volumes || true
+          rm -rf "${{ github.workspace }}/.sonarqube"
+          rm -rf "${{ github.workspace }}/.scannerwork"
+          rm -rf "${{ github.workspace }}/app-repo"
+          rm -rf "${{ github.workspace }}/**/bin"
+          rm -rf "${{ github.workspace }}/**/obj"
+          rm -rf /tmp/sonar*
+          echo "✅ Cleanup completed."
+
+  build-deploy:
+    name: ${{ matrix.service.name }}-Build & Deploy
+    needs: [check-for-changes]
+    if: github.event_name == 'push' && contains(github.ref, 'deploy/') && needs.check-for-changes.outputs.changed_services != '[]'
+    runs-on: [self-hosted, linux, taazaa.shared.runner.01]
+    
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJson(needs.check-for-changes.outputs.changed_services) }}
+    env:
+      TCR_USERNAME: ${{ secrets.TCR_USERNAME }}
+      TCR_PASSWORD: ${{ secrets.TCR_PASSWORD }}
+      USER_EMAIL: tzbbsa@taazaa.com
+      USER_NAME: Taazaa-Admin
+      MANIFESTS_REPO: git@github.com:taazaainc/KPS-KingProbateSoftware-Helm-Charts.git     
+      MGIT_REPONAME: KPS-KingProbateSoftware-Helm-Charts
+    steps:
+      - name: Checkout application code
+        uses: actions/checkout@v4
+        with:
+          path: app-repo
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract environment from branch
+        run: |
+          ENVIRONMENT=${GITHUB_REF#refs/heads/deploy/}
+          echo "ENVIRONMENT=$ENVIRONMENT" >> $GITHUB_ENV
+          echo "IMAGE_TAG=$ENVIRONMENT-$GITHUB_RUN_NUMBER" >> $GITHUB_ENV
+
+      - name: Configure environment settings
+        run: |
+          case "$ENVIRONMENT" in
+            qa)
+              ENV_PREFIX="kps-qa"
+              VALUES_FILE="values-qa.yaml"
+              MANIFEST_BRANCH="master"
+              ;;
+            dev)
+              ENV_PREFIX="kps-dev"
+              VALUES_FILE="values-dev.yaml"
+              MANIFEST_BRANCH="master"
+              ;;              
+            stage)
+              ENV_PREFIX="kps-stage"
+              VALUES_FILE="values-stage.yaml"
+              MANIFEST_BRANCH="master"
+              ;;
+            production)
+              ENV_PREFIX="snapform-prod"
+              VALUES_FILE="values-prod.yaml"
+              MANIFEST_BRANCH="snapform"
+              ;;
+            *)
+              echo "::error::Unknown environment: $ENVIRONMENT"
+              exit 1
+              ;;
+          esac
+          echo "REGISTRY_PREFIX=$ENV_PREFIX" >> $GITHUB_ENV
+          echo "VALUES_FILE=$VALUES_FILE" >> $GITHUB_ENV
+          echo "MANIFEST_BRANCH=$MANIFEST_BRANCH" >> $GITHUB_ENV
+
+      - name: Set full image name
+        run: |
+          echo "IMAGE_FULL_NAME=tcr.taazaa.cloud/$REGISTRY_PREFIX/${{ matrix.service.image_base }}" >> $GITHUB_ENV
+
+      - name: Build and push Docker image
+        shell: bash  
+        run: |
+          cd app-repo
+          echo "$TCR_PASSWORD" | docker login tcr.taazaa.cloud -u $TCR_USERNAME --password-stdin
+          # Construct build command with arguments
+          BUILD_CMD="docker build -t $IMAGE_FULL_NAME:$IMAGE_TAG"
+          BUILD_CMD="$BUILD_CMD -f ${{ matrix.service.dockerfile }}"
+          
+          # Add build arguments with environment-specific values
+          if [ -n "$(jq -e '.build_args' <<< '${{ toJson(matrix.service) }}')" ]; then
+              for key in $(jq -r '.build_args[]' <<< '${{ toJson(matrix.service) }}'); do
+                  # Get value for current environment
+                  value=$(jq -r --arg k "$key" --arg env "$ENVIRONMENT" '.build_arg_values[$k][$env] // ""' <<< '${{ toJson(matrix.service) }}')
+                  BUILD_CMD="$BUILD_CMD --build-arg $key=\"$value\""
+              done
+          fi
+          
+          BUILD_CMD="$BUILD_CMD ${{ matrix.service.context_path }}"
+          
+          # Execute build command
+          echo "Executing: $BUILD_CMD"
+          eval "$BUILD_CMD"
+          docker tag $IMAGE_FULL_NAME:$IMAGE_TAG $IMAGE_FULL_NAME:latest          
+          docker push $IMAGE_FULL_NAME:$IMAGE_TAG
+          docker push $IMAGE_FULL_NAME:latest
+
+      - name: Setup SSH for manifest clone
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+          echo "${{ secrets.MANIFESTS_SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+
+      - name: Clone manifests repository
+        run: |
+          echo "${{ env.MANIFESTS_REPO }}"
+          if [ -d "KPS-KingProbateSoftware-Helm-Charts" ]; then
+            rm -rf KPS-KingProbateSoftware-Helm-Charts
+          fi
+          git clone $MANIFESTS_REPO $MGIT_REPONAME
+          cd $MGIT_REPONAME
+          git checkout $MANIFEST_BRANCH
+
+      - name: Update Helm manifest
+        run: |
+          cd $MGIT_REPONAME
+          MANIFEST_FILE="${{ matrix.service.helm_path }}/$VALUES_FILE"
+      
+          # Construct the full image string
+          ORIGINAL_IMAGE="tcr.taazaa.cloud/$REGISTRY_PREFIX/${{ matrix.service.image_base }}"
+          UPDATED_IMAGE="$ORIGINAL_IMAGE:$IMAGE_TAG"
+      
+          # Replace existing image line using sed
+          sed -i "s~$ORIGINAL_IMAGE.*~$UPDATED_IMAGE~g" "$MANIFEST_FILE"
+      
+          echo "✅ Updated image in $MANIFEST_FILE:"
+          grep "$UPDATED_IMAGE" "$MANIFEST_FILE" || echo "❌ Image not found!"
+    
+      - name: Commit and push manifest changes
+        run: |
+          cd $MGIT_REPONAME
+          git config user.email "$USER_EMAIL"
+          git config user.name "$USER_NAME"
+          git add ${{ matrix.service.helm_path }}/$VALUES_FILE || true
+          if git diff --cached --quiet; then
+            echo "⚠️ No changes to commit. Skipping commit and push."
+            exit 0
+          fi
+          git commit -m "Update ${{ matrix.service.name }} to $IMAGE_TAG in $ENVIRONMENT"
+          # Rebase to ensure clean push
+          git pull --rebase origin $MANIFEST_BRANCH || true
+          sleep 5
+          # Initial push attempt
+          if git push origin $MANIFEST_BRANCH; then
+            echo "✅ Manifest changes pushed successfully."
+          else
+            echo "⚠️ Push failed, retrying after rebase and short delay..."
+            sleep $((10 + RANDOM % 10))  # random stagger delay
+            git pull --rebase origin $MANIFEST_BRANCH || true
+            git push origin $MANIFEST_BRANCH || echo "❌ Final push attempt failed. Skipping."
+          fi
+      - name: Post-job cleanup
+        run: |
+          rm -rf "${{ github.workspace }}/KPS-KingProbateSoftware-Helm-Charts"
+          rm -rf "${{ github.workspace }}/app-repo"

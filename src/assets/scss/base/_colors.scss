@@ -1,0 +1,584 @@
+// Colors Design System
+@import './variables';
+
+// Background Color Mixins
+@mixin bg-primary {
+  background-color: $bg-primary;
+}
+
+@mixin bg-secondary {
+  background-color: $bg-secondary;
+}
+
+@mixin bg-tertiary {
+  background-color: $bg-tertiary;
+}
+
+@mixin bg-sidebar {
+  background-color: $bg-sidebar;
+}
+
+@mixin bg-light-gray {
+  background-color: $bg-light-gray;
+}
+
+@mixin bg-success {
+  background-color: $text-success;
+}
+
+@mixin bg-success-light {
+  background-color: $text-success-light;
+}
+
+@mixin bg-warning {
+  background-color: $warning-yellow;
+}
+
+@mixin bg-warning-light {
+  background-color: $warning-yellow-light;
+}
+
+@mixin bg-error {
+  background-color: $error-red;
+}
+
+@mixin bg-error-light {
+  background-color: $error-red-light;
+}
+
+@mixin bg-brand {
+  background-color: $primary-blue;
+}
+
+@mixin bg-brand-dark {
+  background-color: $primary-blue-dark;
+}
+
+@mixin bg-brand-light {
+  background-color: $primary-blue-light;
+}
+
+// Text Color Mixins
+@mixin text-primary {
+  color: $text-primary;
+}
+
+@mixin text-secondary {
+  color: $text-secondary;
+}
+
+@mixin text-gray {
+  color: $text-gray;
+}
+
+@mixin text-dark {
+  color: $text-dark;
+}
+
+@mixin text-deep {
+  color: $text-deep;
+}
+
+@mixin text-tertiary {
+  color: $text-tertiary;
+}
+
+@mixin text-muted {
+  color: $text-muted;
+}
+
+@mixin text-danger {
+  color: $text-danger;
+}
+
+@mixin text-white {
+  color: $white;
+}
+
+@mixin text-black {
+  color: $black;
+}
+
+@mixin text-success {
+  color: $text-success;
+}
+
+@mixin text-warning {
+  color: $warning-yellow;
+}
+
+@mixin text-error {
+  color: $error-red;
+}
+
+@mixin text-brand {
+  color: $primary-blue;
+}
+
+@mixin text-brand-dark {
+  color: $primary-blue-dark;
+}
+
+// Border Color Mixins
+@mixin border-light {
+  border-color: $border-light;
+}
+
+@mixin border-lighter {
+  border-color: $border-lighter;
+}
+
+@mixin border-danger {
+  border-color: $text-danger;
+}
+
+@mixin border-medium {
+  border-color: $border-medium;
+}
+
+@mixin border-dark {
+  border-color: $border-dark;
+}
+
+@mixin border-gray {
+  border-color: $border-gray;
+}
+
+@mixin border-success {
+  border-color: $text-success;
+}
+
+@mixin border-warning {
+  border-color: $warning-yellow;
+}
+
+@mixin border-error {
+  border-color: $error-red;
+}
+
+@mixin border-brand {
+  border-color: $primary-blue;
+}
+
+// Accent Color Mixins
+@mixin bg-accent-purple {
+  background-color: $accent-purple;
+}
+
+@mixin bg-accent-purple-light {
+  background-color: $accent-purple-light;
+}
+
+@mixin bg-accent-pink {
+  background-color: $accent-pink;
+}
+
+@mixin bg-accent-pink-light {
+  background-color: $accent-pink-light;
+}
+
+@mixin bg-accent-orange {
+  background-color: $accent-orange;
+}
+
+@mixin bg-accent-orange-light {
+  background-color: $accent-orange-light;
+}
+
+@mixin text-accent-purple {
+  color: $accent-purple;
+}
+
+@mixin text-accent-pink {
+  color: $accent-pink;
+}
+
+@mixin text-accent-orange {
+  color: $accent-orange;
+}
+
+// Gray Scale Mixins
+@mixin bg-gray-50 {
+  background-color: $theme-gray-50;
+}
+
+@mixin bg-gray-100 {
+  background-color: $theme-gray-100;
+}
+
+@mixin bg-gray-200 {
+  background-color: $theme-gray-200;
+}
+
+@mixin bg-gray-300 {
+  background-color: $theme-gray-300;
+}
+
+@mixin bg-gray-400 {
+  background-color: $theme-gray-400;
+}
+
+@mixin bg-gray-500 {
+  background-color: $theme-gray-500;
+}
+
+@mixin bg-gray-600 {
+  background-color: $theme-gray-600;
+}
+
+@mixin bg-gray-700 {
+  background-color: $theme-gray-700;
+}
+
+@mixin bg-gray-800 {
+  background-color: $theme-gray-800;
+}
+
+@mixin bg-gray-900 {
+  background-color: $theme-gray-900;
+}
+
+@mixin text-gray-50 {
+  color: $theme-gray-50;
+}
+
+@mixin text-gray-100 {
+  color: $theme-gray-100;
+}
+
+@mixin text-gray-200 {
+  color: $theme-gray-200;
+}
+
+@mixin text-gray-300 {
+  color: $theme-gray-300;
+}
+
+@mixin text-gray-400 {
+  color: $theme-gray-400;
+}
+
+@mixin text-gray-500 {
+  color: $theme-gray-500;
+}
+
+@mixin text-gray-600 {
+  color: $theme-gray-600;
+}
+
+@mixin text-gray-700 {
+  color: $theme-gray-700;
+}
+
+@mixin text-gray-800 {
+  color: $theme-gray-800;
+}
+
+@mixin text-gray-900 {
+  color: $theme-gray-900;
+}
+
+// Utility Classes for Colors
+
+// Background Color Classes
+.bg-primary {
+  @include bg-primary;
+}
+
+.bg-secondary {
+  @include bg-secondary;
+}
+
+.bg-tertiary {
+  @include bg-tertiary;
+}
+
+.bg-sidebar {
+  @include bg-sidebar;
+}
+
+.bg-light-gray {
+  @include bg-light-gray;
+}
+
+.bg-success {
+  @include bg-success;
+}
+
+.bg-success-light {
+  @include bg-success-light;
+}
+
+.bg-warning {
+  @include bg-warning;
+}
+
+.bg-warning-light {
+  @include bg-warning-light;
+}
+
+.bg-error {
+  @include bg-error;
+}
+
+.bg-error-light {
+  @include bg-error-light;
+}
+
+.bg-brand {
+  @include bg-brand;
+}
+
+.bg-brand-dark {
+  @include bg-brand-dark;
+}
+
+.bg-brand-light {
+  @include bg-brand-light;
+}
+
+// Text Color Classes
+.text-primary {
+  @include text-primary;
+}
+
+.text-secondary {
+  @include text-secondary;
+}
+
+.text-gray {
+  @include text-gray;
+}
+
+.text-dark {
+  @include text-dark;
+}
+
+.text-deep {
+  @include text-deep;
+}
+
+.text-tertiary {
+  @include text-tertiary;
+}
+
+.text-muted {
+  @include text-muted;
+}
+
+.text-danger {
+  @include text-danger;
+}
+
+.text-white {
+  @include text-white;
+}
+
+.text-black {
+  @include text-black;
+}
+
+.text-success {
+  @include text-success;
+}
+
+.text-warning {
+  @include text-warning;
+}
+
+.text-error {
+  @include text-error;
+}
+
+.text-brand {
+  @include text-brand;
+}
+
+.text-brand-dark {
+  @include text-brand-dark;
+}
+
+// Border Color Classes
+.border-light {
+  @include border-light;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.border-lighter {
+  @include border-lighter;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.border-danger {
+  @include border-danger;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.border-success {
+  @include border-success;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.border-medium {
+  @include border-medium;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.border-dark {
+  @include border-dark;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.border-gray {
+  @include border-gray;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.border-success {
+  @include border-success;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.border-warning {
+  @include border-warning;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.border-error {
+  @include border-error;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.border-brand {
+  @include border-brand;
+  border-width: 1px;
+  border-style: solid;
+}
+
+// Accent Color Classes
+.bg-accent-purple {
+  @include bg-accent-purple;
+}
+
+.bg-accent-purple-light {
+  @include bg-accent-purple-light;
+}
+
+.bg-accent-pink {
+  @include bg-accent-pink;
+}
+
+.bg-accent-pink-light {
+  @include bg-accent-pink-light;
+}
+
+.bg-accent-orange {
+  @include bg-accent-orange;
+}
+
+.bg-accent-orange-light {
+  @include bg-accent-orange-light;
+}
+
+.text-accent-purple {
+  @include text-accent-purple;
+}
+
+.text-accent-pink {
+  @include text-accent-pink;
+}
+
+.text-accent-orange {
+  @include text-accent-orange;
+}
+
+// Gray Scale Classes
+.bg-gray-50 {
+  @include bg-gray-50;
+}
+
+.bg-gray-100 {
+  @include bg-gray-100;
+}
+
+.bg-gray-200 {
+  @include bg-gray-200;
+}
+
+.bg-gray-300 {
+  @include bg-gray-300;
+}
+
+.bg-gray-400 {
+  @include bg-gray-400;
+}
+
+.bg-gray-500 {
+  @include bg-gray-500;
+}
+
+.bg-gray-600 {
+  @include bg-gray-600;
+}
+
+.bg-gray-700 {
+  @include bg-gray-700;
+}
+
+.bg-gray-800 {
+  @include bg-gray-800;
+}
+
+.bg-gray-900 {
+  @include bg-gray-900;
+}
+
+.text-gray-50 {
+  @include text-gray-50;
+}
+
+.text-gray-100 {
+  @include text-gray-100;
+}
+
+.text-gray-200 {
+  @include text-gray-200;
+}
+
+.text-gray-300 {
+  @include text-gray-300;
+}
+
+.text-gray-400 {
+  @include text-gray-400;
+}
+
+.text-gray-500 {
+  @include text-gray-500;
+}
+
+.text-gray-600 {
+  @include text-gray-600;
+}
+
+.text-gray-700 {
+  @include text-gray-700;
+}
+
+.text-gray-800 {
+  @include text-gray-800;
+}
+
+.text-gray-900 {
+  @include text-gray-900;
+}

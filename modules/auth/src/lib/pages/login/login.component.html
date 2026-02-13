@@ -1,0 +1,99 @@
+<div class="min-h-screen flex auth-container">
+  <div class="w-1/2 flex left-screen justify-center items-center">
+    <app-auth-left-screen></app-auth-left-screen>
+  </div>
+  <!-- Right Screen -->
+  <div class="w-1/2 px-5 py-5 flex flex-col justify-center items-center">
+    <div class="form-inner-screen max-w-[460px] w-full m-auto">
+      <h2 class="text-deep !text-[36px] font-primary font-semibold mb-6">
+        Sign in
+      </h2>
+      <form [formGroup]="loginForm">
+        <div>
+          <label class="block font-medium font-primary text-base text-deep mb-2" for="email">
+            Email<span class="text-red-500 ml-1">*</span>
+          </label>
+          <input trimInput  type="email" id="email" formControlName="email" placeholder="Enter your email"
+            class="auth-input"
+            [ngClass]="{'!border-red-500': email?.invalid && email?.touched}" />
+          <div *ngIf="email?.invalid && email?.touched">
+            <span class="text-xs font-primary font-normal text-red-500" *ngIf="email?.errors?.['required']">
+              Email is required.
+            </span>
+            <span class="text-xs font-primary font-normal text-red-500" *ngIf="email?.errors?.['pattern']">
+              Please enter a valid email address.
+            </span>
+          </div>
+          <span class="text-sm font-primary font-medium mt-2"
+            [class]="email?.valid ? 'text-sky-500 cursor-pointer' : 'text-gray-400 cursor-not-allowed'"
+            (click)="onOtpSignIn()">Sign in with OTP</span>
+        </div>
+        <div class="flex flex-col mb-6 mt-4">
+          <label class="block font-medium font-primary text-base text-deep mb-2" for="password">
+            Password<span class="text-red-500 ml-1">*</span>
+          </label>
+          <div class="relative">
+            <input trimInput  [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
+              placeholder="Enter your password"
+              class="auth-input"
+              [ngClass]="{'!border-red-500': password?.invalid && password?.touched}" />
+            <span class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
+              (click)="toggleShowPassword()">
+              <!-- Eye SVG for the toggle -->
+              <ng-container *ngIf="!showPassword">
+                <i-icon [name]="'eye-closed'" class="w-6 h-6 text-secondary-600"></i-icon>
+              </ng-container>
+              <ng-container *ngIf="showPassword">
+                <i-icon [name]="'eye-open'" class="w-6 h-6 text-secondary-600"></i-icon>
+              </ng-container>
+            </span>
+          </div>
+          <ng-container *ngIf="password?.invalid && password?.touched">
+            <div>
+              <span class="text-xs font-primary font-normal text-red-500" *ngIf="password?.errors?.['required']">
+                Password is required.
+              </span>
+              <span class="text-xs font-primary font-normal text-red-500" *ngIf="password?.errors?.['pattern']">
+                Invalid Password.
+              </span>
+            </div>
+          </ng-container>
+          <a href="javascript:void(0)" [routerLink]="'/forgot-password'"
+            class="text-sky-500 text-sm font-primary font-medium mt-1">Forgot password?</a>
+        </div>
+      </form>
+
+      <ng-container *ngIf="!isSignUpWithEmail">
+        <!-- Button -->
+        <button [disabled]="loginForm.invalid" class="auth-btn-primary" (click)="onSignIn()">
+          Sign in
+        </button>
+        <!-- Seprator -->
+        <div class="my-6 border-t border-secondary-300 w-full relative">
+          <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-secondary-600 text-sm font-primary font-normal">
+            Or continue with
+          </div>
+        </div>
+        <!-- /Seprator -->
+        <!-- Button -->
+        <button type="button" (click)="loginWithMicrosoft()" class="sso-btn">
+          Sign in with Microsoft SSO
+        </button>
+      </ng-container>
+      <!-- Other's components -->
+      <ng-container *ngIf="isSignUpWithEmail">
+        <app-signup-form></app-signup-form>
+      </ng-container>
+
+      <!-- Footer -->
+      <p class="text-secondary-600 font-primary text-sm font-normal text-center mt-6">
+        Don’t have an account?
+        <a href="javascript:void(0)" [routerLink]="'/register'" class="font-medium text-sky-500">Sign up</a>
+      </p>
+    </div>
+    <div class="w-full">
+      <app-footer></app-footer>
+    </div>
+  </div>
+</div>

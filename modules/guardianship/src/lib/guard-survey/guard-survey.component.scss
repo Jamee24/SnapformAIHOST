@@ -1,0 +1,39 @@
+.survey-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.heading {
+    color: #121B26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tab {
+    border-radius: 6px;
+    border: 1px solid #E1E3E5;
+    background: #FFF;
+    display: flex;
+    padding: 6px 8px;
+    color: #2E4360;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.tab.active {
+    background: #E7F5FF;
+    color: #121B26;
+    font-weight: 500;
+    border: none;
+}

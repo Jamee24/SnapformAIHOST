@@ -1,0 +1,206 @@
+<div (click)="onOverlayClick($event)"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900 bg-opacity-50 backdrop-blur-sm">
+    <div class="relative w-full max-w-[780px] bg-white rounded-[16px] shadow-2xl animate-fade-in-up">
+        <div
+            class="flex justify-between items-center bg-[#EFF0F1] border border-[#E1E3E5] px-[24px] py-[14px] rounded-tr-[16px] rounded-tl-[16px]">
+            <h2 class="text-[#121B26] text-[16px] font-[600] font-sans">Edit Profile</h2>
+            <i-icon 
+             (click)="closeModal()"
+             (keydown.enter)="closeModal()"
+             (keydown.space)="closeModal()" 
+             [name]="'close'" class="w-6 h-6 text-[#68717C] cursor-pointer">
+            </i-icon>
+        </div>
+
+        <!-- Loading Spinner Overlay -->
+        <div *ngIf="isLoading" class="flex items-center justify-center py-[100px]">
+            <i-icon [name]="'loader'" class="w-8 h-8 text-primary-400 animate-spin"></i-icon>
+        </div>
+
+        <form [formGroup]="editProfileForm" *ngIf="!isLoading">
+            <div class="py-[32px] px-[25px] overflow-auto max-h-[70vh]">
+
+                <h3 class="text-[#121B26] text-[16px] font-[600] mb-6">Personal Information</h3>
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div class="col-span-1">
+                        <label for="firstName" class="block site-control-label mb-2">First Name<span
+                                class="text-red-500 ml-1">*</span></label>
+                        <input trimInput type="text" id="firstName" formControlName="firstName" placeholder="First Name"
+                            class="site-control-input" data-locator="first-name" [ngClass]="{
+                                '!border-red-500': firstName?.invalid && firstName?.touched
+                            }" />
+                        <div *ngIf="firstName?.invalid && firstName?.touched" class="mt-1 text-xs text-red-500">
+                            First Name is required.
+                        </div>
+                    </div>
+
+                    <div class="col-span-1">
+                        <label for="lastName" class="block site-control-label mb-2">Last Name<span
+                                class="text-red-500 ml-1">*</span></label>
+                        <input trimInput type="text" id="lastName" formControlName="lastName" placeholder="Last Name"
+                            class="site-control-input" data-locator="last-name" [ngClass]="{
+                                '!border-red-500': lastName?.invalid && lastName?.touched
+                            }" />
+                        <div *ngIf="lastName?.invalid && lastName?.touched" class="mt-1 text-xs text-red-500">
+                            Last Name is required.
+                        </div>
+                    </div>
+
+                    <div class="col-span-1">
+                        <label for="phoneNumber" class="block site-control-label mb-2">Phone Number<span
+                                class="text-red-500 ml-1">*</span></label>
+                        <div class="relative flex items-center">
+                            <!-- US Flag SVG -->
+                            <div class="absolute px-[8px] flex items-center border-r border-[#E1E3E5]">
+                                <i-icon [name]="'united-state'" class="w-6 h-6"></i-icon>
+                            </div>
+                            <input trimInput type="tel" id="phone-number" formControlName="phoneNumber"
+                                placeholder="(000) 000-0000"
+                                class="w-full p-[9px] pl-12 border rounded-lg focus:outline-none transition-colors duration-200 custom-input"
+                                data-locator="phone-number" mask="(000) 000-0000" [ngClass]="{
+                                    '!border-red-500': phoneNumber?.invalid && phoneNumber?.touched
+                                }" />
+                        </div>
+                        <div *ngIf="phoneNumber?.invalid && phoneNumber?.touched" class="mt-1 text-xs text-red-500">
+                            <span *ngIf="phoneNumber?.errors?.['required']">Phone Number is required.</span>
+                            <span *ngIf="phoneNumber?.errors?.['minlength']">Phone Number must be at least 10 numbers.</span>
+                            <span *ngIf="phoneNumber?.errors?.['maxlength']">Phone Number cannot exceed 14
+                                characters.</span>
+                        </div>
+                    </div>
+
+                    <div class="col-span-1">
+                        <label for="email" class="block site-control-label mb-2">Email<span
+                                class="text-red-500 ml-1">*</span></label>
+                        <input trimInput type="email" id="email" formControlName="email" placeholder="Email"
+                            class="site-control-input" data-locator="email" readonly [ngClass]="{
+                                '!border-red-500': email?.invalid && email?.touched
+                            }" />
+                        <div *ngIf="email?.invalid && email?.touched" class="mt-1 text-xs text-red-500">
+                            <span *ngIf="email?.errors?.['required']">Email is required.</span>
+                            <span *ngIf="email?.errors?.['email']">Please enter a valid email address.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-[#121B26] text-[16px] font-[600] mb-6">Address</h3>
+                <div class="grid grid-cols-1 gap-6 mb-8">
+                    <div class="col-span-full">
+                        <label for="streetAddress" class="block site-control-label mb-2">Street Address</label>
+                        <input trimInput type="text" id="streetAddress" formControlName="streetAddress"
+                            placeholder="Street Address" class="site-control-input" data-locator="street-address" />
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="col-span-1">
+                            <label for="city" class="block site-control-label mb-2">City</label>
+                            <input trimInput type="text" id="city" formControlName="city" placeholder="City"
+                                class="site-control-input" data-locator="city" />
+                        </div>
+
+                        <div class="col-span-1">
+                            <label for="state" class="block site-control-label mb-2">State</label>
+                            <app-searchable-dropdown [items]="statesList" [displayKey]="'name'" 
+                                [valueKey]="'value'"
+                                [placeholder]="'Select State'" [isSelected]="editProfileForm.get('state')?.value"
+                                (valueSelected)="onStateSelect($event)"></app-searchable-dropdown>
+                        </div>
+
+                        <div class="col-span-1">
+                            <label for="zip" class="block site-control-label mb-2">Zip</label>
+                            <input trimInput appNumeric type="text" id="zip" formControlName="zip" placeholder="Zip"
+                                class="site-control-input" data-locator="zip" maxlength="6" />
+                            <div *ngIf="editProfileForm.get('zip')?.errors && editProfileForm.get('zip')?.touched"
+                                class="mt-1 text-xs text-red-500">
+                                <span *ngIf="editProfileForm.get('zip')?.errors?.['minlength']">Zipcode must be 5 characters long.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-[#121B26] text-[16px] font-[600] mb-6">Professional Details</h3>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="col-span-1">
+                        <label for="registrationNo" class="block site-control-label mb-2 !text-typo-500">If User Is An
+                            Attorney, Add
+                            Registration No.<span *ngIf="isAttorneyIdRequired" class="text-red-500 ml-1">*</span></label>
+                        <input trimInput type="text" id="registrationNo" formControlName="registrationNo" appNumeric maxlength="10"
+                            placeholder="Registration Number" class="site-control-input"
+                            data-locator="registration-number" [ngClass]="{
+                            '!border-red-500':
+                                editProfileForm.get('registrationNo')?.invalid &&
+                                editProfileForm.get('registrationNo')?.touched
+                            }" />
+                        <div *ngIf="
+                            editProfileForm.get('registrationNo')?.invalid &&
+                            editProfileForm.get('registrationNo')?.touched
+                            " class="mt-1 text-xs text-red-500">
+                            <span *ngIf="editProfileForm.get('registrationNo')?.errors?.['required']">Attorney Registration Number is required.</span>
+                            <span *ngIf="editProfileForm.get('registrationNo')?.errors?.['maxlength']">Attorney Registration Number must be 10 digits long.</span>
+                            <span *ngIf="editProfileForm.get('registrationNo')?.errors?.['minlength']">Attorney Registration Number must be at least 5 digits long.</span>
+                        </div>
+                    </div>
+
+                    <!-- <div class="col-span-1">
+                        <label for="eSignatureFile" class="block site-control-label mb-2">Upload E-Signature</label>
+
+                        <input type="file" id="eSignatureFile" accept="image/jpeg, image/png" style="display: none;"
+                            (change)="onFileSelected($event)" #fileInput />
+
+                        <ng-container *ngIf="!selectedFile">
+                            <div (click)="fileInput.click()"
+                                class="border border-dashed border-secondary-300 text-left rounded-lg px-[10px] py-[3px] flex items-center justify-start gap-[10px] cursor-pointer ">
+                                <i-icon [name]="'browse'" class="w-5 h-5 inline-block text-sky-500"></i-icon>
+                                <div>
+                                    <span class="text-xs text-sky-500 font-medium">Browse</span>
+                                   <p class="text-[10px] m-0 text-gray-500">Supported Formats JPEG, PNG | Max file size is 2MB</p>
+                                </div>
+                            </div>
+                        </ng-container>
+
+                        <ng-container *ngIf="selectedFile">
+                            <div class="border border-gray-300 rounded-lg p-[9px] flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <i-icon [name]="'checkTickGreen'"
+                                        class="w-5 h-5 text-success-500"></i-icon>
+                                    <span class="text-sm font-medium text-typo-900">{{ selectedFile.name }}</span>
+                                </div>
+
+                                <div class="flex items-center space-x-3 text-gray-500">
+                                    <i-icon 
+                                    (click)="removeFile()"
+                                    (keydown.enter)="removeFile()"
+                                    (keydown.space)="removeFile()" 
+                                    [name]="'close'"
+                                    width="w-5" height="h-5"
+                                        class="cursor-pointer hover:text-red-500 transition-colors"></i-icon>
+                                    <i-icon [name]="'downloadFile'"
+                                    width="w-5" height="h-5"
+                                        class="cursor-pointer hover:text-sky-500 transition-colors"></i-icon>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div> -->
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="border-t border-[#E1E3E5] px-[24px] py-[20px] rounded-br-[16px] rounded-bl-[16px]">
+                <div class="flex justify-end space-x-4">
+                    <button type="button" (click)="onCancel()" class="site-btn-cancel">
+                        Cancel
+                    </button>
+                    <button type="submit" [disabled]="isUpdating || editProfileForm.invalid" class="site-btn-primary"
+                        [ngClass]="{
+                            'bg-gray-400 cursor-default': isUpdating || editProfileForm.invalid,
+                            'bg-blue-600 hover:bg-blue-700': !isUpdating && editProfileForm.valid
+                        }" (click)="onUpdate()">
+                        <span *ngIf="!isUpdating">Update</span>
+                        <i-icon *ngIf="isUpdating" [name]="'loader'" class="w-5 h-5 text-white animate-spin"></i-icon>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,133 @@
+<div class="relative filterDropdown">
+  
+    <button type="button"
+            class="p-2 bg-white rounded-lg border border-neutral-300 justify-center items-center gap-1 inline-flex hover:border-primary-400 pointer transition-all text-sm font-normal capitalize leading-tight"
+            [ngClass]="{
+      'border-primary-400 !bg-primary-50 !text-primary-400 text-slate-700':
+        filterDropdownVisible
+    }"
+            (click)="toggleFilter()">
+        <span class="text-gray-400 w-5 i-icon"
+        *ngIf="!filterDropdownVisible"
+              ng-reflect-name="filter"
+              role="icon">
+      <svg width="14" height="12" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M4.20443 2.62331C4.20443 2.00643 4.70451 1.50635 5.32139 1.50635H7.14861C7.76552 1.50635 8.26562 2.00645 8.26562 2.62331C8.26562 3.24017 7.76552 3.74027 7.14861 3.74027H5.32139C4.70451 3.74027 4.20443 3.2402 4.20443 2.62331ZM2.81515 3.37887H1.54688C1.13266 3.37887 0.796875 3.04309 0.796875 2.62887C0.796875 2.21466 1.13266 1.87887 1.54688 1.87887H2.81183C3.1325 0.796206 4.1347 0.00634766 5.32139 0.00634766H7.14861C8.33528 0.00634766 9.33751 0.796181 9.6582 1.87884H13.0664C13.4807 1.87884 13.8164 2.21463 13.8164 2.62884C13.8164 3.04306 13.4807 3.37884 13.0664 3.37884H9.6549C9.33067 4.45582 8.33123 5.24027 7.14861 5.24027H5.32139C4.13877 5.24027 3.13937 4.45582 2.81515 3.37887ZM7.22298 9.37584C7.22298 8.75895 7.7231 8.25883 8.33999 8.25883H9.29333C9.91014 8.25883 10.4103 8.75894 10.4103 9.37584C10.4103 9.99267 9.91016 10.4928 9.29333 10.4928H8.33999C7.72308 10.4928 7.22298 9.99265 7.22298 9.37584ZM8.33999 6.75884C7.1574 6.75884 6.158 7.54326 5.83374 8.62018H1.54688C1.13266 8.62018 0.796875 8.95596 0.796875 9.37018C0.796875 9.78439 1.13266 10.1202 1.54688 10.1202H5.83036C6.15102 11.2029 7.15328 11.9928 8.33999 11.9928H9.29333C10.48 11.9928 11.4823 11.2028 11.8029 10.1201H13.0665C13.4807 10.1201 13.8165 9.78429 13.8165 9.37008C13.8165 8.95587 13.4807 8.62008 13.0665 8.62008H11.7995C11.4752 7.54323 10.4758 6.75884 9.29333 6.75884H8.33999Z" fill="#68717C"/>
+        </svg>
+        
+        </span>
+
+         <span class="text-gray-400 w-5 i-icon" *ngIf="filterDropdownVisible" >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M5.20443 4.62331C5.20443 4.00643 5.70451 3.50635 6.32139 3.50635H8.14861C8.76552 3.50635 9.26562 4.00645 9.26562 4.62331C9.26562 5.24017 8.76552 5.74027 8.14861 5.74027H6.32139C5.70451 5.74027 5.20443 5.2402 5.20443 4.62331ZM3.81515 5.37887H2.54688C2.13266 5.37887 1.79688 5.04309 1.79688 4.62887C1.79688 4.21466 2.13266 3.87887 2.54688 3.87887H3.81183C4.1325 2.79621 5.1347 2.00635 6.32139 2.00635H8.14861C9.33528 2.00635 10.3375 2.79618 10.6582 3.87884H14.0664C14.4807 3.87884 14.8164 4.21463 14.8164 4.62884C14.8164 5.04306 14.4807 5.37884 14.0664 5.37884H10.6549C10.3307 6.45582 9.33123 7.24027 8.14861 7.24027H6.32139C5.13877 7.24027 4.13937 6.45582 3.81515 5.37887ZM8.22298 11.3758C8.22298 10.759 8.7231 10.2588 9.33999 10.2588H10.2933C10.9101 10.2588 11.4103 10.7589 11.4103 11.3758C11.4103 11.9927 10.9102 12.4928 10.2933 12.4928H9.33999C8.72308 12.4928 8.22298 11.9927 8.22298 11.3758ZM9.33999 8.75884C8.1574 8.75884 7.158 9.54326 6.83374 10.6202H2.54688C2.13266 10.6202 1.79688 10.956 1.79688 11.3702C1.79688 11.7844 2.13266 12.1202 2.54688 12.1202H6.83036C7.15102 13.2029 8.15328 13.9928 9.33999 13.9928H10.2933C11.48 13.9928 12.4823 13.2028 12.8029 12.1201H14.0665C14.4807 12.1201 14.8165 11.7843 14.8165 11.3701C14.8165 10.9559 14.4807 10.6201 14.0665 10.6201H12.7995C12.4752 9.54323 11.4758 8.75884 10.2933 8.75884H9.33999Z" fill="#0D99FF"/>
+                </svg>
+         </span>
+        <span>Filter</span>
+        <span class="w-4 h-4 text-center text-white text-[10px] font-medium capitalize rounded-full bg-sky-500 leading-[16px]">{{ attorneyFilterCount + stageFilterCount }}</span>
+    </button>
+
+    <div class="w-56 transition-all duration bg-white shadow-md rounded-lg p-0 border border-solid border-zinc-200 absolute top-full right-0"
+         *ngIf="filterDropdownVisible">
+        <div class="px-3 py-2 border-b border-zinc-100 justify-between items-start flex">
+            <div class="text-gray-900 text-xs font-medium capitalize leading-tight textFilter">
+                Filters
+            </div>
+            <a href="javascript:void(0);"
+               class="text-sky-500 text-xs font-normal leading-tight hover:underline textFilter"
+               (click)="resetFilters()">Clear All</a>
+        </div>
+        <div class="p-3">
+            <div class="hs-accordion-group">
+                <div class="hs-accordion" id="stage-group">
+                    <button class="hs-accordion-toggle hs-accordion-active:text-blue-600 group py-2 px-1 flex items-center justify-between gap-x-3 w-full text-left text-typo-800 transition hover:text-gray-500 text-xs textFilter"
+                            aria-controls="stage-collapse">
+                        <span class="textFilter">Stages </span>
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-5 text-center bg-sky-500 rounded-md text-[10px] text-white leading-5 font-medium">
+                                {{ stageFilterCount }}
+                            </div>
+                            <span>
+                                <svg class="hs-accordion-active:hidden hs-accordion-active:text-blue-600 hs-accordion-active:group-hover:text-blue-600 block w-3 h-3 text-gray-600 group-hover:text-gray-500 dark:text-gray-400"
+                                     width="16"
+                                     height="16"
+                                     viewBox="0 0 16 16"
+                                     fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2 5L8.16086 10.6869C8.35239 10.8637 8.64761 10.8637 8.83914 10.6869L15 5"
+                                          stroke="currentColor"
+                                          stroke-width="2"
+                                          stroke-linecap="round" />
+                                </svg>
+                                <svg class="hs-accordion-active:block hs-accordion-active:text-blue-600 hs-accordion-active:group-hover:text-blue-600 hidden w-3 h-3 text-gray-600 group-hover:text-gray-500 dark:text-gray-400"
+                                     width="16"
+                                     height="16"
+                                     viewBox="0 0 16 16"
+                                     fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2 11L8.16086 5.31305C8.35239 5.13625 8.64761 5.13625 8.83914 5.31305L15 11"
+                                          stroke="currentColor"
+                                          stroke-width="2"
+                                          stroke-linecap="round" />
+                                </svg>
+                            </span>
+                        </div>
+                    </button>
+                    <div id="stage-collapse"
+                         class="hs-accordion-content hidden w-full overflow-hidden transition-[height] duration-300"
+                         aria-labelledby="stage-group">
+                        <div class="flex p-1">
+                            <label class="flex cursor-pointer">
+                                <input type="checkbox"
+                                       class="shrink-0 mt-0.5 border-gray-200 rounded text-blue-600 pointer-events-none focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700 dark:checked:bg-blue-500 dark:checked:border-blue-500 dark:focus:ring-offset-gray-800"
+                                       (change)="onChangeStatusFilter('Opening')"
+                                       [checked]="checkedStageFilter('Opening')" />
+                                <span class="text-xs text-gray-500 ml-3 dark:text-gray-400 textFilter">Opening</span>
+                            </label>
+                        </div>
+
+                        <div class="flex p-1">
+                            <label class="flex cursor-pointer">
+                                <input type="checkbox"
+                                       class="shrink-0 mt-0.5 border-gray-200 rounded text-blue-600 pointer-events-none focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700 dark:checked:bg-blue-500 dark:checked:border-blue-500 dark:focus:ring-offset-gray-800"
+                                       (change)="onChangeStatusFilter('Inventory')"
+                                       [checked]="checkedStageFilter('Inventory')" />
+                                <span class="text-xs text-gray-500 ml-3 dark:text-gray-400 textFilter">Inventory</span>
+                            </label>
+                        </div>
+                        <div class="flex p-1">
+                            <label class="flex cursor-pointer">
+                                <input type="checkbox"
+                                       class="shrink-0 mt-0.5 border-gray-200 rounded text-blue-600 pointer-events-none focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700 dark:checked:bg-blue-500 dark:checked:border-blue-500 dark:focus:ring-offset-gray-800"
+                                       (change)="onChangeStatusFilter('Asset Transfer')"
+                                       [checked]="checkedStageFilter('Asset Transfer')" />
+                                <span class="text-xs text-gray-500 ml-3 dark:text-gray-400 textFilter">Asset Transfer</span>
+                            </label>
+                        </div>
+                        <div class="flex p-1">
+                            <label class="flex cursor-pointer">
+                                <input type="checkbox"
+                                       class="shrink-0 mt-0.5 border-gray-200 rounded text-blue-600 pointer-events-none focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700 dark:checked:bg-blue-500 dark:checked:border-blue-500 dark:focus:ring-offset-gray-800"
+                                       (change)="onChangeStatusFilter('Accounting')"
+                                       [checked]="checkedStageFilter('Accounting')" />
+                                <span class="text-xs text-gray-500 ml-3 dark:text-gray-400 textFilter">Accounting</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="px-2 py-2 border-t border-zinc-100 justify-end items-end gap-[8px] flex">
+            <button type="button" (click)="closeDropdown()"
+                    class="w-16 px-3 py-2 !bg-[#fff] rounded-md text-white text-[14px] font-normal capitalize leading-none !text-[#121B26] btnClose"
+                   >
+                Close
+            </button>
+
+            <button type="button"
+                    class="w-16 px-3 py-2 !bg-sky-500 rounded-md text-white text-[14px] font-normal capitalize leading-none btnApply"
+                    (click)="applyFilters()">
+                Apply
+            </button>
+        </div>
+    </div>
+</div>

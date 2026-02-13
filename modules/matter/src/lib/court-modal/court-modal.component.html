@@ -1,0 +1,71 @@
+<div class="wrapper">
+    <div class="header">
+      <div class="header__title">{{ data.action === 'edit' ?  'Update Court' : 'Add Court' }}</div>
+      <div class="cursor-pointer" (click)="closeDialog()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6L18 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M18 6L6 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <form [formGroup]="courtForm">
+          <div class="form-container">
+              <div class="w-full relative">
+                  <label class="label-text" for="courtName">Court Name<sup class="text-alert-400 text-xs mt-1">*</sup></label>
+                  <input type="text" id="courtName" formControlName="name" class="input-field w-full" placeholder="Enter Court Name" />
+                  <div *ngIf="courtForm.get('name')?.invalid && courtForm.get('name')?.touched" class="error absolute">
+                      <small class="text-alert-400 text-xs mt-1 block" *ngIf="courtForm.get('name')?.errors?.['required']">Court Name is required.</small>
+                  </div>
+              </div>
+              <div class="w-full relative">
+                <label class="label-text" for="address">Street Address<sup class="text-alert-400 text-xs mt-1">*</sup> </label>
+                <input type="text" id="address" formControlName="streetAddress" class="input-field w-full" placeholder="Enter Street Address" />
+                <div *ngIf="courtForm.get('streetAddress')?.invalid && courtForm.get('streetAddress')?.touched" class="error absolute">
+                    <small class="text-alert-400 text-xs mt-1 block" *ngIf="courtForm.get('streetAddress')?.errors?.['required']">Street Address is required.</small>
+                </div>
+              </div>
+              <div class="field">
+                  <label class="label-text" for="city">City</label>
+                  <input type="text" id="city" formControlName="city" class="input-field" placeholder="Enter City" />
+              </div>
+              <div class="field relative">
+                  <label class="label-text" for="state">State<sup class="text-alert-400 text-xs mt-1">*</sup></label>
+                  <select id="state" class="select-field" formControlName="state">
+                    <option value="" hidden class="selected">Select State</option>
+                    <option *ngFor="let state of states" [value]="state.value">
+                      {{ state.display }}
+                    </option>
+                  </select>
+                  <div *ngIf="courtForm.get('state')?.invalid && courtForm.get('state')?.touched" class="error absolute bottom-[-18px]">
+                    <small class="text-alert-400 text-xs mt-1 block" *ngIf="courtForm.get('state')?.errors?.['required']">State is required.</small>
+                  </div>
+              </div>
+              <div class="field relative">
+                  <label class="label-text" for="zipCode">Zip Code</label>
+                  <input type="text" id="zipCode" appNumeric formControlName="zipCode" maxlength="6" class="input-field" placeholder="Enter Zip Code" />
+                  <div *ngIf="courtForm.get('zipCode')?.invalid && courtForm.get('zipCode')?.touched" class="error absolute bottom-[-18px]">
+                    <small class="text-alert-400 text-xs mt-1 block" *ngIf="courtForm.get('zipCode')?.errors?.['minlength']">Zipcode must be 5 characters long.</small>
+                  </div>
+              </div>
+              <!-- <div class="w-full">
+                  <label class="label-text mb-1">Status</label>
+                  <div class="status-container">
+                      <div class="status-btn">
+                          <input type="radio" class="cursor-pointer" name="isActive" id="active" formControlName="isActive" [value]="true">
+                          <label for="active" class="radio-label-text cursor-pointer">Active</label>
+                      </div>
+                      <div class="status-btn">
+                          <input type="radio" class="cursor-pointer" (change)="changeStatus()" name="isActive" id="inactive" formControlName="isActive" [value]="false">
+                          <label for="inactive" class="radio-label-text cursor-pointer">Inactive</label>
+                      </div>
+                  </div>
+              </div> -->
+          </div>
+      </form>
+    </div>
+    <div class="footer">
+      <button class="footer__button footer__button--cancel" (click)="closeDialog()">Cancel</button>
+      <button class="footer__button footer__button--save" (click)="onSubmit()" [disabled]="courtForm.invalid || submitted">Save</button>
+    </div>
+</div>

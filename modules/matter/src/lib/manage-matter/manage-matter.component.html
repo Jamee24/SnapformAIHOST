@@ -1,0 +1,335 @@
+<div class="manageMatterWrapper flex" *ngIf="matterDetails !== null && matterDetails !== undefined">
+
+    <aside class="asidePanel bg-secondary-100 p-9 flex flex-col" *ngIf="!hideSidebar">
+        <div class="flex-auto">
+            <div class="text-slate-500 text-sm font-medium capitalize leading-tight mb-5 customFonts">
+                <a href="javascript:void(0);"
+                   class="inline-flex items-center hover:text-primary-400 transition-all "
+                   [routerLink]="['/probate']">
+                    <span aria-hidden="true"
+                          ng-reflect-name="arrow-left"
+                          ng-reflect-height="h-5"
+                          ng-reflect-width="w-5"
+                          role="icon"
+                          class="h-5 w-5 i-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="100%"
+                             height="100%"
+                             viewBox="0 0 20 20"
+                             style="enable-background: new 0 0 20 20"
+                             xml:space="preserve"
+                             fill="none"
+                             fit=""
+                             preserveAspectRatio="xMidYMid meet"
+                             focusable="false">
+                        <path id="Stroke-1"
+                              class="st0"
+                              d="M3.1,10h13.9"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"></path>
+                        <path id="Stroke-3"
+                              class="st0"
+                              d="M8.7,15.6L3.1,10l5.6-5.6"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"></path>
+            </svg>
+                    </span>
+                    <span class="ml-1 customFonts">Back</span>
+                </a>
+            </div>
+
+            <div class="mb-5" *ngIf="matterDetails !== null && clientName!=null">
+                <app-user-card [name]="clientName"
+                             [hasEdit]="!isReadOnlyMode"
+                               [email]="matterDetails.client.emailAddress"
+                               (emitEditClickEvent)="openEditProfileModal($event)"></app-user-card>
+            </div>
+
+            <div class="flex-col justify-start items-start gap-8 inline-flex"
+                 *ngIf="matterDetails !== null && matterDetails.client!=null">
+                <div class="flex-col justify-start items-start gap-1 flex">
+                    <div class="text-slate-500 text-xs font-medium leading-tight customFonts ">
+                        Phone Number
+                    </div>
+                    <div class="text-gray-900 text-sm font-medium leading-7 customFonts">
+                        {{ matterDetails.client.primaryPhoneNumber | phoneNumber }}
+                    </div>
+                </div>
+                <div class="flex-col justify-start items-start gap-1 flex">
+                    <div class="text-slate-500 text-xs font-medium leading-tight customFonts">
+                        Address
+                    </div>
+                    <div class="text-gray-900 text-sm font-medium leading-7 customFonts">
+                        {{ formatAddress(matterDetails.client) }}
+                    </div>
+                </div>
+                <div class="flex-col justify-start items-start gap-1 flex">
+                    <div class="text-slate-500 text-xs font-medium leading-tight  customFonts">
+                        Created on
+                    </div>
+                    <div class="text-gray-900 text-sm font-medium leading-7 customFonts">
+                        {{createdOn }}
+                    </div>
+                </div>
+                <div class="flex-col justify-start items-start gap-1 flex">
+                    <div class="text-slate-500 text-xs font-medium leading-tight customFonts">
+                        Updated on
+                    </div>
+                    <div class="text-gray-900 text-sm font-medium leading-7 customFonts">
+                        {{ days }} days ago
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- <button *ngIf="!this.isArchive"
+                type="button"
+                (click)="changeStatusOfMatter(true)"
+                class="w-full h-9 px-3 py-2 rounded-lg border justify-center items-center inline-flex text-sm font-medium leading-tight transition-all customFonts"
+                [disabled]="isReadOnlyMode"
+                [class.opacity-50]="isReadOnlyMode"
+                [class.cursor-not-allowed]="isReadOnlyMode"
+                [class.pointer-events-none]="isReadOnlyMode">
+            Close Matter
+        </button>
+        <button *ngIf="this.isArchive"
+                type="button"
+                (click)="changeStatusOfMatter(false)"
+                class="w-full h-9 px-3 py-2 bg-white rounded-lg border border-success-500 justify-center items-center inline-flex text-success-400 text-sm font-medium leading-tight hover:bg-success-500 hover:text-white transition-all customFonts">
+            Reopen Matter
+        </button> -->
+
+        <button *ngIf="!this.isArchive"
+                type="button"
+                (click)="changeStatusOfMatter(true)"
+                    [disabled]="isReadOnlyMode"
+                    [class.opacity-50]="isReadOnlyMode"
+                    [class.cursor-not-allowed]="isReadOnlyMode"
+                    [class.pointer-events-none]="isReadOnlyMode"
+                class="w-full h-9 px-3 py-2 bg-white rounded-lg border border-alert-500 justify-center items-center inline-flex text-alert-400 text-sm font-medium leading-tight hover:bg-alert-500 hover:text-white transition-all customFonts">
+            Close Matter
+        </button>
+        <button *ngIf="this.isArchive && isMatterClosed"
+            type="button"
+            (click)="changeStatusOfMatter(false)"
+            class="w-full h-9 px-3 py-2 bg-white rounded-lg border border-success-500 justify-center items-center inline-flex text-success-400 text-sm font-medium leading-tight hover:bg-success-500 hover:text-white transition-all customFonts">
+            Reopen Matter
+        </button>
+        <button *ngIf="this.isArchive && isReadOnlyMode && !isMatterClosed"
+            type="button"
+            [disabled]="isReadOnlyMode"
+            [class.opacity-50]="isReadOnlyMode"
+            [class.cursor-not-allowed]="isReadOnlyMode"
+            [class.pointer-events-none]="isReadOnlyMode"
+            class="w-full h-9 px-3 py-2 bg-white rounded-lg border border-success-500 justify-center items-center inline-flex text-success-400 text-sm font-medium leading-tight hover:bg-success-500 hover:text-white transition-all customFonts">
+            Reopen Matter
+        </button>
+
+    </aside>
+    
+    <section class="contentPanel bg-white py-6 px-9 flex-auto"
+             *ngIf="matterDetails !== undefined">
+        <div class="flex mb-6 justify-between flex-wrap gap-[10px]">
+            <div class="justify-start items-start gap-2 inline-flex">
+                <div class="text-gray-900 text-lg font-semibold leading-7 customFonts">
+                    {{ matterDetails.matterName }}
+                </div>
+                <div class="text-slate-700 text-lg font-normal leading-7 customFonts">
+                    #{{ matterDetails.matterId }}
+                </div>
+            </div>
+
+            <ng-container *ngIf="!hideStageDropdown">
+                <div style="width:640px !important" class=" h-9 justify-start items-start gap-4 inline-flex">
+                    <div class="justify-start items-center gap-3 flex">
+                        <div class="text-gray-900 text-sm font-medium capitalize leading-snug customFonts">
+                            Stage
+                        </div>
+                        <select 
+                         [disabled]="isReadOnlyMode"
+                           [class.pointer-events-none]="isReadOnlyMode"
+                           [class.opacity-50]="isReadOnlyMode"
+                        [(ngModel)]="stage"
+                                (change)="settingStageStatusValues(false); changeStageStatus()"
+                                class="w-40 h-9 pl-3 pr-2 py-2 block text-sm border border-neutral-300 rounded-md focus:border-blue-500 focus:ring-blue-500 customFonts">
+                            <option [value]="" selected hidden disabled>Select</option>
+                            <option value="Opening">Opening</option>
+                            <option value="Inventory">Inventory</option>
+                            <option value="Asset Transfer">Asset Transfer</option>
+                            <option value="Accounting">Accounting</option>
+                        </select>
+                    </div>
+                    <div class="justify-start items-center gap-3 flex">
+                        <div class="text-gray-900 text-sm font-medium capitalize leading-snug customFonts">
+                            Stage Status
+                        </div>
+                        <select 
+                        
+                         [disabled]="isReadOnlyMode"
+                           [class.pointer-events-none]="isReadOnlyMode"
+                           [class.opacity-50]="isReadOnlyMode"
+
+                        [(ngModel)]="stageStatus"
+                                (change)="changeStageStatus()"
+                                class="w-40 h-9 pl-2 pr-2 py-2 block text-sm border border-neutral-300 rounded-md focus:border-blue-500 focus:ring-blue-500">
+                            <option [value]="" disabled selected hidden>
+                                Select Stage Status
+                            </option>
+                            <option *ngFor="let stageStatus of stageStatuses"
+                                    class="first-letter-uppercase"
+                                    (click)="changeStageStatus()"
+                                    [value]="stageStatus.id">
+                                {{ stageStatus.value }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="justify-start items-center flex" *ngIf="isOpeningSurveyFillingVisible">
+                        <div class="relative">
+                            <input
+                                type="text"
+                                style="width: 178px;"
+                                readonly
+                                name="email"
+                                placeholder="Date Of Appointment"
+                                class="cursor-pointer w-40 h-9 pl-2 pr-2 py-2 block text-sm border border-neutral-300 rounded-md focus:border-blue-500 focus:ring-blue-500"
+                                [(ngModel)]="matterDetails.openingSurveyFillingDate"
+                                [matDatepicker]="openingFilingDate"
+                                (click)="openingFilingDate.open()"
+                                (dateChange)="onDateChangeBirth($event,'opening')"
+                            />
+                            <a href="javascript:void(0);" class="absolute top-[1px] right-0 py-2.5 px-2.5 leading-none" (click)="$event.stopPropagation(); openingFilingDate.open()">
+                                <span role="icon" class="h-5 w-5 i-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" style="width:20px" width="100%" height="100%" viewBox="0 0 18 20" fill="none" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                                        <path d="M1.57812 7.83691H16.4314" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M12.7031 11.0918H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M9.00391 11.0918H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M5.29688 11.0918H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M12.7031 14.3301H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M9.00391 14.3301H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M5.29688 14.3301H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M12.3711 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M5.63672 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5319 2.9834H5.4758C3.02856 2.9834 1.5 4.34668 1.5 6.85259V14.394C1.5 16.9393 3.02856 18.3341 5.4758 18.3341H12.5242C14.9791 18.3341 16.5 16.9629 16.5 14.457V6.85259C16.5077 4.34668 14.9868 2.9834 12.5319 2.9834Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                            <mat-datepicker #openingFilingDate></mat-datepicker>
+                        </div>
+                    </div>
+                    <div class="justify-start items-center flex" *ngIf="isAccountingSurveyFillingVisible">
+                        <div class="relative">
+                            <input
+                                type="text"
+                                style="width: 178px;"
+                                readonly
+                                name="email"
+                                placeholder="Date Of Appointment"
+                                class="cursor-pointer w-40 h-9 pl-2 pr-2 py-2 block text-sm border border-neutral-300 rounded-md focus:border-blue-500 focus:ring-blue-500"
+                                [(ngModel)]="matterDetails.accountingSurveyFillingDate"
+                                [matDatepicker]="accountingFilingDate"
+                                (click)="accountingFilingDate.open()"
+                                (dateChange)="onDateChangeBirth($event,'accounting')"
+                            />
+                            <a href="javascript:void(0);" class="absolute top-[1px] right-0 py-2.5 px-2.5 leading-none" (click)="$event.stopPropagation(); accountingFilingDate.open()">
+                                <span role="icon" class="h-5 w-5 i-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" style="width:20px" width="100%" height="100%" viewBox="0 0 18 20" fill="none" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                                        <path d="M1.57812 7.83691H16.4314" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M12.7031 11.0918H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M9.00391 11.0918H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M5.29688 11.0918H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M12.7031 14.3301H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M9.00391 14.3301H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M5.29688 14.3301H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M12.3711 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M5.63672 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5319 2.9834H5.4758C3.02856 2.9834 1.5 4.34668 1.5 6.85259V14.394C1.5 16.9393 3.02856 18.3341 5.4758 18.3341H12.5242C14.9791 18.3341 16.5 16.9629 16.5 14.457V6.85259C16.5077 4.34668 14.9868 2.9834 12.5319 2.9834Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                            <mat-datepicker #accountingFilingDate></mat-datepicker>
+                        </div>
+                    </div>
+                    <div class="justify-start items-center flex" *ngIf="isInventorySurveyFillingVisible">
+                        <div class="relative">
+                            <input
+                                type="text"
+                                style="width: 178px;"
+                                readonly
+                                name="email"
+                                placeholder="Filing Date"
+                                class="cursor-pointer w-40 h-9 pl-2 pr-2 py-2 block text-sm border border-neutral-300 rounded-md focus:border-blue-500 focus:ring-blue-500"
+                                [(ngModel)]="matterDetails.inventorySurveyFillingDate"
+                                [matDatepicker]="inventoryFilingDate"
+                                (click)="inventoryFilingDate.open()"
+                                (dateChange)="onDateChangeBirth($event,'inventory')"
+                            />
+                            <a href="javascript:void(0);" class="absolute top-[1px] right-0 py-2.5 px-2.5 leading-none" (click)="$event.stopPropagation(); inventoryFilingDate.open()">
+                                <span role="icon" class="h-5 w-5 i-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" style="width:20px" width="100%" height="100%" viewBox="0 0 18 20" fill="none" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                                        <path d="M1.57812 7.83691H16.4314" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M12.7031 11.0918H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M9.00391 11.0918H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M5.29688 11.0918H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M12.7031 14.3301H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M9.00391 14.3301H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M5.29688 14.3301H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M12.3711 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M5.63672 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5319 2.9834H5.4758C3.02856 2.9834 1.5 4.34668 1.5 6.85259V14.394C1.5 16.9393 3.02856 18.3341 5.4758 18.3341H12.5242C14.9791 18.3341 16.5 16.9629 16.5 14.457V6.85259C16.5077 4.34668 14.9868 2.9834 12.5319 2.9834Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                            <mat-datepicker #inventoryFilingDate></mat-datepicker>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+
+        <div class="justify-start items-start flex border-b border-solid border-gray-200 mb-6">
+            <a href="javascript:void(0);"
+               class="px-4 py-2.5 text-sm font-medium border-b-2 border-solid border-transparent transition-all hover:text-sky-500 hover:border-primary-400"
+               [routerLink]="['./detail']"
+               routerLinkActive="text-primary-400 !border-primary-400 customFonts">
+                Matter Details
+            </a>
+            <a href="javascript:void(0);"
+               class="px-4 py-2.5 text-sm font-medium border-b-2 border-solid border-transparent transition-all hover:text-sky-500 hover:border-primary-400"
+               [routerLink]="['./survey']"
+               routerLinkActive="text-primary-400 !border-primary-400 customFonts">
+                Survey Forms
+            </a>
+            <a href="javascript:void(0);"
+               class="px-4 py-2.5 text-sm font-medium border-b-2 border-solid border-transparent transition-all hover:text-sky-500 hover:border-primary-400"
+               [routerLink]="['./legal-form']"
+               routerLinkActive="text-primary-400 !border-primary-400 customFonts">
+                Legal Forms
+            </a>
+             <a  href="javascript:void(0);"
+               class="px-4 py-2.5 text-sm font-medium border-b-2 border-solid border-transparent transition-all hover:text-sky-500 hover:border-primary-400"
+               [routerLink]="['./asset-transferring']"
+               routerLinkActive="text-primary-400 !border-primary-400 customFonts">
+                Asset Transferring
+            </a> 
+            <a href="javascript:void(0);"
+               class="px-4 py-2.5 text-sm font-medium border-b-2 border-solid border-transparent transition-all hover:text-sky-500 hover:border-primary-400"
+               [routerLink]="['./family-tree-2']"
+               routerLinkActive="text-primary-400 !border-primary-400 customFonts">
+                Family Tree
+            </a>
+            <a href="javascript:void(0);"
+               class="px-4 py-2.5 text-sm font-medium border-b-2 border-solid border-transparent transition-all hover:text-sky-500 hover:border-primary-400"
+               [routerLink]="['./exhibit']"
+               routerLinkActive="text-primary-400 !border-primary-400 customFonts">
+                Exhibit "A"
+            </a>
+        </div>
+
+        <router-outlet></router-outlet>
+    </section>
+
+</div>

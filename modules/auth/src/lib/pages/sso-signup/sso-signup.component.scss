@@ -1,0 +1,70 @@
+.auth-container .left-screen {
+    background: #f8f6f3 url('/assets/images/auth/left-screen-bg.png') no-repeat
+      center center;
+  background-size: cover;
+  padding: 50px;
+}
+.wrap {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 20px 10px;
+}
+.matContent {
+  padding: 20px;
+  position: relative;
+}
+.PageWrapper h2 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #121b26;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 18px;
+}
+
+.PageWrapper h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #121b26;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 5px;
+}
+
+.PageWrapper p {
+  font-size: 12px;
+  font-weight: 400;
+  color: #2e4360;
+  line-height: 20px;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 10px;
+}
+.PageWrapper ul {
+  padding: 0 15px 5px !important;
+}
+.PageWrapper ul li {
+  position: relative;
+  font-size: 12px;
+  font-weight: 400;
+  color: #2e4360;
+  line-height: 20px;
+  font-family: Inter, sans-serif;
+  padding-left: 2px;
+}
+.PageWrapper a {
+  color: #0d99ff !important;
+  text-decoration: underline !important;
+}
+
+.btn-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.btn-wrapper button {
+  width: 200px;
+}

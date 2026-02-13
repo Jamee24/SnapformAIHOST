@@ -1,0 +1,562 @@
+<ng-container *ngIf="matterData">
+  <div class="matter-detail-container flex">
+    <aside class="side-bar p-6 pr-5 bg-sidebar">
+      <div class="user-info flex flex-col">
+        <button
+          class="inline-flex items-center gap-2 mb-6 back-button w-auto"
+          (click)="goBack()"
+        >
+          <i-icon [name]="'arrow-left'"></i-icon>
+          <span class="body-x-small back-text">Back</span>
+        </button>
+        <div class="relative" #clientDetailsContainer>
+          <div class="transition-all duration-300 ease-in-out">
+            <div class="flex items-center gap-3">
+              <app-avtar [name]="getName()"></app-avtar>
+              <div class="flex flex-col">
+                <span
+                  class="heading-5 max-w-[200px] truncate text-deep font-semibold"
+                  [appTooltip]="getName()"
+                  tooltipPosition="bottom"
+                  >{{ getName() }}</span
+                >
+                <span
+                  class="max-w-[200px] truncate text-sm font-normal text-dark"
+                  [appTooltip]="getPrimaryEmail()"
+                  tooltipPosition="bottom"
+                  >{{ getPrimaryEmail() }}</span
+                >
+              </div>
+              <button
+                class="ml-auto transition-transform duration-300 ease-in-out"
+                (click)="this.showClientDetails = !this.showClientDetails"
+              >
+                <i-icon
+                  [name]="'chevron-outline'"
+                  [ngClass]="{ 'rotate-icon': showClientDetails }"
+                  class="transition-transform duration-300 ease-in-out"
+                ></i-icon>
+              </button>
+            </div>
+            <ng-container *ngIf="showClientDetails">
+              <div class="p-4 mt-2 animate-fade-in client-expanded">
+                <div class="contact-details">
+                  <div class="mb-3 transition-all duration-300 ease-in-out transform translate-y-0 opacity-100" *ngIf="getPrimaryPhoneNumber()">
+                    <span class="text-secondary font-primary font-medium text-sm">Phone Number</span>
+                    <p class="text-xs font-primary text-deep font-medium">
+                      {{ getPrimaryPhoneNumber() | phoneNumber }}
+                    </p>
+                  </div>
+  
+                  <div class="transition-all duration-300 ease-in-out transform translate-y-0 opacity-100" *ngIf="getPrimaryAddress()">
+                    <span class="text-secondary font-primary font-medium text-xs">Address</span>
+                    <p class="text-sm font-primary text-deep font-medium break-words whitespace-normal max-w-full">
+                      {{ getPrimaryAddress() | address }}
+                    </p>
+                  </div>
+  
+                  <button (click)="editProfile()" class="py-2 rounded-lg border-gray transition-all duration-200 ease-in-out text-secondary font-primary font-medium text-sm w-full mt-4">Edit Profile</button>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+        <hr class="mt-6 pb-6" />
+        
+        <nav>
+          <ul class="flex flex-col">
+            <li>
+              <button 
+                class="text-left w-full py-3 transition-all duration-200 ease-in-out"
+                [ngClass]="{ 'bg-light-gray rounded-lg px-2 border-lighter': activeMenuItem === 'matter-details' }"
+                (click)="setActiveMenuItem('matter-details')"
+              >
+                <span class="text-sm text-dark font-primary font-normal" [ngClass]="{ 'text-brand font-medium rounded-lg': activeMenuItem === 'matter-details' }">Matter Details</span>
+              </button>
+            </li>
+            <li>
+              <button 
+                class="text-left w-full py-3 transition-all duration-200 ease-in-out"
+                [ngClass]="{ 'bg-light-gray rounded-lg px-2 border-lighter': activeMenuItem === 'survey-forms' }"
+                (click)="toggleSurveyForms()"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-dark font-primary font-normal" [ngClass]="{ 'text-brand font-medium rounded-lg': activeMenuItem === 'survey-forms' }">Survey Forms</span>
+                  <i-icon 
+                    [name]="'chevron'" 
+                    class="transition-transform duration-200 text-xs"
+                    [ngClass]="{ 'rotate-icon': !showSurveyForms }"
+                  ></i-icon>
+                </div>
+              </button>
+              
+              <!-- Survey Forms Sub-menu -->
+              <div class="survey-submenu" [ngClass]="{ 'survey-expanded': showSurveyForms }">
+                <ul class="flex flex-col gap-3">
+                  <!-- Opening Survey -->
+                  <li [ngClass]="{ 'bg-primary rounded-lg border-lighter': activeSubMenuItem === 'opening-survey' }">
+                    <button 
+                      class="text-left w-full transition-all duration-200 ease-in-out"
+                      (click)="toggleOpeningSurvey()"
+                    >
+                      <div class="flex items-center justify-between" [ngClass]="{ 'p-2': activeSubMenuItem === 'opening-survey' }">
+                        <span class="text-sm text-dark font-primary font-normal" [ngClass]="{ 'text-deep font-semibold': activeSubMenuItem === 'opening-survey' }">Opening Survey</span>
+                        <!-- <ng-container *ngIf="!showOpeningSurvey && isOpeningSurveyCompleted()"> -->
+                        <!-- <ng-container *ngIf="!showOpeningSurvey">
+                          <i-icon [name]="'complete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                        </ng-container> -->
+                        <!-- <ng-container *ngIf="!showOpeningSurvey && !isOpeningSurveyCompleted()"> -->
+                        <!-- <ng-container *ngIf="!showOpeningSurvey">
+                          <i-icon [name]="'incomplete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                        </ng-container> -->
+                        <ng-container *ngIf="showOpeningSurvey">
+                          <div class="flex items-center gap-2">
+                            <i-icon 
+                              [name]="'link'" 
+                              [width]="'w-4'" 
+                              [height]="'h-4'"
+                              (click)="copySurveyLink('opening')"
+                              [appTooltip]="'Copy survey link'"
+                              tooltipPosition="bottom"
+                            ></i-icon>
+                            <i-icon 
+                              [name]="'envelope'" 
+                              [width]="'w-4'" 
+                              [height]="'h-4'"
+                              class="cursor-pointer hover:text-brand transition-colors duration-200"
+                              (click)="sendSurveyEmail('opening')"
+                              [appTooltip]="'Send survey email'"
+                              tooltipPosition="bottom"
+                            ></i-icon>
+                          </div>
+                        </ng-container>
+                      </div>
+                    </button>
+                    
+                    <!-- Opening Survey nested menu -->
+                    <div class="nested-submenu" [ngClass]="{ 'nested-expanded': showOpeningSurvey }">
+                      <hr>
+                      <ul class="mt-1 px-2">
+                        <li *ngFor="let tab of openingSurveyTabs; let i = index">
+                          <button
+                            class="w-full flex items-center py-2 transition-all duration-300 ease-in-out nested-menu-item"
+                            [ngClass]="{ 'nested-active': activeNestedItem === tab.key }"
+                            (click)="setActiveNestedItem(tab.key)"
+                          >
+                            <div class="flex items-center w-full justify-between">
+                              <span class="flex items-center text-sm font-primary">
+                                <span class="w-5 h-5 flex items-center justify-center rounded-full mr-2 text-xs"
+                                  [ngClass]="activeNestedItem === tab.key
+                                    ? 'bg-primary-400 text-white'
+                                    : 'bg-secondary-200  text-gray-600'"
+                                >
+                                  {{ i + 1 }}
+                                </span>
+                                <span
+                                  [ngClass]="activeNestedItem === tab.key
+                                    ? 'text-deep font-semibold'
+                                    : 'text-gray font-normal'"
+                                >
+                                  {{ tab.label }}
+                                </span>
+                              </span>
+                                <ng-container *ngIf="tab.ignoredList; else noIgnoredList">
+                                  <ng-container *ngIf="((tab.data | calculateCount: tab.configList: tab.ignoredList) === tab.total); else invCountTpl">
+                                    <i-icon [name]="'complete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                                  </ng-container>
+                                </ng-container>
+                                <ng-template #noIgnoredList>
+                                  <ng-container *ngIf="((tab.data | calculateCount: tab.configList) === tab.total); else invCountTpl">
+                                    <i-icon [name]="'complete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                                  </ng-container>
+                                </ng-template>
+                                <ng-template #invCountTpl>
+                                  <ng-container *ngIf="tab.ignoredList; else noIgnoredStepper">
+                                    <span *ngIf="tab.data && tab.configList"
+                                      class="text-sm font-primary"
+                                      [ngClass]="activeNestedItem === tab.key ? 'text-deep font-semibold' : 'text-gray font-normal'"
+                                    >
+                                      {{ tab.data | calculateCount: tab.configList: tab.ignoredList }}/{{ tab.total }}
+                                    </span>
+                                  </ng-container>
+                                  <ng-template #noIgnoredStepper>
+                                    <span
+                                      class="text-sm font-primary"
+                                      [ngClass]="activeNestedItem === tab.key ? 'text-deep font-semibold' : 'text-gray font-normal'"
+                                    >
+                                      {{ tab.data | calculateCount: tab.configList }}/{{ tab.total }}
+                                    </span>
+                                  </ng-template>
+                                </ng-template>
+                            </div>
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </li>
+                  
+                  <!-- Inventory Survey -->
+                  <li [ngClass]="{ 'bg-primary rounded-lg border-lighter': activeSubMenuItem === 'inventory-survey' }">
+                    <button 
+                      class="text-left w-full transition-all duration-200 ease-in-out"
+                      (click)="toggleInventorySurvey()"
+                    >
+                      <div class="flex items-center justify-between" [ngClass]="{ 'p-2': activeSubMenuItem === 'inventory-survey' }">
+                        <span class="text-sm text-dark font-primary font-normal" [ngClass]="{ 'text-deep font-semibold': activeSubMenuItem === 'inventory-survey' }">Inventory Survey</span>
+                        <!-- <ng-container *ngIf="!showInventorySurvey">
+                          <i-icon [name]="'incomplete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                        </ng-container> -->
+                        <ng-container *ngIf="showInventorySurvey">
+                          <div class="flex items-center gap-2">
+                            <i-icon 
+                              [name]="'link'" 
+                              [width]="'w-4'" 
+                              [height]="'h-4'"
+                              (click)="copySurveyLink('inventory')"
+                              [appTooltip]="'Copy survey link'"
+                              tooltipPosition="bottom"
+                            ></i-icon>
+                            <i-icon 
+                              [name]="'envelope'" 
+                              [width]="'w-4'" 
+                              [height]="'h-4'"
+                              class="cursor-pointer hover:text-brand transition-colors duration-200"
+                              (click)="sendSurveyEmail('inventory')"
+                              [appTooltip]="'Send survey email'"
+                              tooltipPosition="bottom"
+                            ></i-icon>
+                          </div>
+                        </ng-container>
+                      </div>
+                    </button>
+                    
+                    <!-- Inventory Survey nested menu -->
+                    <div class="nested-submenu" [ngClass]="{ 'nested-expanded': showInventorySurvey }">
+                      <hr>
+                      <ul class="mt-1 px-2">
+                        <li *ngFor="let tab of inventorySurveyTabs; let i = index">
+                          <button
+                            class="w-full flex items-center py-2 transition-all duration-300 ease-in-out nested-menu-item"
+                            [ngClass]="{ 'nested-active': activeNestedItem === tab.key }"
+                            (click)="setActiveNestedItem(tab.key)"
+                          >
+                            <div class="flex w-full items-center justify-between">
+                              <span class="flex items-center text-sm font-primary">
+                                <span
+                                  class="w-5 h-5 flex items-center justify-center rounded-full mr-2 text-xs"
+                                  [ngClass]="activeNestedItem === tab.key
+                                    ? 'bg-primary-400 text-white'
+                                    : 'bg-secondary-200  text-gray-600'"
+                                >
+                                  {{ i + 1 }}
+                                </span>
+                                <span
+                                  [ngClass]="activeNestedItem === tab.key
+                                    ? 'text-deep font-semibold'
+                                    : 'text-gray font-normal'"
+                                >
+                                  {{ tab.label }}
+                                </span>
+                              </span>
+                                <ng-container *ngIf="tab.ignoredList; else noIgnoredList">
+                                  <ng-container *ngIf="((tab.data | calculateCount: tab.configList: tab.ignoredList) === tab.total); else invCountTpl">
+                                    <i-icon [name]="'complete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                                  </ng-container>
+                                </ng-container>
+                                <ng-template #noIgnoredList>
+                                  <ng-container *ngIf="((tab.data | calculateCount: tab.configList) === tab.total); else invCountTpl">
+                                    <i-icon [name]="'complete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                                  </ng-container>
+                                </ng-template>
+                                <ng-template #invCountTpl>
+                                  <ng-container *ngIf="tab.ignoredList; else noIgnoredStepper">
+                                    <span *ngIf="tab.data && tab.configList"
+                                      class="text-sm font-primary"
+                                      [ngClass]="activeNestedItem === tab.key ? 'text-deep font-semibold' : 'text-gray font-normal'"
+                                    >
+                                      {{ tab.data | calculateCount: tab.configList: tab.ignoredList }}/{{ tab.total }}
+                                    </span>
+                                  </ng-container>
+                                  <ng-template #noIgnoredStepper>
+                                    <span
+                                      class="text-sm font-primary"
+                                      [ngClass]="activeNestedItem === tab.key ? 'text-deep font-semibold' : 'text-gray font-normal'"
+                                    >
+                                      {{ tab.data | calculateCount: tab.configList }}/{{ tab.total }}
+                                    </span>
+                                  </ng-template>
+                                </ng-template>
+                            </div>
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </li>
+                  
+                  <!-- Newly Discovered Assets -->
+                  <li [ngClass]="{ 'bg-primary rounded-lg border-lighter': activeSubMenuItem === 'newly-discovered-assets' }">
+                    <button 
+                      class="text-left w-full transition-all duration-200 ease-in-out"
+                      (click)="toggleNewlyDiscoveredAssets()"
+                    >
+                      <div class="flex items-center justify-between" [ngClass]="{ 'p-2': activeSubMenuItem === 'newly-discovered-assets' }">
+                        <span class="text-sm text-dark font-primary font-normal" [ngClass]="{ 'text-deep font-semibold': activeSubMenuItem === 'newly-discovered-assets' }">Newly Discovered Assets</span>
+                        <!-- <ng-container *ngIf="!showNewlyDiscoveredAssets">
+                          <i-icon [name]="'incomplete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                        </ng-container> -->
+                        <ng-container *ngIf="showNewlyDiscoveredAssets">
+                          <div class="flex items-center gap-2">
+                            <i-icon 
+                              [name]="'link'" 
+                              [width]="'w-4'" 
+                              [height]="'h-4'"
+                              (click)="copySurveyLink('newlyDiscoveredAssets')"
+                              [appTooltip]="'Copy survey link'"
+                              tooltipPosition="bottom"
+                            ></i-icon>
+                            <i-icon 
+                              [name]="'envelope'" 
+                              [width]="'w-4'" 
+                              [height]="'h-4'"
+                              class="cursor-pointer hover:text-brand transition-colors duration-200"
+                              (click)="sendSurveyEmail('newlyDiscoveredAssets')"
+                              [appTooltip]="'Send survey email'"
+                              tooltipPosition="bottom"
+                            ></i-icon>
+                          </div>
+                        </ng-container>
+                      </div>
+                    </button>
+                    
+                    <!-- Newly Discovered Assets nested menu -->
+                    <div class="nested-submenu" [ngClass]="{ 'nested-expanded': showNewlyDiscoveredAssets }">
+                      <hr>
+                      <ul class="mt-1 px-2">
+                        <li *ngFor="let tab of newlyDiscoveredSurveyTabs; let i = index">
+                          <button
+                            class="w-full flex items-center py-2 transition-all duration-300 ease-in-out nested-menu-item"
+                            [ngClass]="{ 'nested-active': activeNestedItem === tab.key }"
+                            (click)="setActiveNestedItem(tab.key)"
+                          >
+                            <div class="flex w-full items-center justify-between">
+                              <span class="flex items-center text-sm font-primary">
+                                <span
+                                  class="w-5 h-5 flex items-center justify-center rounded-full mr-2 text-xs"
+                                  [ngClass]="activeNestedItem === tab.key
+                                    ? 'bg-primary-400 text-white'
+                                    : 'bg-secondary-200  text-gray-600'"
+                                >
+                                  {{ i + 1 }}
+                                </span>
+                                <span
+                                  [ngClass]="activeNestedItem === tab.key
+                                    ? 'text-deep font-semibold'
+                                    : 'text-gray font-normal'"
+                                >
+                                  {{ tab.label }}
+                                </span>
+                              </span>
+                                <ng-container *ngIf="((tab.data | calculateCount: tab.configList) === tab.total); else newCountTpl">
+                                  <i-icon [name]="'complete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                                </ng-container>
+                                <ng-template #newCountTpl>
+                                  <span *ngIf="tab.data && tab.configList"
+                                    class="text-sm font-primary"
+                                    [ngClass]="activeNestedItem === tab.key ? 'text-deep font-semibold' : 'text-gray font-normal'"
+                                  >
+                                    {{ tab.data | calculateCount: tab.configList }}/{{ tab.total }}
+                                  </span>
+                                </ng-template>
+                            </div>
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </li>
+                  
+                  <!-- Accounting Survey -->
+                  <li [ngClass]="{ 'bg-primary rounded-lg border-lighter': activeSubMenuItem === 'accounting-survey' }">
+                    <button 
+                      class="text-left w-full transition-all duration-200 ease-in-out"
+                      (click)="toggleAccountingSurvey()"
+                    >
+                      <div class="flex items-center justify-between" [ngClass]="{ 'p-2': activeSubMenuItem === 'accounting-survey' }">
+                        <span class="text-sm text-dark font-primary font-normal" [ngClass]="{ 'text-deep font-semibold': activeSubMenuItem === 'accounting-survey' }">Accounting Survey</span>
+                        <!-- <ng-container *ngIf="!showAccountingSurvey">
+                          <i-icon [name]="'incomplete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                        </ng-container> -->
+                        <ng-container *ngIf="showAccountingSurvey">
+                          <div class="flex items-center gap-2">
+                            <i-icon 
+                              [name]="'link'" 
+                              [width]="'w-4'" 
+                              [height]="'h-4'"
+                              (click)="copySurveyLink('accounting')"
+                              [appTooltip]="'Copy survey link'"
+                              tooltipPosition="bottom"
+                            ></i-icon>
+                            <i-icon 
+                              [name]="'envelope'" 
+                              [width]="'w-4'" 
+                              [height]="'h-4'"
+                              class="cursor-pointer hover:text-brand transition-colors duration-200"
+                              (click)="sendSurveyEmail('accounting')"
+                              [appTooltip]="'Send survey email'"
+                              tooltipPosition="bottom"
+                            ></i-icon>
+                          </div>
+                        </ng-container>
+                      </div>
+                    </button>
+                    
+                    <!-- Accounting Survey nested menu -->
+                    <div class="nested-submenu" [ngClass]="{ 'nested-expanded': showAccountingSurvey }">
+                      <hr>
+                      <ul class="mt-1 px-2">
+                        <li *ngFor="let tab of accountingSurveyTabs; let i = index">
+                          <button
+                            class="w-full flex items-center py-2 transition-all duration-300 ease-in-out nested-menu-item"
+                            [ngClass]="{ 'nested-active': activeNestedItem === tab.key }"
+                            (click)="setActiveNestedItem(tab.key)"
+                          >
+                            <div class="flex w-full items-center justify-between">
+                              <span class="flex items-center text-sm font-primary">
+                                <span
+                                  class="w-5 h-5 flex items-center justify-center rounded-full mr-2 text-xs"
+                                  [ngClass]="activeNestedItem === tab.key
+                                    ? 'bg-primary-400 text-white'
+                                    : 'bg-secondary-200  text-gray-600'"
+                                >
+                                  {{ i + 1 }}
+                                </span>
+                                <span
+                                  [ngClass]="activeNestedItem === tab.key
+                                    ? 'text-deep font-semibold'
+                                    : 'text-gray font-normal'"
+                                >
+                                  {{ tab.label }}
+                                </span>
+                              </span>
+                                <ng-container *ngIf="((tab.data | calculateCount: tab.configList) === tab.total); else countTpl">
+                                  <i-icon [name]="'complete'" [width]="'w-3'" [height]="'h-3'"></i-icon>
+                                </ng-container>
+                                <ng-template #countTpl>
+                                  <span *ngIf="tab.data && tab.configList"
+                                    class="text-sm font-primary"
+                                    [ngClass]="activeNestedItem === tab.key ? 'text-deep font-semibold' : 'text-gray font-normal'"
+                                  >
+                                    {{ tab.data | calculateCount: tab.configList }}/{{ tab.total }}
+                                  </span>
+                                </ng-template>
+                            </div>
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </li>
+                </ul>
+                <hr class="mt-2" />
+              </div>
+            </li>
+            <li>
+              <button 
+                class="text-left w-full py-3 transition-all duration-200 ease-in-out"
+                [ngClass]="{ 'bg-light-gray rounded-lg px-2 border-lighter': activeMenuItem === 'legal-forms' }"
+                (click)="setActiveMenuItem('legal-forms')"
+              >
+                <span class="text-sm text-dark font-primary font-normal" [ngClass]="{ 'text-brand font-medium rounded-lg': activeMenuItem === 'legal-forms' }">Legal Forms</span>
+              </button>
+            </li>
+            <li>
+              <button 
+                class="text-left w-full py-3 transition-all duration-200 ease-in-out"
+                [ngClass]="{ 'bg-light-gray rounded-lg px-2 border-lighter': activeMenuItem === 'asset-transferring' }"
+                (click)="setActiveMenuItem('asset-transferring')"
+              >
+                <span class="text-sm text-dark font-primary font-normal" [ngClass]="{ 'text-brand font-medium rounded-lg': activeMenuItem === 'asset-transferring' }">Asset Transferring</span>
+              </button>
+            </li>
+            <li>
+              <button 
+                class="text-left w-full py-3 transition-all duration-200 ease-in-out"
+                [ngClass]="{ 'bg-light-gray rounded-lg px-2 border-lighter': activeMenuItem === 'family-tree' }"
+                (click)="setActiveMenuItem('family-tree')"
+              >
+                <span class="text-sm text-dark font-primary font-normal" [ngClass]="{ 'text-brand font-medium rounded-lg': activeMenuItem === 'family-tree' }">Family Tree</span>
+              </button>
+            </li>
+            <li>
+              <button 
+                class="text-left w-full py-3 transition-all duration-200 ease-in-out"
+                [ngClass]="{ 'bg-light-gray rounded-lg px-2 border-lighter': activeMenuItem === 'exhibit-a' }"
+                (click)="setActiveMenuItem('exhibit-a')"
+              >
+                <span class="text-sm text-dark font-primary font-normal" [ngClass]="{ 'text-brand font-medium': activeMenuItem === 'exhibit-a' }">Exhibit "A"</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+    <section class="right-section bg-white flex flex-col overflow-hidden">
+      <!-- Matter Header - Sticky -->
+      <div class="matter-header sticky top-0 py-4 px-6 shadow-sm" [ngClass]="{ 'z-0': activeMenuItem === 'asset-transferring', 'z-10': activeMenuItem !== 'asset-transferring' }">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-semibold text-deep font-primary">{{ matterData.matterName || 'Matter Details' }}</h1>
+            <p class="text-lg font-normal font-primary text-dark">#{{ matterData.matterId || id }}</p>
+          </div>
+          <ng-container *ngIf="activeMenuItem === 'matter-details' || activeMenuItem === 'survey-forms'">
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-3">
+                <label for="stage" class="text-deep font-medium font-primary text-base">Stage</label>
+                <app-dropdown
+                  [options]="['Opening', 'Inventory', 'Asset Transfer', 'Accounting']"
+                  placeholder="Select Stage"
+                  (valueSelected)="changeStage($event)"
+                  [prefillValue]="matterData?.stage || ''"
+                >
+                </app-dropdown>
+              </div>
+              <div class="flex items-center gap-3">
+                <label for="stage-status" class="text-deep font-medium font-primary text-base">Stage Status</label>
+                <ng-container *ngIf="matterData?.stage === 'Opening'">
+                  <app-dropdown
+                    [options]="['Survey', 'Review', 'Document Signing', 'Filing']"
+                    placeholder="Select Stage Status"
+                    (valueSelected)="changeStageStatus($event)"
+                    [prefillValue]="matterData?.stageStatus || 'Survey'"
+                  >
+                  </app-dropdown>
+                </ng-container>
+                <ng-container *ngIf="matterData?.stage === 'Inventory'">
+                  <app-dropdown
+                    [options]="['Survey', 'Review', 'Document Signing', 'Filed On']"
+                    placeholder="Select Stage Status"
+                    (valueSelected)="changeStageStatus($event)"
+                    [prefillValue]="matterData?.stageStatus || 'Survey'"
+                  >
+                  </app-dropdown>
+                </ng-container>
+                <ng-container *ngIf="matterData?.stage === 'Accounting' || matterData?.stage === 'Asset Transfer'">
+                  <app-dropdown
+                    [options]="['Pending', 'In-progress', 'Completed']"
+                    placeholder="Select Stage Status"
+                    (valueSelected)="changeStageStatus($event)"
+                    [prefillValue]="matterData?.stageStatus || 'Pending'"
+                  >
+                  </app-dropdown>
+                </ng-container>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+      
+      <!-- Scrollable Content Area -->
+      <div class="bottom-section">
+        <router-outlet></router-outlet>
+      </div>
+    </section>
+  </div>
+</ng-container>

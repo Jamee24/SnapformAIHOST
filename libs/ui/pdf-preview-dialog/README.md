@@ -1,0 +1,7 @@
+# pdf-preview-dialog
+
+This library was generated with [Nx](https://nx.dev).
+
+## Running unit tests
+
+Run `nx test pdf-preview-dialog` to execute the unit tests.

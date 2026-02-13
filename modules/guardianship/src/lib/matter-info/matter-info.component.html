@@ -1,0 +1,80 @@
+<div class="case-information">
+  <div class="header">
+    <h3 class="flex items-center">Case Information</h3>
+    <button class="edit-button" (click)="editMatter()"
+      [disabled]="isReadOnlyMode"
+      [class.opacity-50]="isReadOnlyMode"
+      [class.cursor-not-allowed]="isReadOnlyMode"
+      [class.pointer-events-none]="isReadOnlyMode">
+        <span class="edit-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.16492 13.6286H14M7.34721 4.00057L10.982 6.79199M8.52001 2.52986C9.0371 1.91186 9.96666 1.82124 10.5975 2.32782C10.6324 2.35531 11.753 3.22586 11.753 3.22586C12.446 3.64479 12.6613 4.5354 12.2329 5.21506C12.2102 5.25146 5.87463 13.1763 5.87463 13.1763C5.66385 13.4393 5.34389 13.5945 5.00194 13.5982L2.57569 13.6287L2.02902 11.3149C1.95244 10.9895 2.02902 10.6478 2.2398 10.3849L8.52001 2.52986Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </span>
+        Edit
+    </button>
+  </div>
+
+  <div class="details-grid">
+      <div class="detail-wrapper">
+          <div class="detail">
+              <span class="label">Guardianship Type</span>
+              <span class="value">{{ guardianshipType || 'N/A' }}</span>
+          </div>
+      </div>
+      <div class="detail-wrapper">
+          <div class="detail">
+              <span class="label">Type</span>
+              <span class="value">{{ type || 'N/A' }}</span>
+          </div>
+      </div>
+      <div class="detail-wrapper">
+          <div class="detail">
+              <span class="label">Matter Name/Guardianship of</span>
+              <span class="value">{{ userData?.matterName || 'N/A' }}</span>
+          </div>
+      </div>
+      <div class="detail-wrapper">
+          <div class="detail">
+              <span class="label">Matter ID</span>
+              <span class="value">{{ userData?.guardianshipId || 'N/A' }}</span>
+          </div>
+      </div>
+      <div class="detail-wrapper">
+          <div class="detail">
+              <span class="label">Court Name</span>
+              <span class="value">{{ userData?.courtName || 'N/A' }}</span>
+          </div>
+      </div>
+      <div class="detail-wrapper">
+          <div class="detail">
+              <span class="label">Assigned Attorney</span>
+              <span class="value">{{ userData?.attorneyName || 'N/A' }}</span>
+          </div>
+      </div>
+      <div class="detail-wrapper">
+          <div class="detail">
+              <span class="label">Address</span>
+              <span class="value">{{ formatAddress(userData?.wardAddress) }}</span>
+          </div>
+      </div>
+      <div class="detail-wrapper">
+          <div class="detail">
+              <span class="label">Date Of Birth</span>
+              <span class="value">{{ formatDate(userData?.dateOfBirth) || 'N/A' }}</span>
+          </div>
+      </div>
+      <div class="detail-wrapper">
+          <div class="detail">
+              <span class="label">Case Number</span>
+              <span class="value">{{ userData?.caseNumber || 'N/A' }}</span>
+          </div>
+      </div>
+      <div class="detail-wrapper">
+          <div class="detail">
+              <span class="label">Judge Name</span>
+              <span class="value">{{ userData?.judgeName || 'N/A' }}</span>
+          </div>
+      </div>
+  </div>
+</div>

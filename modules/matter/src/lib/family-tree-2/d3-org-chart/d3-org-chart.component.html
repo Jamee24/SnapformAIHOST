@@ -1,0 +1,83 @@
+﻿<div class="chart-container">
+    <div class="zoomWrapper">
+        <div class="zoomBtnWrapper">
+            <button class="zoomBtn" (click)="chart.zoomIn()">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" kps-d="M8.66604 0.75C8.66604 0.335786 8.33025 0 7.91604 0C7.50182 0 7.16604 0.335786 7.16604 0.75V7.16604H0.75C0.335786 7.16604 0 7.50182 0 7.91604C0 8.33025 0.335786 8.66604 0.75 8.66604H7.16604V15.082C7.16604 15.4963 7.50182 15.832 7.91604 15.832C8.33025 15.832 8.66604 15.4963 8.66604 15.082V8.66604H15.082C15.4963 8.66604 15.832 8.33025 15.832 7.91604C15.832 7.50182 15.4963 7.16604 15.082 7.16604H8.66604V0.75Z" fill="#041325" />
+                </svg>
+            </button>
+            <button class="zoomBtn" (click)="chart.zoomOut()">
+                <svg width="14" height="2" viewBox="0 0 14 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 1H13" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+
+        </div>
+    </div>
+</div>
+
+
+<style type="text/css">
+
+    .node-foreign-object-div {
+        margin-left: -90px !important;
+    }
+
+    foreignObject.node-button-foreign-object div div {
+        font-size: 24px !important
+    }
+
+    ::ng-deep .node-foreign-object {
+        width: 100%;
+    }
+
+    ::ng-deep .node-foreign-object-div {
+        width: 1200px !important;
+    }
+
+    ::ng-deep .node-button-div > div {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+        ::ng-deep .node-button-div > div span {
+            color: #fff !important;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+    ::ng-deep .node-button-div span svg path {
+        stroke: #fff !important;
+    }
+
+    ::ng-deep .chart .links-wrapper path {
+        stroke-width: 4px !important;
+    }
+
+
+    ::ng-deep .node-button-div svg {
+        fill: #fff !important;
+    }
+
+    ::ng-deep .node-button-div div {
+        width: 38px !important;
+        height: 20px !important;
+        background-color: #0D99FF !important;
+        border-radius: 20px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+    }
+</style>
+
+<!-- <div class="chart-container"></div> -->
+
+<script>
+    kofiWidgetOverlay.draw('bumbeishvili', {
+        type: 'floating-chat',
+        'floating-chat.donateButton.text': 'Tip Us',
+        'floating-chat.donateButton.background-color': '#00b9fe',
+        'floating-chat.donateButton.text-color': '#fff',
+    });
+</script>

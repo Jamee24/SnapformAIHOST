@@ -1,0 +1,65 @@
+<div class="esign-history-overlay" [class.open]="isOpen" (click)="close()">
+  <div class="esign-history-sidebar" [class.open]="isOpen" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-3 border-b border-secondary-300">
+      <h2 class="font-medium text-sm leading-5 capitalize text-[#121B26] font-sans">Form History</h2>
+      <button 
+        type="button" 
+        class="text-gray-400 hover:text-gray-600 transition-colors"
+        (click)="close()">
+        <i-icon name="close" [width]="'w-6'" [height]="'h-6'"></i-icon>
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 overflow-y-auto" *ngIf="data">
+      <!-- Form Info -->
+      <div class="px-6 py-3">
+        <div class="flex items-center gap-2 mb-2">
+          <h3 class="text-sm font-semibold text-[#121B26] font-sans">{{ data.formNumber }}</h3>
+          <span 
+            class="px-2 py-1 rounded-md text-xs font-semibold capitalize"
+            [ngClass]="getStatusBadgeClass(data.status)">
+            {{ data.status }}
+          </span>
+        </div>
+        <p class="text-xs font-normal text-[#2E4360] mb-3 font-sans align-middle">{{ data.formTitle }}</p>
+        <p class="text-xs font-normal text-[#121B26] font-sans px-2 py-0.5 border border-[#E1E3E5] rounded bg-gradient-to-br from-[#F5F5F5] to-white inline-block">{{ data.signedCount }}</p>
+      </div>
+
+      <!-- History Timeline -->
+      <div class="p-6">
+        <div class="relative">
+          <div 
+            *ngFor="let record of data.history; let isLast = last; let isFirst = first" 
+            class="flex items-start relative">
+            
+            <!-- Timeline Line -->
+            <div class="flex flex-col items-center mr-4">
+              <!-- Status Icon -->
+              <i-icon 
+                [name]="getStatusIcon(record.status)" 
+                [width]="'w-6'" 
+                [height]="'h-6'">
+              </i-icon>
+              
+              <!-- Vertical Line -->
+              <div 
+                *ngIf="!isLast" 
+                class="w-px h-12 bg-gray-200 border-l border-dashed border-gray-300">
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1 mt-2 pb-2" [class.border-b]="!isLast" [class.border-[#EFF0F1]]="!isLast">
+              <div class="text-xs font-normal text-[#121B26] font-sans mb-[8px] align-middle">
+                {{ record.action }} by {{ record.performedBy }} <span *ngIf="record?.sendTo">to {{ record.sendTo }}</span>
+              </div>
+              <p class="text-xs font-normal text-[#586980] font-sans mb-[8px] align-middle">{{ record.timestamp }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

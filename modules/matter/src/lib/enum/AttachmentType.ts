@@ -1,0 +1,46 @@
+
+export enum AttachmentType {
+    None = "None",
+    DeathCertificate = "DeathCertificate",
+    LastWillAndTestament = "LastWillAndTestament",
+    FuneralBillAndPayment = "FuneralBillAndPayment",
+    VehicleType = "VehicleType",
+    BankStatement = "BankStatement",
+    InvestmentStatement = "InvestmentStatement",
+    RetirementAccountStatement = "RetirementAccountStatement",
+    VehicleTitle = "VehicleTitle",
+    LifeInsurancePolicy = "LifeInsurancePolicy",
+    AdditionalAsset = "AdditionalAsset",
+    AdditionalFuneralBillAndPayment = "AdditionalFuneralBillAndPayment",
+
+
+    MedicalBill = "MedicalBill",
+    CopiesOfBill = "CopiesOfBill",
+
+    /*Accounting*/
+    AdditionalIncome = "AdditionalIncome",
+    AdditionalExpenses = "AdditionalExpenses",
+    AdditionalProperty = "AdditionalProperty",
+    PersonalPropertySold = "PersonalPropertySold",
+    PersonalPropertyNotSold = "PersonalPropertyNotSold",
+    RealPropertySold = "RealPropertySold",
+    RealPropertyNotSold = "RealPropertyNotSold",
+    Income = "Income",
+    AccountingBankStatement = "AccountingBankStatement",
+    MortgageStatement = "MortgageStatement",
+    InvestmentStatementAccounts = "InvestmentStatementAccounts",
+    RetirementAccountStatementAccounts = "RetirementAccountStatementAccounts",
+    VehicleTiles = "VehicleTitles",
+    LifeInsurancePolicyAccounts = "LifeInsurancePolicyAccounts",
+    AdditionalAssetAccounts = "AdditionalAssetAccounts",
+    FuneralBillAndPaymentAccounts = "FuneralBillAndPaymentAccounts",
+    MedicalBillAndPaymentAccounts = "MedicalBillAndPaymentAccounts",
+    OtherBillAccounts = "OtherBillAccounts",
+    AdministrationCost = "AdministrationCostExpenses",
+    DebtsAndClaims = "DebtsAndClaims",
+    OhioAndFederal = "OhioAndFederal",
+    AssetDistributed = "AssetDistributed",
+    RealTranfer = "RealPropertyTransfer",
+    OtherDistributionsToBeneficaries = "OtherDistributionsToBeneficaries",
+    OtherDistributions = "OtherDisbursements"
+}

@@ -1,0 +1,34 @@
+<div class="dropdown-container">
+  <!-- Dropdown Toggle -->
+  <div class="dropdown-toggle" [ngClass]="{'error': hasError, 'readonly': readonly}" (click)="!readonly && toggleDropdown()">
+    {{ selectedValue ? selectedItemDisplay : placeholder }} <!-- Display selected item or default text -->
+    <div *ngIf="!readonly" class="chevron-icon" [class.open]="dropdownOpen"></div>
+  </div>
+
+  <!-- Dropdown Content -->
+  <div class="dropdown-content" [ngClass]="position" *ngIf="dropdownOpen && !readonly">
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input
+        [(ngModel)]="searchTerm"
+        type="text"
+        placeholder="Search..."
+        class="search-bar"
+        (input)="filterItems(searchTerm)"
+        />
+        <!-- (keydown.enter)="onEnterPress()" -->
+      <span class="clear-icon" *ngIf="searchTerm" (click)="clearSearch($event)">×</span>
+    </div>
+
+    <!-- Filtered Items -->
+    <ul class="dropdown-list" #dropdownList>
+      <li
+        *ngFor="let item of filteredItems"
+        [class.selected]="item[valueKey] === (isSelected || selectedValue)"
+        (click)="selectItem(item)"
+      >
+        {{ item[displayKey] }}
+      </li>
+    </ul>
+  </div>
+</div>

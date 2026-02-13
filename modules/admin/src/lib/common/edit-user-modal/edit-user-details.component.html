@@ -1,0 +1,263 @@
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900 bg-opacity-50 backdrop-blur-sm">
+  <div class="relative w-full max-w-[900px] bg-white rounded-[16px] shadow-2xl animate-fade-in-up">
+    <!-- Modal Header -->
+    <div
+      class="flex justify-between items-center bg-[#EFF0F1] border border-[#E1E3E5] px-[24px] py-[14px] rounded-tr-[16px] rounded-tl-[16px]">
+      <h2 class="text-[#121B26] text-[16px] font-[600] font-sans">
+        Edit User Details
+      </h2>
+      <i-icon (click)="closeModal('fromIcon')" [name]="'close'" class="w-6 h-6 text-[#68717C] cursor-pointer"></i-icon>
+    </div>
+
+    <!-- Form Body -->
+    <form [formGroup]="dataForm">
+      <div class="py-[32px] px-[25px] overflow-auto max-h-[500px]">
+        <div class="grid grid-cols-2 gap-6">
+          <!-- First Name -->
+          <div class="col-span-1">
+            <label for="first-name" class="block site-control-label mb-2">First Name<span
+                class="text-red-500 ml-1">*</span></label>
+            <input type="text" data-locator="user-first-name" id="first-name" formControlName="firstName"
+              placeholder="First Name" trimInput
+              class="site-control-input"
+              [ngClass]="{
+                '!border-red-500':
+                  dataForm.get('firstName')?.invalid &&
+                  dataForm.get('firstName')?.touched
+              }" />
+            <div *ngIf="
+                dataForm.get('firstName')?.invalid &&
+                dataForm.get('firstName')?.touched
+              " class="mt-1 text-xs text-red-500">
+              First Name is required.
+            </div>
+          </div>
+
+          <!-- Last Name -->
+          <div class="col-span-1">
+            <label for="last-name" class="block site-control-label mb-2">Last Name<span
+                class="text-red-500 ml-1">*</span></label>
+            <input type="text" data-locator="user-last-name" id="last-name" formControlName="lastName"
+              placeholder="Last Name" trimInput
+              class="site-control-input"
+              [ngClass]="{
+                '!border-red-500':
+                  dataForm.get('lastName')?.invalid &&
+                  dataForm.get('lastName')?.touched
+              }" />
+            <div *ngIf="
+                dataForm.get('lastName')?.invalid &&
+                dataForm.get('lastName')?.touched
+              " class="mt-1 text-xs text-red-500">
+              Last Name is required.
+            </div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="col-span-1">
+            <label for="phone-number" class="block site-control-label mb-2">Phone Number<span
+                class="text-red-500 ml-1">*</span></label>
+            <div class="relative flex items-center">
+              <!-- US Flag SVG -->
+              <div class="absolute px-[8px] flex items-center border-r border-[#E1E3E5]">
+                <i-icon [name]="'united-state'" class="w-6 h-6"></i-icon>
+              </div>
+              <input type="text" mask="(000)-000-0000" id="phone-number" maxlength="14" formControlName="userPhoneNumber" placeholder="(000) 000-0000" trimInput
+                class="!pl-12 site-control-input"
+                [ngClass]="{
+                  '!border-red-500':
+                    dataForm.get('userPhoneNumber')?.invalid &&
+                    dataForm.get('userPhoneNumber')?.touched
+                }" />
+            </div>
+            <div *ngIf="
+                dataForm.get('userPhoneNumber')?.invalid &&
+                dataForm.get('userPhoneNumber')?.touched
+              " class="mt-1 text-xs text-red-500">
+              <span *ngIf="dataForm.get('userPhoneNumber')?.errors?.['required']">Phone Number is required.</span>
+              <span *ngIf="dataForm.get('userPhoneNumber')?.errors!['mask']">Phone Number must be exactly 10 digits.</span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="col-span-1">
+            <label for="email" class="block site-control-label mb-2">Email<span
+                class="text-red-500 ml-1">*</span></label>
+            <input type="email" id="email" readonly formControlName="userEmail" placeholder="e.g., admin@example.com"
+              class="site-control-input" [ngClass]="{
+                '!border-red-500':
+                  dataForm.get('userEmail')?.invalid && dataForm.get('userEmail')?.touched
+              }" />
+            <div *ngIf="
+                dataForm.get('userEmail')?.invalid && dataForm.get('userEmail')?.touched
+              " class="mt-1 text-xs text-red-500">
+              <span *ngIf="dataForm.get('userEmail')?.errors?.['required']">Email is required.</span>
+              <span *ngIf="dataForm.get('userEmail')?.errors?.['email']">Please enter a valid email.</span>
+            </div>
+          </div>
+
+          <!-- Choose Role -->
+          <div class="col-span-1">
+            <label for="role" class="block site-control-label mb-2">Choose Role<span
+                class="text-red-500 ml-1">*</span></label>
+            <app-dropdown [width]="'100%'" [InputClasses]="'site-control-input flex items-center justify-between'"
+              (valueSelected)="onSelectDropdown($event, 'role')" [optionsClasses]="'site-control-label'"
+              [options]="['Admin', 'User']" placeholder="Select Role" [prefillValue]="dataForm.get('role')?.value">
+            </app-dropdown>
+
+            <div *ngIf="dataForm.get('role')?.invalid && dataForm.get('role')?.touched"
+              class="mt-1 text-sm text-red-500">
+              Role is required.
+            </div>
+
+          </div>
+
+
+          <!-- Attorney Registration Number -->
+          <div class="col-span-1">
+            <label for="registration-no" class="block site-control-label mb-2">If User Is An Attorney Add Registration
+              No.<span *ngIf="isAttorneyIdRequired" class="text-red-500 ml-1">*</span></label>
+            <input type="text" id="attorneyId" appNumeric maxlength="10" formControlName="attorneyId" placeholder="Registration Number" trimInput
+              class="site-control-input" [ngClass]="{
+                '!border-red-500':
+                  dataForm.get('attorneyId')?.invalid &&
+                  dataForm.get('attorneyId')?.touched
+              }" />
+            <div *ngIf="
+                dataForm.get('attorneyId')?.invalid &&
+                dataForm.get('attorneyId')?.touched
+              " class="mt-1 text-xs text-red-500">
+              <span *ngIf="dataForm.get('attorneyId')?.errors?.['required']">Attorney Registration Number is required.</span>
+              <span *ngIf="dataForm.get('attorneyId')?.errors?.['maxlength']">Attorney Registration Number must be 10 digits long.</span>
+              <span *ngIf="dataForm.get('attorneyId')?.errors?.['minlength']">Attorney Registration Number must be at least 5 digits long.</span>
+            </div>
+          </div>
+
+          <!-- Site Name -->
+          <div class="col-span-1">
+            <label for="site-name" class="block site-control-label mb-2">Site Name<span
+                class="text-red-500 ml-1">*</span></label>
+            <app-dropdown [width]="'100%'" [InputClasses]="
+                'site-control-input flex items-center justify-between'"
+              (valueSelected)="onSelectDropdown($event, 'siteName')" [optionsClasses]="'site-control-label'"
+              [options]="locations" placeholder="Select Site"
+              [prefillValue]="selectedLocation">
+            </app-dropdown>
+            <div *ngIf="dataForm.get('tenantLocationId')?.invalid && dataForm.get('tenantLocationId')?.touched"
+              class="mt-1 text-sm text-red-500">
+              Site Name is required.
+            </div>
+          </div>
+
+          <!-- Street Address -->
+          <div class="col-span-full">
+            <label for="street-address" class="block site-control-label mb-2">Street Address</label>
+            <input type="text" id="street-address" formControlName="userAddress" placeholder="Street Address" trimInput
+              class="site-control-input" [ngClass]="{
+                '!border-red-500':
+                  dataForm.get('userAddress')?.invalid &&
+                  dataForm.get('userAddress')?.touched
+              }" />
+          </div>
+
+          <!-- City, State, Zip -->
+          <div class="col-span-full">
+            <div class="grid grid-cols-2 gap-6">
+              <!-- City -->
+              <div class="col-span-1">
+                <label for="city" class="block site-control-label mb-2">City</label>
+                <input type="text" id="city" formControlName="userCity" placeholder="City" class="site-control-input" trimInput
+                  [ngClass]="{
+                    '!border-red-500':
+                      dataForm.get('userCity')?.invalid &&
+                      dataForm.get('userCity')?.touched
+                  }" />
+              </div>
+
+              <!-- State -->
+              <div class="col-span-1">
+                <label for="state" class="block site-control-label mb-2">State</label>
+                <app-searchable-dropdown 
+                  [items]="states"
+                  [displayKey]="'name'"
+                  [valueKey]="'value'"
+                  [placeholder]="'Select State'"
+                  [isSelected]="dataForm.get('userState')?.value"
+                  [position]="'top'"
+                  (valueSelected)="onSelectState($event)"
+                ></app-searchable-dropdown>
+              </div>
+
+              <!-- Zip -->
+              <div class="col-span-1">
+                <label for="zip" class="block site-control-label mb-2">Zip</label>
+                <input type="text" id="zip" maxlength="6" appNumeric formControlName="userZipCode" placeholder="Zip" class="site-control-input" trimInput
+                  [ngClass]="{
+                    '!border-red-500':
+                      dataForm.get('userZipCode')?.invalid &&
+                      dataForm.get('userZipCode')?.touched
+                  }" />
+                <div *ngIf="dataForm.get('userZipCode')?.errors && dataForm.get('userZipCode')?.touched"
+                     class="mt-1 text-xs text-red-500">
+                  <span *ngIf="dataForm.get('userZipCode')?.errors?.['minlength']">Zipcode must be 5 characters long.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="col-span-full">
+            <label class="block site-control-label mb-2">Status<span class="text-red-500 ml-1">*</span></label>
+            <div class="flex items-center space-x-4">
+              <label class="ts-card-radio realative">
+                <input type="radio" formControlName="status" (change)="onActive()" name="status" class="opacity-0 absolute" value='Active' />
+                <span
+                  class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                  <span
+                    class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                  Active
+                </span>
+              </label>
+              <label class="ts-card-radio realative">
+                <input type="radio" name="status" (change)="changeStatus()" formControlName="status" class="opacity-0 absolute"
+                  value='Inactive' />
+                <span
+                  class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                  <span
+                    class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                  Inactive
+                </span>
+              </label>
+            </div>
+            <div *ngIf="dataForm.get('status')?.value === 'Inactive'" class="warning-box">
+              *Are you sure you want to deactivate this user? They will lose
+              access to Snapform AI immediately.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="border-t border-[#E1E3E5] px-[24px] py-[20px] rounded-br-[16px] rounded-bl-[16px]">
+        <div class="flex justify-end space-x-4">
+          <button type="button" (click)="onCancel()" class="site-btn-cancel">
+            Cancel
+          </button>
+          <button [disabled]="!dataForm.valid" type="submit"
+            class="inline-flex site-btn-primary min-w-[83.4px] min-h-[37.6px]"
+            (click)="onUpdate()"
+            [ngClass]="{'bg-sky-500 hover:bg-sky-600': dataForm.valid, 'bg-gray-400 !cursor-not-allowed': !dataForm.valid}">
+            <!-- Button Text -->
+            <span class="flex justify-center" *ngIf="!isLoading">
+              Update
+            </span>
+            <!-- Loader Spinner -->
+            <!-- *ngIf="isLoading" -->
+            <i-icon *ngIf="isLoading" [name]="'loader'" class="w-6 h-6 text-white animate-spin"></i-icon>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{
+	"environmentName": "QA",
+	"backendUrl": "https://localhost",
+	"webApiKey": null,
+	"apiGateWayUrl": "https://kps-apigateway.taazaahost.com/graphql/",
+	"openingSurveyUrl": "",
+	"clientId": "",
+  	"tenantId": "",
+	"remoteJs": "https://kps-client-survey.taazaahost.com/remoteEntry.js",
+	"surveyUrl": "https://kps-client-survey.taazaahost.com/",
+	"redirectURI": "https://kps-law-firm.taazaahost.com",
+	"authority": "https://login.microsoftonline.com/",
+	"flagFeatureId": "bXvzs4nVQVngdbnGbBfVLf"
+}

@@ -1,0 +1,18 @@
+<div class="wrapper">
+    <div class="header">
+        <div class="header__title">Confirmation</div>
+        <div class="cursor-pointer" (click)="closeDialog()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M6 6L18 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18 6L6 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+    </div>
+    <div class="dialog-body">
+        <p class="description">Are you sure you want to {{ data?.data?.status === 'active' ? "close" : "reopen" }} this matter <span class="font-medium">"{{ data?.data?.client?.firstName + " " + data?.data?.client?.lastName }}"?</span></p>
+    </div>
+    <div class="footer">
+        <button class="footer__button footer__button--cancel" (click)="closeDialog()">{{ data?.data?.status === 'active' ? "No" : "No, Don't Reopen" }}</button>
+        <button class="footer__button footer__button--save" [ngClass]="data?.data?.status === 'active' ? '!bg-[#EA0F0B]' : ''" (click)="onSuccess()">{{ data?.data?.status === 'active' ? "Yes" : "Reopen Matter" }}</button>
+    </div>
+</div>

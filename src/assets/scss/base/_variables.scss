@@ -1,0 +1,69 @@
+// THEME AND COLOR
+$black: #000000 !default;
+$white: #ffffff !default;
+
+// GRAY
+$theme-gray-50: #FBFBFB !default;
+$theme-gray-100: #EAECEF !default;
+$theme-gray-200: #D5D9DF !default;
+$theme-gray-300: #ABB4BF !default;
+$theme-gray-400: #828EA0 !default;
+$theme-gray-500: #6D7B90 !default;
+$theme-gray-600: #586980 !default;
+$theme-gray-700: #435670 !default;
+$theme-gray-800: #2E4360 !default;
+$theme-gray-900: #121b26 !default;
+
+// BRAND COLORS
+$primary-blue: #0D99FF !default;
+$primary-blue-dark: #2563eb !default;
+$primary-blue-light: #60a5fa !default;
+
+// SEMANTIC COLORS
+$text-success: #00AE59 !default;
+$text-success-light: #008B47 !default;
+$warning-yellow: #f59e0b !default;
+$warning-yellow-light: #fbbf24 !default;
+$error-red: #ef4444 !default;
+$error-red-light: #f87171 !default;
+
+// BACKGROUND COLORS
+$bg-primary: #ffffff !default;
+$bg-secondary: #f9fafb !default;
+$bg-tertiary: #f3f4f6 !default;
+$bg-sidebar: #F7F7F8 !default;
+$bg-light-gray: #EFF0F1 !default;
+
+// TEXT COLORS
+$text-primary: #111827 !default;
+$text-secondary: #6D7B90 !default;
+$text-gray: #586980 !default;
+$text-dark: #2E4360 !default;
+$text-deep: #121B26 !default;
+$text-tertiary: #9ca3af !default;
+$text-muted: #d1d5db !default;
+$text-danger: #EA0F0B !default;
+
+// BORDER COLORS
+$border-light: #e5e7eb !default;
+$border-medium: #d1d5db !default;
+$border-dark: #9ca3af !default;
+$border-gray: #CDD0D3 !default;
+$border-lighter: #E1E3E5 !default;
+
+// ACCENT COLORS
+$accent-purple: #8b5cf6 !default;
+$accent-purple-light: #a78bfa !default;
+$accent-pink: #ec4899 !default;
+$accent-pink-light: #f472b6 !default;
+$accent-orange: #f97316 !default;
+$accent-orange-light: #fb923c !default;
+
+
+// PATH & FONT NAME
+$font: 'Inter' !default;
+$font-awesome: "Font Awesome 5 Free" !default;
+$imgpath : "~src/assets/images/" !default;
+$font-path : "~assets/fonts" !default;
+$icon-font-path : "~assets/fonts/icons" !default;
+$url : $imgpath !default;

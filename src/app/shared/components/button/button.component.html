@@ -1,0 +1,15 @@
+<button
+  type="button"
+  [disabled]="disabled"
+  [ngClass]="variantClasses"
+  [class.flex-row-reverse]="iconPosition === 'right'"
+  (click)="onClick($event)">
+  
+  <!-- Icon slot -->
+  <span class="icon-wrapper">
+    <ng-content></ng-content>
+  </span>
+  
+  <!-- Button label -->
+  <span *ngIf="label" class="button-label">{{ label }}</span>
+</button>

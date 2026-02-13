@@ -1,0 +1,35 @@
+<div class="trial-expired-modal">
+  <div class="modal-content">
+    <!-- Expired Icon -->
+    <div class="icon-container">
+      <!-- <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" fill="#DC2626"/>
+        <path d="M12 8v4M12 16h.01" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg> -->
+      <div class="w-10 h-10 rounded-full  flex items-center justify-center" style="background-color: #DC2626;">
+        <i-icon [name]="'danger-white'" class="w-4 h-4 text-white"></i-icon>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <h2 class="title">Trial Expired</h2>
+
+    <!-- Description -->
+    <p class="description">Your trial expired on <strong>{{ data.expiredDate }}</strong></p>
+
+    <!-- Light Description -->
+    <p class="light-description">
+      Upgrade to keep full access. Without it, you'll only have read-only mode.
+    </p>
+
+    <!-- Upgrade Button -->
+    <button class="upgrade-button  bg-gray-400 opacity-70 cursor-not-allowed pointer-events-none" disabled>
+      Upgrade Now
+    </button>
+
+    <!-- Continue Link -->
+    <button class="continue-link" (click)="onContinueReadOnly()">
+      Continue in Read-Only Mode
+    </button>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<div [class]="bannerVisible ? 'mb-8' : 'mb-0'">
+  <app-notification-banner></app-notification-banner>
+</div>
+
+<div class="flex items-center justify-between">
+  <div class="flex items-center gap-4">
+    <h2 class="text-deep font-primary text-lg font-semibold">User Management</h2>
+    <span *ngIf="activeUsers" class="py-1 px-2 rounded-lg border border-[#E1E3E5] bg-white text-[#586980] font-sans text-xs font-normal">{{ activeUsers }} Active Users</span>
+  </div>
+  <button
+    (click)="onInviteUser()"
+    [disabled]="isInviteDisabled"
+    [class]="isInviteDisabled ? 
+      'flex items-center gap-2 py-2 px-5 bg-gray-400 rounded-md border-lighter cursor-not-allowed font-medium text-xs font-primary text-white opacity-70' : 
+      'flex items-center gap-2 py-2 px-5 bg-primary rounded-md border-lighter cursor-pointer font-medium text-xs font-primary text-deep'"
+  >
+    <i-icon [name]="'plus'" [width]="'w-4'" [height]="'h-4'"></i-icon>
+    Invite User
+  </button>
+</div>
+<div class="mt-4">
+  <app-asset-listing
+    [data]="users"
+    [displayColumns]="[
+      'username',
+      'attorneyId',
+      'tenantLocationName',
+      'role',
+      'status'
+    ]"
+    [headerColumns]="[
+      'User',
+      'Attorney Registration Number',
+      'Location',
+      'Role',
+      'Status'
+    ]"
+    [infoColumn]="'username'"
+    [badgeRoundedColumn]="'role'"
+    [toggleCol]="'status'"
+    [showActionsColumn]="true"
+    [showIconsInActionColumn]="true"
+    [primaryButtonCondition]="{ status: ['Active', 'Inactive'] }"
+    [secondaryButtonCondition]="{ status: 'Invited' }"
+    [ternaryButtonCondition]="{ status: 'Approval Pending' }"
+    [primaryButtonText]="'Edit'"
+    [secondaryButtonText]="'Re-send Invite'"
+    [ternaryButtonText]="'Reject'"
+    (primary)="onPrimaryAction($event)"
+    (secondary)="onSecondaryAction($event)"
+    (ternary)="onTernaryAction($event)"
+  >
+    <span primary-icon>
+      <i-icon [name]="'edit-pen'" [width]="'w-5'" [height]="'h-5'"></i-icon>
+    </span>
+    <span secondary-icon>
+      <!-- <i-icon [name]="'approve'" [width]="'w-5'" [height]="'h-5'"></i-icon> -->
+      <i-icon [name]="'resend-envelope'" [width]="'w-12'" [height]="'h-5'" class="!w-12"></i-icon>
+    </span>
+    <span ternary-icon>
+      <i-icon [name]="'reject'" [width]="'w-5'" [height]="'h-5'"></i-icon>
+    </span>
+  </app-asset-listing>
+</div>

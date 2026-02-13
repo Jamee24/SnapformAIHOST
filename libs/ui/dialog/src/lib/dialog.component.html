@@ -1,0 +1,17 @@
+<div class="cg-modal-dialog cg-modal-{{size}} {{position}}">
+  <div class="cg-modal-content">
+    <div class="cg-modal-header flex items-start justify-between w-full" *ngIf="!hideHeader">
+      <div class="flex-auto">
+        <h4 class="text-stone-900 text-xl font-semibold font-sans leading-normal">{{dialogTitle}}</h4>
+        <p class="text-stone-500 text-sm font-normal font-sans leading-snug mt-1.5">{{dialogHeaderContent}}</p>
+      </div>
+      <a href="javascript:void(0);" class="transition-all flex hover:text-alert-900" (click)="closeModal();">
+        <i-icon [name]="'close'"></i-icon>
+      </a>
+    </div>
+    <div class="cg-modal-body">
+      <ng-content></ng-content>
+    </div>
+    <ng-content select="[footer]"></ng-content>
+  </div>
+</div>

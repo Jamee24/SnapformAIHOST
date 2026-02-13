@@ -1,0 +1,13 @@
+{
+  "environmentName": "STAGE",
+  "backendUrl": "https://localhost",
+  "webApiKey": null,
+  "apiGateWayUrl": "https://kps-apigateway.taazaahost.com/graphql/",
+  "openingSurveyUrl": "",
+  "clientId": "",
+  "tenantId": "",
+  "remoteJs": "http://localhost:5600/remoteEntry.js",
+  "surveyUrl": "https://qa-kps-client-survey.taazaahost.com/",
+  "redirectURI": "http://localhost:5500",
+  "authority": "https://login.microsoftonline.com/"
+}

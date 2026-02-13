@@ -1,0 +1,344 @@
+<style>
+  .a.mattername.hover\:underline {
+    cursor: pointer;
+  }
+</style>
+<div class="tableLayout">
+  <div class="flex flex-col">
+    <div class="overflow-x-auto">
+      <div class="min-w-full inline-block align-middle">
+        <div class="border rounded-lg overflow-hidden dark:border-gray-700 table-wrapper">
+          <div class="table-scroll-container">
+            <table
+              class="min-w-full divide-y divide-gray-300 bg-white dark:divide-gray-700 matterTable"
+              aria-labelledby="tableDescription"
+            >
+              <thead
+                class="bg-secondary-200 dark:bg-gray-700 font-semibold text-typo-800"
+              >
+                <tr class="divide-x divide-gray-200 dark:divide-gray-700">
+                  <th scope="col" class="px-2 py-3 text-left text-sm">
+                    Matter ID
+                  </th>
+                  <th scope="col" class="px-2 py-3 text-left text-sm">
+                    <span class="inline-flex items-center gap-2">
+                      <span>Matter Name</span>
+                      <span class="flex flex-col gap-1">
+                        <button (click)="sortData('matterName', 'asc')">
+                          <svg width="6" height="5" viewBox="0 0 6 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 3.93019L3.0002 1.72L5.21037 3.93019" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <button (click)="sortData('matterName', 'desc')">
+                          <svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 0.75L3.0002 2.96018L5.21037 0.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 text-left text-sm">
+                    <span class="inline-flex items-center gap-2">
+                      <span>Client Name</span>
+                      <span class="flex flex-col gap-1">
+                        <button (click)="sortData('clientName', 'asc')">
+                          <svg width="6" height="5" viewBox="0 0 6 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 3.93019L3.0002 1.72L5.21037 3.93019" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <button (click)="sortData('clientName', 'desc')">
+                          <svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 0.75L3.0002 2.96018L5.21037 0.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </span>
+                    </span>
+                  </th>
+                  <!-- <th scope="col" class="px-2 py-3 text-left text-sm">
+                    <span class="inline-flex items-center gap-2">
+                      <span>Email</span>
+                      <span class="flex flex-col gap-1">
+                        <button (click)="sortData('emailAddress', 'asc')">
+                          <svg width="6" height="5" viewBox="0 0 6 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 3.93019L3.0002 1.72L5.21037 3.93019" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <button (click)="sortData('emailAddress', 'desc')">
+                          <svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 0.75L3.0002 2.96018L5.21037 0.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 text-left text-sm">
+                    <span class="inline-flex items-center gap-2">
+                      <span>Phone</span>
+                      <span class="flex flex-col gap-1">
+                        <button (click)="sortData('primaryPhoneNumber', 'asc')">
+                          <svg width="6" height="5" viewBox="0 0 6 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 3.93019L3.0002 1.72L5.21037 3.93019" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <button (click)="sortData('primaryPhoneNumber', 'desc')">
+                          <svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 0.75L3.0002 2.96018L5.21037 0.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </span>
+                    </span>
+                  </th> -->
+                  <th scope="col" class="px-2 py-3 text-left text-sm">
+                    <span class="inline-flex items-center gap-2">
+                      <span>Created on</span>
+                      <span class="flex flex-col gap-1">
+                        <button (click)="sortData('createdOn', 'asc')">
+                          <svg width="6" height="5" viewBox="0 0 6 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 3.93019L3.0002 1.72L5.21037 3.93019" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <button (click)="sortData('createdOn', 'desc')">
+                          <svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 0.75L3.0002 2.96018L5.21037 0.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 text-left text-sm">
+                    <span class="inline-flex items-center gap-2">
+                      <span>Assigned Attorney</span>
+                      <span class="flex flex-col gap-1">
+                        <button (click)="sortData('attorneyName', 'asc')">
+                          <svg width="6" height="5" viewBox="0 0 6 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 3.93019L3.0002 1.72L5.21037 3.93019" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <button (click)="sortData('attorneyName', 'desc')">
+                          <svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 0.75L3.0002 2.96018L5.21037 0.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 text-left text-sm">
+                    <span class="inline-flex items-center gap-2">
+                      <span>Stage</span>
+                      <span class="flex flex-col gap-1">
+                        <button (click)="sortData('stage', 'asc')">
+                          <svg width="6" height="5" viewBox="0 0 6 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 3.93019L3.0002 1.72L5.21037 3.93019" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <button (click)="sortData('stage', 'desc')">
+                          <svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 0.75L3.0002 2.96018L5.21037 0.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </span>
+                    </span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 text-left text-sm">
+                    Stage Status
+                  </th>
+                  <th scope="col" class="px-2 py-3 text-left text-sm">
+                    <span class="inline-flex items-center gap-2">
+                      <span>Updated on</span>
+                      <span class="flex flex-col gap-1">
+                        <button (click)="sortData('uploadedOn', 'asc')">
+                          <svg width="6" height="5" viewBox="0 0 6 5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 3.93019L3.0002 1.72L5.21037 3.93019" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                        <button (click)="sortData('uploadedOn', 'desc')">
+                          <svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.790009 0.75L3.0002 2.96018L5.21037 0.75" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </span>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                class="divide-y divide-gray-200 dark:divide-gray-700 text-typo-800 text-sm"
+                *ngIf="data !== undefined && data.length > 0"
+              >
+                <ng-container *ngFor="let item of data | filter: searchText: [ 'matterId', 'matterName', 'client.emailAddress', 'client.primaryPhoneNumber' ]; let i = index">
+                  <tr>
+                    <td class="px-2 py-4" [innerHTML]="highlightText(item.matterId, searchText)"></td>
+                    <td class="px-2 py-4 text-primary-400 font-medium">
+                      <a
+                        href="javascript:void(0);"
+                        class="mattername hover:underline"
+                        (click)="redirectToDetailPage(item.iid)"
+                        [innerHTML]="highlightText(item.matterName, searchText)"
+                      ></a>
+                    </td>
+                    <td class="px-2 py-4" *ngIf="item.client !== null">
+                      {{ item.client.firstName }} {{ item.client.lastName }}
+                    </td>
+                    <td class="px-2 py-4" *ngIf="item.client === null">N/A</td>
+                    <!-- <td class="px-2 py-4" *ngIf="item.client !== null">
+                      {{ item.client.emailAddress }}
+                    </td>
+                    <td class="px-2 py-4" *ngIf="item.client !== null">
+                      {{ formatPhoneNumber(item?.client?.primaryPhoneNumber) }}
+                    </td> -->
+                    <td class="px-2 py-4" *ngIf="item.client !== null">
+                      {{ item.createdOn | date : 'MM/dd/yyyy' }}
+                    </td>
+                    <td class="px-2 py-4">
+                      <ng-container
+                        *ngIf="
+                          item.attorneyName === null;
+                          else elseAssignedTemp
+                        "
+                      >
+                        N/A
+                      </ng-container>
+                      <ng-template #elseAssignedTemp>
+                        <span>{{ item.attorneyName }}</span>
+                      </ng-template>
+                    </td>
+                    <td class="px-2 py-4">{{ item.stage }}</td>
+                    <td class="px-2 py-4">
+                      <div class="flex items-center gap-1">
+                        <div
+                          class="px-2 py-1.5 rounded-md border justify-center items-center gap-1 inline-flex"
+                          [ngClass]="
+                            item.stageStatus === 101
+                              ? 'text-red-700 border-rose-200 bg-rose-50'
+                              : item.stageStatus === 'Survey'
+                              ? 'bg-sky-50 text-sky-600 border-sky-100'
+                              : item.stageStatus === 'In Progress'
+                              ? 'bg-[#FFF5EB]  border-[1px] border-[#FFEBD6] text-[#E07000]'
+                              : item.stageStatus === 'Completed'
+                              ? 'bg-[#E6F7EE]  border-[1px] border-[#D9F3E6] text-[#008B47]'
+                              : item.stageStatus === 'Review'
+                              ? 'bg-yellow-50 border-orange-100 text-yellow-600'
+                              : item.stageStatus === 'Document Signing'
+                              ? 'bg-[#FCEEF7]  border-[1px] border-[#F8DDF0] text-[#AA227F]'
+                              : item.stageStatus === 'Pending'
+                              ? 'bg-[#FEECEC]  border-[1px] border-[#FDD8D8] text-[#C30C09]'
+                              : item.stageStatus === 'Filling'
+                              ? 'bg-[#F6EFFB]  border-[1px] border-[##EDDEF7] text-[#712D9F]'
+                              : item.stageStatus === 103
+                              ? 'text-fuchsia-800 border-pink-100 bg-pink-50'
+                              : item.stageStatus === 104
+                              ? 'border-purple-200 text-purple-800 bg-violet-50'
+                              : item.stageStatus === 105
+                              ? 'bg-emerald-50 text-emerald-700 border-green-100'
+                              : item.stageStatus === 106
+                              ? 'bg-yellow-50 border-orange-100 text-yellow-600'
+                              : 'bg-orange-50 text-amber-600 border-orange-100'
+                          "
+                        >
+                          <div
+                            class="text-center text-sm font-normal capitalize leading-none"
+                          >
+                            {{ item.stageStatus }}
+                          </div>
+                        </div>
+                        <span
+                          class="flex items-center gap-0.5 text-slate-700 text-xs font-normal leading-tight"
+                          *ngIf="item.statusId === 102 && false"
+                        >
+                          <i-icon [name]="'check-circle'"></i-icon>
+                          <span>Completed</span>
+                        </span>
+                        <span
+                          class="flex items-center gap-0.5 text-slate-700 text-xs font-normal leading-tight"
+                          *ngIf="item.statusId === 102"
+                        >
+                          <i-icon [name]="'check-circle'"></i-icon>
+                          <span>6/27 Complete</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-2 py-4">
+                      {{ getRelativeTime(item.uploadedOn) }}
+                    </td>
+                  </tr>
+                </ng-container>
+                <ng-template #noDataTemp> </ng-template>
+              </tbody>
+
+              <tbody
+                class="divide-y divide-gray-200 dark:divide-gray-700 text-typo-800 text-sm"
+                *ngIf="(data === undefined || data.length === 0) || (data | filter: searchText: [ 'matterId', 'matterName', 'client.emailAddress', 'client.primaryPhoneNumber' ]).length === 0"
+              >
+                <tr>
+                  <td colspan="10">
+                    <ng-container *ngIf="hasNoDataFound">
+                      <div class="noDataFound py-12 px-5">
+                        <div
+                          class="w-[164px] h-[164px] bg-zinc-200 rounded-full mb-3 mx-auto"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="164"
+                            height="164"
+                            viewBox="0 0 164 164"
+                            fill="none"
+                          >
+                            <mask
+                              id="mask0_829_2228"
+                              style="mask-type: alpha"
+                              maskUnits="userSpaceOnUse"
+                              x="0"
+                              y="0"
+                              width="164"
+                              height="164"
+                            >
+                              <circle cx="82" cy="82" r="82" fill="#DFE2E6" />
+                            </mask>
+                            <g mask="url(#mask0_829_2228)">
+                              <rect
+                                x="30"
+                                y="47"
+                                width="104"
+                                height="120"
+                                rx="8.11475"
+                                fill="white"
+                              />
+                              <circle cx="63" cy="81" r="4" fill="#CFD4DA" />
+                              <circle cx="101" cy="81" r="4" fill="#CFD4DA" />
+                              <rect
+                                x="72"
+                                y="99"
+                                width="20"
+                                height="7"
+                                rx="3.5"
+                                fill="#CFD4DA"
+                              />
+                            </g>
+                            <path
+                              d="M147.335 48.3804C147.884 48.328 148.369 48.7309 148.418 49.2794C148.466 49.8284 148.06 50.3166 147.511 50.3694L140.02 51.0882C139.471 51.1406 138.986 50.7377 138.937 50.1891C138.889 49.6402 139.295 49.152 139.844 49.0992L147.335 48.3804ZM136.668 34.9986C136.903 34.4962 137.499 34.275 138 34.5065C138.5 34.7376 138.717 35.3328 138.482 35.8348L135.311 42.6763C135.076 43.1787 134.479 43.3998 133.979 43.1683C133.478 42.9372 133.262 42.342 133.497 41.84L136.668 34.9986ZM142.747 40.9955C143.199 40.6738 143.825 40.7788 144.143 41.2284C144.462 41.6783 144.352 42.3044 143.9 42.6265L137.745 46.991C137.292 47.3127 136.667 47.2077 136.348 46.7582C136.03 46.3082 136.14 45.6821 136.592 45.36L142.747 40.9955Z"
+                              fill="#3E45D4"
+                            />
+                          </svg>
+                        </div>
+                        <h4
+                          class="text-center text-gray-900 text-xl font-bold capitalize leading-7 mb-2"
+                        >
+                          No Record Found
+                        </h4>
+                        <p
+                          class="text-center text-slate-700 text-sm font-normal leading-none"
+                        >
+                          There is no record yet.
+                        </p>
+                      </div>
+                    </ng-container>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

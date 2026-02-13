@@ -1,0 +1,450 @@
+<ng-container *ngIf="!isV2Url">
+    <div class="matterSurvey">
+        <h2 class="text-gray-900 text-base font-semibold leading-normal mb-3">
+            Survey Forms
+        </h2>
+
+        <div class="flex items-center justify-between mb-4">
+            <div class="items-start gap-3 inline-flex">
+                <button type="button"
+                        class="px-2 py-1.5 bg-white rounded-md border border-zinc-200 text-secondary-800 text-xs font-medium hover:bg-primary-100 transition-all fontFamily"
+                        [ngClass]="{
+              '!bg-primary-100 !border-primary-100 !text-secondary-900 fontText':
+                activeTab === 1
+            }"
+                        (click)="onSurveyTypeChange(1)">
+                    Opening Survey
+                </button>
+
+                <button type="button"
+                        class="px-2 py-1.5 bg-white rounded-md border border-zinc-200 text-secondary-800 text-xs font-normal hover:bg-primary-100 transition-all fontFamily"
+                        [ngClass]="{
+              '!bg-primary-100  !border-primary-100 !text-secondary-900 fontText':
+                activeTab === 2
+            }"
+                        (click)="onSurveyTypeChange(2)">
+                    Inventory Survey
+                </button>
+
+                <button type="button"
+                        class="px-2 py-1.5 bg-white rounded-md border border-zinc-200 text-secondary-800 text-xs font-normal hover:bg-primary-100 transition-all fontFamily"
+                        [ngClass]="{
+        '!bg-primary-100  !border-primary-100 !text-secondary-900 fontText':
+          activeTab === 4
+      }"
+                        (click)="onSurveyTypeChange(4)">
+                    Newly Discovered Assets
+                </button>
+
+                <button type="button"
+                        class="px-2 py-1.5 bg-white rounded-md border border-zinc-200 text-secondary-800 text-xs font-normal hover:bg-primary-100 transition-all fontFamily"
+                        [ngClass]="{
+            '!bg-primary-100  !border-primary-100 !text-secondary-900 fontText':
+              activeTab === 3
+          }"
+                        (click)="onSurveyTypeChange(3)">
+                    Accounting Survey
+                </button>
+
+            </div>
+
+
+
+            <div class="filterBlock justify-start items-center gap-3 inline-flex"
+                 *ngIf="activeTab === 1">
+                <div class="justify-start items-center gap-3 inline-flex">
+                    <button type="button"
+                            cdkCopyToClipboard="{{ url }}"
+                            (click)="copyNotification('opening')"
+                            [disabled]="isReadOnlyMode"
+                            [class.pointer-events-none]="isReadOnlyMode"
+                            [class.opacity-50]="isReadOnlyMode"
+                            class="px-2 py-2 bg-white rounded-md border border-neutral-300 text-gray-900 text-xs font-medium justify-center items-center gap-1 flex hover:bg-primary-100 hover:text-primary-400 hover:border-primary-100">
+                        <span _ngcontent-ng-c3164105690=""
+                              aria-hidden="true"
+                              ng-reflect-name="link"
+                              role="icon"
+                              class="h-5 w-5 i-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="100%"
+                                 height="100%"
+                                 viewBox="0 0 16 16"
+                                 fill="none"
+                                 fit=""
+                                 preserveAspectRatio="xMidYMid meet"
+                                 focusable="false">
+                                <path d="M6.64844 9.27052C7.73035 10.717 9.78002 11.0128 11.2265 9.93086C11.3517 9.83679 11.4704 9.73432 11.5806 9.62406L13.081 8.12379C14.336 6.82459 14.2997 4.75413 13.0005 3.49903C11.7331 2.27506 9.72362 2.27506 8.45555 3.49903"
+                                      stroke="currentColor"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                                <path d="M9.3506 6.73094C8.26873 5.28449 6.21904 4.98871 4.77259 6.07063C4.6474 6.16469 4.52871 6.26717 4.41843 6.37743L2.91815 7.87774C1.66305 9.17694 1.69937 11.2473 2.99858 12.5025C4.26601 13.7271 6.27547 13.7271 7.54353 12.5025"
+                                      stroke="currentColor"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                            </svg>
+                        </span>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+                <div class="justify-start items-center gap-3 inline-flex">
+                    <a (click)="saveSurveyLinkForSurvey('opening')" target="_top"
+                       [class.pointer-events-none]="isReadOnlyMode"
+                       [class.opacity-50]="isReadOnlyMode">
+                        <button type="button"
+                                [disabled]="isReadOnlyMode"
+                                (click)="copyNotificationForMail('opening')"
+                                class="custom-button px-2 py-2 bg-white rounded-md border border-neutral-300 text-gray-900 text-xs font-medium justify-center items-center gap-1 flex hover:bg-primary-100 hover:text-primary-400 hover:border-primary-100">
+                            <span _ngcontent-ng-c959428216=""
+                                  aria-hidden="true"
+                                  ng-reflect-name="outlook"
+                                  role="icon"
+                                  class="h-5 w-5 i-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="100%"
+                                     height="100%"
+                                     viewBox="0 0 23 21"
+                                     fill="none"
+                                     fit=""
+                                     preserveAspectRatio="xMidYMid meet"
+                                     focusable="false">
+                                    <g clip-path="url(#clip0_2481_3798)">
+                                        <path d="M21.6963 5.07275H8.64648V16.1307H21.6963V5.07275Z"
+                                              fill="white"></path>
+                                        <path d="M8.42332 4.60986C7.92713 4.60986 7.52734 5.00776 7.52734 5.50301L7.53112 15.7576C7.50655 16.2406 7.77875 16.6508 8.32503 16.6508H21.2175C21.7005 16.6508 22.1097 16.3776 22.1031 15.9381L22.1097 5.50301C22.1097 5.00776 21.7099 4.60986 21.2137 4.60986H8.42332ZM8.24375 5.3499H21.3857L21.3895 15.9022H8.24753L8.24375 5.3499Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M21.4272 5.80688L15.127 10.8567V11.5391C15.1749 11.5496 15.2246 11.5488 15.2722 11.5369C15.3198 11.5249 15.3639 11.502 15.401 11.4701L21.4272 6.64238V5.80688Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M8.91658 5.80688L15.2168 10.8567V11.5391C15.1689 11.5496 15.1191 11.5488 15.0716 11.5369C15.024 11.5249 14.9799 11.502 14.9427 11.4701L8.91658 6.64238V5.80688Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M12.625 20.9497V0L0 2.0944V18.8543L12.625 20.9497Z"
+                                              fill="url(#paint0_linear_2481_3798)"></path>
+                                        <path d="M5.98924 6.7395C4.88215 6.7395 3.08203 7.66769 3.08203 10.5881C3.08203 13.4466 4.86175 14.3587 5.96044 14.3357C7.99551 14.293 8.78414 12.2326 8.78414 10.5014C8.78414 8.62719 8.00819 6.7395 5.98924 6.7395ZM5.87419 8.20021C6.76048 8.20021 7.29941 9.10008 7.29941 10.4742C7.29941 11.6895 6.84765 12.8442 5.88775 12.8442C4.67953 12.8442 4.39028 11.3802 4.40472 10.4959C4.40472 9.59725 4.79789 8.20021 5.87419 8.20021Z"
+                                              fill="white"></path>
+                                    </g>
+                                    <defs>
+                                        <linearGradient id="paint0_linear_2481_3798"
+                                                        x1="12.6248"
+                                                        y1="10.4749"
+                                                        x2="0.000352159"
+                                                        y2="10.4749"
+                                                        gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#006BC2"></stop>
+                                            <stop offset="1" stop-color="#0077C9"></stop>
+                                        </linearGradient>
+                                        <clipPath id="clip0_2481_3798">
+                                            <rect width="22.11" height="20.9497" fill="white"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </span>
+                            <span>Send Mail</span>
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <div class="filterBlock justify-start items-center gap-3 inline-flex"
+                 *ngIf="activeTab === 2">
+                <div class="justify-start items-center gap-3 inline-flex">
+                    <button type="button"
+                            [class.pointer-events-none]="isReadOnlyMode"
+                            [class.opacity-50]="isReadOnlyMode"
+                            [disabled]="isReadOnlyMode"
+                            cdkCopyToClipboard="{{ url }}"
+                            (click)="copyNotification('inventory')"
+                            [disabled]="isReadOnlyMode"
+                            [class.pointer-events-none]="isReadOnlyMode"
+                            [class.opacity-50]="isReadOnlyMode"
+                            class="px-2 py-2 bg-white rounded-md border border-neutral-300 text-gray-900 text-xs font-medium justify-center items-center gap-1 flex hover:bg-primary-100 hover:text-primary-400 hover:border-primary-100">
+                        <span _ngcontent-ng-c3164105690=""
+                              aria-hidden="true"
+                              ng-reflect-name="link"
+                              role="icon"
+                              class="h-5 w-5 i-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="100%"
+                                 height="100%"
+                                 viewBox="0 0 16 16"
+                                 fill="none"
+                                 fit=""
+                                 preserveAspectRatio="xMidYMid meet"
+                                 focusable="false">
+                                <path d="M6.64844 9.27052C7.73035 10.717 9.78002 11.0128 11.2265 9.93086C11.3517 9.83679 11.4704 9.73432 11.5806 9.62406L13.081 8.12379C14.336 6.82459 14.2997 4.75413 13.0005 3.49903C11.7331 2.27506 9.72362 2.27506 8.45555 3.49903"
+                                      stroke="currentColor"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                                <path d="M9.3506 6.73094C8.26873 5.28449 6.21904 4.98871 4.77259 6.07063C4.6474 6.16469 4.52871 6.26717 4.41843 6.37743L2.91815 7.87774C1.66305 9.17694 1.69937 11.2473 2.99858 12.5025C4.26601 13.7271 6.27547 13.7271 7.54353 12.5025"
+                                      stroke="currentColor"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                            </svg>
+                        </span>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+                <div class="justify-start items-center gap-3 inline-flex">
+                    <a [href]="surveyMail" target="_top" [class.pointer-events-none]="isReadOnlyMode">
+                        <button type="button"
+                                (click)="copyNotificationForMail('inventory')"
+                                [disabled]="isReadOnlyMode"
+                                [class.pointer-events-none]="isReadOnlyMode"
+                                [class.opacity-50]="isReadOnlyMode"
+                                class="custom-button px-2 py-2 bg-white rounded-md border border-neutral-300 text-gray-900 text-xs font-medium justify-center items-center gap-1 flex hover:bg-primary-100 hover:text-primary-400 hover:border-primary-100">
+                            <span _ngcontent-ng-c959428216=""
+                                  aria-hidden="true"
+                                  ng-reflect-name="outlook"
+                                  role="icon"
+                                  class="h-5 w-5 i-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="100%"
+                                     height="100%"
+                                     viewBox="0 0 23 21"
+                                     fill="none"
+                                     fit=""
+                                     preserveAspectRatio="xMidYMid meet"
+                                     focusable="false">
+                                    <g clip-path="url(#clip0_2481_3798)">
+                                        <path d="M21.6963 5.07275H8.64648V16.1307H21.6963V5.07275Z"
+                                              fill="white"></path>
+                                        <path d="M8.42332 4.60986C7.92713 4.60986 7.52734 5.00776 7.52734 5.50301L7.53112 15.7576C7.50655 16.2406 7.77875 16.6508 8.32503 16.6508H21.2175C21.7005 16.6508 22.1097 16.3776 22.1031 15.9381L22.1097 5.50301C22.1097 5.00776 21.7099 4.60986 21.2137 4.60986H8.42332ZM8.24375 5.3499H21.3857L21.3895 15.9022H8.24753L8.24375 5.3499Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M21.4272 5.80688L15.127 10.8567V11.5391C15.1749 11.5496 15.2246 11.5488 15.2722 11.5369C15.3198 11.5249 15.3639 11.502 15.401 11.4701L21.4272 6.64238V5.80688Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M8.91658 5.80688L15.2168 10.8567V11.5391C15.1689 11.5496 15.1191 11.5488 15.0716 11.5369C15.024 11.5249 14.9799 11.502 14.9427 11.4701L8.91658 6.64238V5.80688Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M12.625 20.9497V0L0 2.0944V18.8543L12.625 20.9497Z"
+                                              fill="url(#paint0_linear_2481_3798)"></path>
+                                        <path d="M5.98924 6.7395C4.88215 6.7395 3.08203 7.66769 3.08203 10.5881C3.08203 13.4466 4.86175 14.3587 5.96044 14.3357C7.99551 14.293 8.78414 12.2326 8.78414 10.5014C8.78414 8.62719 8.00819 6.7395 5.98924 6.7395ZM5.87419 8.20021C6.76048 8.20021 7.29941 9.10008 7.29941 10.4742C7.29941 11.6895 6.84765 12.8442 5.88775 12.8442C4.67953 12.8442 4.39028 11.3802 4.40472 10.4959C4.40472 9.59725 4.79789 8.20021 5.87419 8.20021Z"
+                                              fill="white"></path>
+                                    </g>
+                                    <defs>
+                                        <linearGradient id="paint0_linear_2481_3798"
+                                                        x1="12.6248"
+                                                        y1="10.4749"
+                                                        x2="0.000352159"
+                                                        y2="10.4749"
+                                                        gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#006BC2"></stop>
+                                            <stop offset="1" stop-color="#0077C9"></stop>
+                                        </linearGradient>
+                                        <clipPath id="clip0_2481_3798">
+                                            <rect width="22.11" height="20.9497" fill="white"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </span>
+                            <span>Send Mail</span>
+                        </button>
+                    </a>
+                </div>
+
+
+            </div>
+
+
+            <div class="filterBlock justify-start items-center gap-3 inline-flex"
+                 *ngIf="activeTab === 3">
+                <div class="justify-start items-center gap-3 inline-flex">
+                    <button type="button"
+                            cdkCopyToClipboard="{{ url }}"
+                            (click)="copyNotification('accounting')"
+                            [disabled]="isReadOnlyMode"
+                            [class.pointer-events-none]="isReadOnlyMode"
+                            [class.opacity-50]="isReadOnlyMode"
+                            class="px-2 py-2 bg-white rounded-md border border-neutral-300 text-gray-900 text-xs font-medium justify-center items-center gap-1 flex hover:bg-primary-100 hover:text-primary-400 hover:border-primary-100">
+                        <span _ngcontent-ng-c3164105690=""
+                              aria-hidden="true"
+                              ng-reflect-name="link"
+                              role="icon"
+                              class="h-5 w-5 i-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="100%"
+                                 height="100%"
+                                 viewBox="0 0 16 16"
+                                 fill="none"
+                                 fit=""
+                                 preserveAspectRatio="xMidYMid meet"
+                                 focusable="false">
+                                <path d="M6.64844 9.27052C7.73035 10.717 9.78002 11.0128 11.2265 9.93086C11.3517 9.83679 11.4704 9.73432 11.5806 9.62406L13.081 8.12379C14.336 6.82459 14.2997 4.75413 13.0005 3.49903C11.7331 2.27506 9.72362 2.27506 8.45555 3.49903"
+                                      stroke="currentColor"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                                <path d="M9.3506 6.73094C8.26873 5.28449 6.21904 4.98871 4.77259 6.07063C4.6474 6.16469 4.52871 6.26717 4.41843 6.37743L2.91815 7.87774C1.66305 9.17694 1.69937 11.2473 2.99858 12.5025C4.26601 13.7271 6.27547 13.7271 7.54353 12.5025"
+                                      stroke="currentColor"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                            </svg>
+                        </span>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+                <div class="justify-start items-center gap-3 inline-flex">
+                    <a [href]="accountingMail" target="_top" [class.pointer-events-none]="isReadOnlyMode">
+                        <button type="button"
+                                (click)="saveSurveyLinkForSurvey('accounting')"
+                                [disabled]="isReadOnlyMode"
+                                [class.pointer-events-none]="isReadOnlyMode"
+                                [class.opacity-50]="isReadOnlyMode"
+                                class="custom-button px-2 py-2 bg-white rounded-md border border-neutral-300 text-gray-900 text-xs font-medium justify-center items-center gap-1 flex hover:bg-primary-100 hover:text-primary-400 hover:border-primary-100">
+                            <span _ngcontent-ng-c959428216=""
+                                  aria-hidden="true"
+                                  ng-reflect-name="outlook"
+                                  role="icon"
+                                  class="h-5 w-5 i-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="100%"
+                                     height="100%"
+                                     viewBox="0 0 23 21"
+                                     fill="none"
+                                     fit=""
+                                     preserveAspectRatio="xMidYMid meet"
+                                     focusable="false">
+                                    <g clip-path="url(#clip0_2481_3798)">
+                                        <path d="M21.6963 5.07275H8.64648V16.1307H21.6963V5.07275Z"
+                                              fill="white"></path>
+                                        <path d="M8.42332 4.60986C7.92713 4.60986 7.52734 5.00776 7.52734 5.50301L7.53112 15.7576C7.50655 16.2406 7.77875 16.6508 8.32503 16.6508H21.2175C21.7005 16.6508 22.1097 16.3776 22.1031 15.9381L22.1097 5.50301C22.1097 5.00776 21.7099 4.60986 21.2137 4.60986H8.42332ZM8.24375 5.3499H21.3857L21.3895 15.9022H8.24753L8.24375 5.3499Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M21.4272 5.80688L15.127 10.8567V11.5391C15.1749 11.5496 15.2246 11.5488 15.2722 11.5369C15.3198 11.5249 15.3639 11.502 15.401 11.4701L21.4272 6.64238V5.80688Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M8.91658 5.80688L15.2168 10.8567V11.5391C15.1689 11.5496 15.1191 11.5488 15.0716 11.5369C15.024 11.5249 14.9799 11.502 14.9427 11.4701L8.91658 6.64238V5.80688Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M12.625 20.9497V0L0 2.0944V18.8543L12.625 20.9497Z"
+                                              fill="url(#paint0_linear_2481_3798)"></path>
+                                        <path d="M5.98924 6.7395C4.88215 6.7395 3.08203 7.66769 3.08203 10.5881C3.08203 13.4466 4.86175 14.3587 5.96044 14.3357C7.99551 14.293 8.78414 12.2326 8.78414 10.5014C8.78414 8.62719 8.00819 6.7395 5.98924 6.7395ZM5.87419 8.20021C6.76048 8.20021 7.29941 9.10008 7.29941 10.4742C7.29941 11.6895 6.84765 12.8442 5.88775 12.8442C4.67953 12.8442 4.39028 11.3802 4.40472 10.4959C4.40472 9.59725 4.79789 8.20021 5.87419 8.20021Z"
+                                              fill="white"></path>
+                                    </g>
+                                    <defs>
+                                        <linearGradient id="paint0_linear_2481_3798"
+                                                        x1="12.6248"
+                                                        y1="10.4749"
+                                                        x2="0.000352159"
+                                                        y2="10.4749"
+                                                        gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#006BC2"></stop>
+                                            <stop offset="1" stop-color="#0077C9"></stop>
+                                        </linearGradient>
+                                        <clipPath id="clip0_2481_3798">
+                                            <rect width="22.11" height="20.9497" fill="white"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </span>
+                            <span>Send Mail</span>
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+
+            <div class="filterBlock justify-start items-center gap-3 inline-flex"
+                 *ngIf="activeTab === 4">
+                <div class="justify-start items-center gap-3 inline-flex">
+                    <button type="button"
+                            cdkCopyToClipboard="{{ url }}"
+                            (click)="copyNotification('newlyDiscoveredAssets')"
+                            [disabled]="isReadOnlyMode"
+                            [class.pointer-events-none]="isReadOnlyMode"
+                            [class.opacity-50]="isReadOnlyMode"
+                            class="px-2 py-2 bg-white rounded-md border border-neutral-300 text-gray-900 text-xs font-medium justify-center items-center gap-1 flex hover:bg-primary-100 hover:text-primary-400 hover:border-primary-100">
+                        <span _ngcontent-ng-c3164105690=""
+                              aria-hidden="true"
+                              ng-reflect-name="link"
+                              role="icon"
+                              class="h-5 w-5 i-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="100%"
+                                 height="100%"
+                                 viewBox="0 0 16 16"
+                                 fill="none"
+                                 fit=""
+                                 preserveAspectRatio="xMidYMid meet"
+                                 focusable="false">
+                                <path d="M6.64844 9.27052C7.73035 10.717 9.78002 11.0128 11.2265 9.93086C11.3517 9.83679 11.4704 9.73432 11.5806 9.62406L13.081 8.12379C14.336 6.82459 14.2997 4.75413 13.0005 3.49903C11.7331 2.27506 9.72362 2.27506 8.45555 3.49903"
+                                      stroke="currentColor"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                                <path d="M9.3506 6.73094C8.26873 5.28449 6.21904 4.98871 4.77259 6.07063C4.6474 6.16469 4.52871 6.26717 4.41843 6.37743L2.91815 7.87774C1.66305 9.17694 1.69937 11.2473 2.99858 12.5025C4.26601 13.7271 6.27547 13.7271 7.54353 12.5025"
+                                      stroke="currentColor"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round"></path>
+                            </svg>
+                        </span>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+                <div class="justify-start items-center gap-3 inline-flex">
+                    <a [href]="newlyDiscoveredMail" target="_top" [class.pointer-events-none]="isReadOnlyMode">
+                        <button type="button"
+                                (click)="saveSurveyLinkForSurvey('newlyDiscoveredAssets')"
+                                [disabled]="isReadOnlyMode"
+                                [class.pointer-events-none]="isReadOnlyMode"
+                                [class.opacity-50]="isReadOnlyMode"
+                                class="custom-button px-2 py-2 bg-white rounded-md border border-neutral-300 text-gray-900 text-xs font-medium justify-center items-center gap-1 flex hover:bg-primary-100 hover:text-primary-400 hover:border-primary-100">
+                            <span _ngcontent-ng-c959428216=""
+                                  aria-hidden="true"
+                                  ng-reflect-name="outlook"
+                                  role="icon"
+                                  class="h-5 w-5 i-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="100%"
+                                     height="100%"
+                                     viewBox="0 0 23 21"
+                                     fill="none"
+                                     fit=""
+                                     preserveAspectRatio="xMidYMid meet"
+                                     focusable="false">
+                                    <g clip-path="url(#clip0_2481_3798)">
+                                        <path d="M21.6963 5.07275H8.64648V16.1307H21.6963V5.07275Z"
+                                              fill="white"></path>
+                                        <path d="M8.42332 4.60986C7.92713 4.60986 7.52734 5.00776 7.52734 5.50301L7.53112 15.7576C7.50655 16.2406 7.77875 16.6508 8.32503 16.6508H21.2175C21.7005 16.6508 22.1097 16.3776 22.1031 15.9381L22.1097 5.50301C22.1097 5.00776 21.7099 4.60986 21.2137 4.60986H8.42332ZM8.24375 5.3499H21.3857L21.3895 15.9022H8.24753L8.24375 5.3499Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M21.4272 5.80688L15.127 10.8567V11.5391C15.1749 11.5496 15.2246 11.5488 15.2722 11.5369C15.3198 11.5249 15.3639 11.502 15.401 11.4701L21.4272 6.64238V5.80688Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M8.91658 5.80688L15.2168 10.8567V11.5391C15.1689 11.5496 15.1191 11.5488 15.0716 11.5369C15.024 11.5249 14.9799 11.502 14.9427 11.4701L8.91658 6.64238V5.80688Z"
+                                              fill="#0071C5"></path>
+                                        <path d="M12.625 20.9497V0L0 2.0944V18.8543L12.625 20.9497Z"
+                                              fill="url(#paint0_linear_2481_3798)"></path>
+                                        <path d="M5.98924 6.7395C4.88215 6.7395 3.08203 7.66769 3.08203 10.5881C3.08203 13.4466 4.86175 14.3587 5.96044 14.3357C7.99551 14.293 8.78414 12.2326 8.78414 10.5014C8.78414 8.62719 8.00819 6.7395 5.98924 6.7395ZM5.87419 8.20021C6.76048 8.20021 7.29941 9.10008 7.29941 10.4742C7.29941 11.6895 6.84765 12.8442 5.88775 12.8442C4.67953 12.8442 4.39028 11.3802 4.40472 10.4959C4.40472 9.59725 4.79789 8.20021 5.87419 8.20021Z"
+                                              fill="white"></path>
+                                    </g>
+                                    <defs>
+                                        <linearGradient id="paint0_linear_2481_3798"
+                                                        x1="12.6248"
+                                                        y1="10.4749"
+                                                        x2="0.000352159"
+                                                        y2="10.4749"
+                                                        gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#006BC2"></stop>
+                                            <stop offset="1" stop-color="#0077C9"></stop>
+                                        </linearGradient>
+                                        <clipPath id="clip0_2481_3798">
+                                            <rect width="22.11" height="20.9497" fill="white"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </span>
+                            <span>Send Mail</span>
+                        </button>
+                    </a>
+                </div>
+
+
+
+
+            </div>
+
+        </div>
+    </div>
+</ng-container>
+
+<div class="border rounded-2xl overflow-hidden">
+    <ng-container #surveyComponentRef> </ng-container>
+</div>

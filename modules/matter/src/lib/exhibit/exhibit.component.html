@@ -1,0 +1,1078 @@
+﻿<style type="text/css">
+    table, th, td {
+        border: 1px solid black;
+        font-size: 12px;
+    }
+
+    .m-top-10 {
+        margin-top: 10px
+    }
+
+    .font-weight-bold {
+        font-weight: bold;
+    }
+
+    header:after {
+        content: 'Header Text';
+        display: block;
+        text-align: center;
+    }
+
+    .printScreen {
+        visibility: hidden;
+    }
+
+    .notPrintScreen {
+        visibility: visible;
+    }
+
+    p {
+        margin-top: 0 !important;
+    }
+
+    .page-break {
+        break-before: page !important;
+    }
+
+
+    td input {
+        background-color: transparent !important;
+        line-height: 30px !important;
+    }
+
+    .amountPrint {
+        width: 80px !important;
+    }
+
+
+        .amountPrint input {
+            width: 80px !important;
+        }
+
+        .amountPrint div {
+            width: 80px !important;
+        }
+
+    tbody tr.td:nth-child(4) {
+        width: 80px !important;
+    }
+
+    tr.sharevalue {
+        display: table-row;
+    }
+
+    @media print {
+
+        tr.sharevalue {
+            display: none;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            font-size: 12px;
+        }
+
+        @page {
+            margin: 4mm !important;
+        }
+
+        .printScreen {
+            visibility: visible;
+        }
+
+
+        .btnBlue {
+            background-color: #0828e5;
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            transition-duration: 0.4s;
+            box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        }
+
+        th, td {
+            padding: 4px !important;
+        }
+
+        /* .discriptionPrint{
+            width: 340px !important;
+        } */
+
+        /* .amountPrint{
+            width: 40px !important;
+        } */
+
+        #printHeader {
+            page-break-before: always !important;
+        }
+
+        #legalForm {
+            padding: 10px !important;
+        }
+    }
+</style>
+
+<h2 mat-dialog-title
+    style="height: 58px; padding: 10px 45px;text-align: center">
+    <button class="printpdf"
+            [useExistingCss]="true"
+            style="float: right"
+            printSectionId="legalForm"
+            ngxPrint>
+        <span _ngcontent-ng-c3680683709=""
+              _ngcontent-ng-c2261409340=""
+              aria-hidden="true"
+              ng-reflect-name="print"
+              ng-reflect-width="w-5"
+              ng-reflect-height="h-5"
+              role="icon"
+              class="h-5 w-5 i-icon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="23"
+                 height="23"
+                 viewBox="0 0 16 16"
+                 fill="none">
+                <path fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M5.64365 3.61318C5.64365 3.23416 5.95122 2.92637 6.33047 2.92637H9.67361C10.052 2.92637 10.3597 3.23393 10.3597 3.61318V3.94946H5.64365V3.61318ZM4.82904 5.34946C4.86633 5.35561 4.90462 5.3588 4.94365 5.3588C4.98269 5.3588 5.02097 5.35561 5.05827 5.34946H10.9451C10.9824 5.35561 11.0207 5.3588 11.0597 5.3588C11.0988 5.3588 11.1371 5.35561 11.1744 5.34946H11.7869C12.6231 5.34946 13.3008 6.03054 13.3008 6.86332V9.53966C13.3008 10.377 12.6243 11.0535 11.7869 11.0535H11.7587V10.6133C12.1183 10.558 12.3937 10.2472 12.3937 9.87212C12.3937 9.45791 12.0579 9.12212 11.6437 9.12212H4.35869C3.94448 9.12212 3.60869 9.45791 3.60869 9.87212C3.60869 10.2469 3.88355 10.5574 4.24268 10.6132V11.0535H4.22111C3.38102 11.0535 2.70078 10.3744 2.70078 9.53966V6.86332C2.70078 6.0332 3.38224 5.34946 4.22111 5.34946H4.82904ZM4.24365 3.94946V3.61318C4.24365 2.46139 5.1776 1.52637 6.33047 1.52637H9.67361C10.8261 1.52637 11.7597 2.46162 11.7597 3.61318V3.94946H11.7869C13.3987 3.94946 14.7008 5.25973 14.7008 6.86332V9.53966C14.7008 11.1503 13.3975 12.4535 11.7869 12.4535H11.7577C11.7219 13.5744 10.8022 14.4725 9.67262 14.4725H6.32948C5.19951 14.4725 4.27954 13.5747 4.24376 12.4535H4.22111C2.6132 12.4535 1.30078 11.1529 1.30078 9.53966V6.86332C1.30078 5.25707 2.61197 3.94946 4.22111 3.94946H4.24365ZM10.3587 10.6221H5.64268V12.3857C5.64268 12.7651 5.95004 13.0725 6.32948 13.0725H9.67262C10.0512 13.0725 10.3587 12.7653 10.3587 12.3857V10.6221ZM9.61162 7.03374C9.61162 6.61953 9.94741 6.28374 10.3616 6.28374H11.775C12.1892 6.28374 12.525 6.61953 12.525 7.03374C12.525 7.44795 12.1892 7.78374 11.775 7.78374H10.3616C9.94741 7.78374 9.61162 7.44795 9.61162 7.03374Z"
+                      fill="currentColor" />
+            </svg>
+        </span>
+    </button>
+</h2>
+
+<div id="legalForm" style="overflow: hidden; width: 100%; text-align:center;">
+
+    <div class="m-top-10 description" style="display:flex;align-items:flex-start;justify-content:space-between;text-align:center;">
+
+        <table style="width:100% !important">
+
+            <thead>
+                <tr>
+                    <th colspan="6">
+                        <div>
+                            <span class="font-weight-bold" style="font-size: 12px;text-align:center;display:block">EXHIBIT "A"</span>
+                            <div class="estate" style="display:flex;align-items:flex-start;justify-content:space-between;">
+                                <p class="font-weight-bold">Estate of {{matterName}}</p>
+                                <p></p>
+                                <p class="font-weight-bold">Case Number #{{caseNo}}</p>
+                            </div>
+                            <div class="m-top-10 county" style="display:flex;align-items:flex-start;justify-content:space-between;">
+                                <p class="font-weight-bold">{{courtName}}</p>
+                            </div>
+                            <div class="m-top-10 partial" *ngIf="exhibitModel.accountTypeData.type!='' && exhibitModel.accountTypeData.type != null" style="display: block; align-items: flex-start; justify-content: space-between;">
+                                <p class="font-weight-bold">{{exhibitModel.accountTypeData.type |uppercase}} ACCOUNT {{exhibitModel.accountTypeData.startDate | date:"MMMM dd, yyyy" | uppercase}} THROUGH {{exhibitModel.accountTypeData.endDate | date:"MMMM dd, yyyy" | uppercase}}</p>
+                            </div>
+
+                            <div class="m-top-10 partial" *ngIf="exhibitModel.accountTypeData.type=='' || exhibitModel.accountTypeData.type == null" style="display: block; align-items: flex-start; justify-content: space-between;">
+                            </div>
+                        </div>
+                    </th>
+
+                </tr>
+                <tr>
+                    <th class="font-weight-bold">Date</th>
+                    <th class="font-weight-bold">CATEGORY</th>
+                    <th class="font-weight-bold">DESCRIPTION</th>
+                    <th class="font-weight-bold">AMOUNT</th>
+                    <th class="font-weight-bold">SUBTOTAL</th>
+                    <th class="font-weight-bold">TOTAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="font-weight-bold" colspan="6" style="float: left; border: 0px solid black; ">
+                        Receipts
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td class="font-weight-bold" style="font-size:10px" contenteditable='true'>
+                        Beginning Balance from subsequent account
+                    </td>
+                    <td></td>
+                    <td></td>
+
+                    <td (blur)="validateNoRoundOffForEDuplicate($event,exhibitModel.beginingAmount)" contenteditable='true' class="amountPrint" style="width: 80px;">
+                        <div *ngIf="exhibitModel.beginingAmount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                            <span style="position: absolute; left: 2px;">$</span>
+                            <input [(ngModel)]="exhibitModel.beginingAmount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,exhibitModel.beginingAmount)" type="text" style="padding-left: 12px;">
+                        </div>
+                        <div *ngIf="!exhibitModel.beginingAmount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                            <input [(ngModel)]="exhibitModel.beginingAmount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,exhibitModel.beginingAmount)" type="text" style="padding-left: 12px;">
+                        </div>
+
+                    </td>
+                    <td>
+                    </td>
+                </tr>
+
+                <ng-container *ngFor="let receiptList of exhibitModel.receiptModel.personalPropertyNotSold">
+                    <tr>
+                        <td contenteditable='true' *ngIf="receiptList.date!=null">{{receiptList.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true' *ngIf="receiptList.date==null"></td>
+                        <td contenteditable='true'>Personal Property not sold</td>
+                        <td contenteditable='true'>{{receiptList.category}}</td>
+                        <td (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td contenteditable='true'>
+
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="receiptList.subTotal !=null && receiptList.subTotal != undefined && toNumber(receiptList.subTotal) > 0">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                {{receiptList.subTotal}}
+                            </span>
+                        </td>
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="receiptList.total !=null && receiptList.total != undefined && toNumber(receiptList.total) > 0">
+                                $
+                                {{receiptList.total}}
+                            </span>
+                        </td>
+                    </tr>
+
+                </ng-container>
+
+                <tr *ngIf="exhibitModel.receiptModel.personalPropertyNotSold.length!=0">
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        Total Personal property not sold
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td contenteditable='true'>
+                        <span *ngIf="totalPersonalPropertyNotSold!=''">
+                            <b>
+                                $
+                                {{totalPersonalPropertyNotSold}}
+                            </b>
+                        </span>
+                        <span *ngIf="totalPersonalPropertyNotSold==''">
+                            <b>
+                                $ 0.00
+                            </b>
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+
+                <tr style="height:20px"><td></td></tr>
+
+                <ng-container *ngFor="let receiptList of exhibitModel.receiptModel.proceedFromSalePersonalProperty">
+                    <tr>
+                        <td contenteditable='true' *ngIf="receiptList.date!=null">{{receiptList.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true' *ngIf="receiptList.date==null"></td>
+                        <td contenteditable='true'>Proceeds from Personal Property sold</td>
+                        <td contenteditable='true'>{{receiptList.category}}</td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td contenteditable='true'>
+                            <span *ngIf="receiptList.subTotal !=null && receiptList.subTotal != undefined && toNumber(receiptList.subTotal) > 0" style="position: relative;display: flex;align-items: center;justify-content: center;" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)">
+                                $
+                                {{receiptList.subTotal}}
+                            </span>
+                        </td>
+                        <td contenteditable='true'>
+                            <span *ngIf="receiptList.subTotal !=null && receiptList.subTotal != undefined && toNumber(receiptList.subTotal) > 0" style="position: relative;display: flex;align-items: center;justify-content: center;" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)">
+                                $
+                                {{receiptList.total}}
+                            </span>
+                        </td>
+                    </tr>
+
+                </ng-container>
+
+                <tr *ngIf="exhibitModel.receiptModel.proceedFromSalePersonalProperty.length!=0">
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        Total Personal property sold
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td contenteditable='true'>
+                        <span *ngIf="totalReceiptForPersonalProperty!=''" style="position: relative;display: flex;">
+                            <b>
+                                $
+                                {{totalReceiptForPersonalProperty}}
+                            </b>
+                        </span>
+                        <span *ngIf="totalReceiptForPersonalProperty==''" style="position: relative;display: flex;">
+                            <b>
+                                $ 0.00
+                            </b>
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+
+                <tr style="height:20px"><td></td></tr>
+
+                <ng-container *ngFor="let receiptList of exhibitModel.receiptModel.realPropertyNotSold">
+                    <tr>
+                        <td contenteditable='true' *ngIf="receiptList.date!=null">{{receiptList.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true' *ngIf="receiptList.date==null"></td>
+                        <td contenteditable='true'>Real Property not sold</td>
+                        <td contenteditable='true'>{{receiptList.category}}</td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td contenteditable='true' (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)">
+                            <span *ngIf="receiptList.subTotal !=null && receiptList.subTotal != undefined && toNumber(receiptList.subTotal) > 0">
+                                $
+                                {{receiptList.subTotal}}
+                            </span>
+                        </td>
+                        <td contenteditable='true' (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)">
+                            <span *ngIf="receiptList.total !=null && receiptList.total != undefined && toNumber(receiptList.total) > 0">
+                                $
+                                {{receiptList.total}}
+                            </span>
+                        </td>
+                    </tr>
+
+                </ng-container>
+
+                <tr *ngIf="exhibitModel.receiptModel.realPropertyNotSold.length!=0">
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        Total Real property not  sold
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td contenteditable='true'>
+                        <span *ngIf="totalRealPropertyNotSold !=''">
+                            <b>
+                                $
+                                {{totalRealPropertyNotSold}}
+                            </b>
+                        </span>
+                        <span *ngIf="totalRealPropertyNotSold ==''">
+                            <b>
+                                $ 0.00
+                            </b>
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+
+                <tr style="height:20px"><td></td></tr>
+
+                <ng-container *ngFor="let receiptList of exhibitModel.receiptModel.proceedFromSaleRealProperty">
+                    <tr>
+                        <td contenteditable='true' *ngIf="receiptList.date!=null">{{receiptList.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true' *ngIf="receiptList.date==null"></td>
+                        <td contenteditable='true'>Proceeds from Real Property sold</td>
+                        <td contenteditable='true'>{{receiptList.category}}</td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" *ngIf="receiptList.subTotal !=null && receiptList.subTotal != undefined && toNumber(receiptList.subTotal) > 0">
+                                $
+                                {{receiptList.subTotal}}
+                            </span>
+                        </td>
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" *ngIf="receiptList.total !=null && receiptList.total != undefined && toNumber(receiptList.total) > 0">
+                                $
+                                {{receiptList.total}}
+                            </span>
+                        </td>
+                    </tr>
+
+                </ng-container>
+
+                <tr *ngIf="exhibitModel.receiptModel.proceedFromSaleRealProperty.length!=0">
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        Total Proceeds from sale of real property
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td contenteditable='true'>
+                        <span *ngIf="totalRealPropertySold!=''">
+                            <b>
+                                $
+                                {{totalRealPropertySold}}
+                            </b>
+                        </span>
+                        <span *ngIf="totalRealPropertySold==''">
+                            <b>
+                                $ 0.00
+                            </b>
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+
+
+
+                <tr style="height:20px"><td></td></tr>
+                <ng-container *ngFor="let receiptList of exhibitModel.receiptModel.newlyDiscoveredIncome">
+                    <tr>
+                        <td contenteditable='true' *ngIf="receiptList.date!=null">{{receiptList.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true' *ngIf="receiptList.date==null"></td>
+                        <td contenteditable='true'>Income</td>
+                        <td contenteditable='true'>{{receiptList.category}}</td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="receiptList.subTotal !=null && receiptList.subTotal != undefined && toNumber(receiptList.subTotal) > 0">
+                                $
+                                {{receiptList.subTotal}}
+                            </span>
+                        </td>
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="receiptList.total !=null && receiptList.total != undefined && toNumber(receiptList.total) > 0">
+                                $
+                                {{receiptList.total}}
+                            </span>
+                        </td>
+                    </tr>
+
+                </ng-container>
+
+                <tr *ngIf="exhibitModel.receiptModel.newlyDiscoveredIncome.length!=0">
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        Total Income
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td contenteditable='true'>
+                        <span *ngIf="totalNewlyDiscoveredIncome!=''">
+                            <b>
+                                $
+                                {{totalNewlyDiscoveredIncome}}
+                            </b>
+                        </span>
+                        <span *ngIf="totalNewlyDiscoveredIncome==''">
+                            <b>
+                                $ 0.00
+                            </b>
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+
+                <tr style="height:20px"><td></td></tr>
+                <ng-container *ngFor="let receiptList of exhibitModel.receiptModel.otherReceipts">
+                    <tr>
+                        <td contenteditable='true' *ngIf="receiptList.date!=null">{{receiptList.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true' *ngIf="receiptList.date==null"></td>
+                        <td contenteditable='true'>Other Receipts</td>
+                        <td contenteditable='true'>{{receiptList.category}}</td>
+
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="receiptList.subTotal !=null && receiptList.subTotal != undefined && toNumber(receiptList.subTotal) > 0">
+                                $
+                                {{receiptList.subTotal}}
+                            </span>
+                        </td>
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="receiptList.total !=null && receiptList.total != undefined && toNumber(receiptList.total) > 0">
+                                $
+                                {{receiptList.total}}
+                            </span>
+                        </td>
+                    </tr>
+
+                </ng-container>
+
+                <tr *ngIf="exhibitModel.receiptModel.otherReceipts.length!=0">
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        Total Other Receipts
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td contenteditable='true'>
+                        <span *ngIf="totalOtherReceipt!=''">
+                            <b>
+                                $
+                                {{totalOtherReceipt}}
+                            </b>
+                        </span>
+                        <span *ngIf="totalOtherReceipt==''">
+                            <b>
+                                $ 0.00
+                            </b>
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+
+                <tr style="height:20px"><td></td></tr>
+
+
+                <tr>
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        TOTAL RECEIPTS
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td contenteditable='true'>
+                        <span *ngIf="totalReceipt!=''">
+                            <b>
+                                $
+                                {{totalReceipt}}
+                            </b>
+
+                        </span>
+                        <span *ngIf="totalReceipt==''">
+                            <b>
+                                $ 0.00
+                            </b>
+
+                        </span>
+                    </td>
+                </tr>
+
+                <tr style="height:20px"><td colspan="7"></td></tr>
+                <tr style="height:20px"><td colspan="7"></td></tr>
+
+                <tr style="text-align:left">
+                    <td colspan="6" class="font-weight-bold">
+                        DISBURSEMENTS
+                    </td>
+                </tr>
+                <ng-container *ngFor="let fiduciaryFee of exhibitModel.receiptModel.fiduciaryFees">
+                    <tr>
+                        <td>{{fiduciaryFee.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true'>Fiduciary Fees</td>
+                        <td contenteditable='true'>
+                            <div style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="fiduciaryFee.description" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="fiduciaryFee.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="fiduciaryFee.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,fiduciaryFee.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!fiduciaryFee.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="fiduciaryFee.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,fiduciaryFee.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                </ng-container>
+
+                <tr>
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        Total Fiduciary fees this accounting period
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td contenteditable='true'>
+                        <span *ngIf="totalFiduciaryFees!=''">
+                            <b>
+                                $
+                                {{totalFiduciaryFees}}
+                            </b>
+                        </span>
+                        <span *ngIf="totalFiduciaryFees==''">
+                            <b>
+                                $ 0.00
+                            </b>
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+
+                <tr style="height:20px"><td colspan="7"></td></tr>
+                <ng-container *ngFor="let attorneyFees of exhibitModel.receiptModel.attorneyFees">
+                    <tr>
+                        <td>{{attorneyFees.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true'>{{attorneyFees.category}}</td>
+                        <td contenteditable='true'>{{attorneyFees.description}}</td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="attorneyFees.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="attorneyFees.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,attorneyFees.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!attorneyFees.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="attorneyFees.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,attorneyFees.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                </ng-container>
+
+                <tr>
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        Total Attorney fees this accounting period
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td contenteditable='true'>
+                        <span *ngIf="totalAttorneyFees!=''">
+                            <b>$ {{totalAttorneyFees}}</b>
+                        </span>
+                        <span *ngIf="totalAttorneyFees==''">
+                            <b>$ 0.00</b>
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td colspan="6"><span style="visibility:hidden">hidden text</span></td>
+                </tr>
+                <ng-container *ngFor="let administativeExpenses of exhibitModel.receiptModel.administativeExpenses">
+                    <tr>
+                        <td>{{administativeExpenses.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true'>{{administativeExpenses.category}}</td>
+                        <td contenteditable='true'>{{administativeExpenses.description}}</td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="administativeExpenses.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="administativeExpenses.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,administativeExpenses.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!administativeExpenses.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="administativeExpenses.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,administativeExpenses.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                </ng-container>
+
+                <tr>
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        Total Other administration costs and expenses
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td contenteditable='true'>
+                        <span *ngIf="totalAdministatorFees!=''">
+                            <b>
+                                $
+                                {{totalAdministatorFees}}
+                            </b>
+                        </span>
+                        <span *ngIf="totalAdministatorFees==''">
+                            <b>
+                                $ 0.00
+                            </b>
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td colspan="6"><span style="visibility:hidden">hidden text</span></td>
+                </tr>
+
+                <ng-container *ngFor="let receiptList of exhibitModel.receiptModel.debtClaimsAgainstEstate">
+                    <tr>
+                        <td>{{receiptList.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true'>Debt and Claims Against Estate</td>
+                        <td contenteditable='true'>{{receiptList.description}}</td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!receiptList.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,receiptList.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="receiptList.total !=null && receiptList.total != undefined && toNumber(receiptList.total) > 0">
+                                ${{receiptList.total}}
+                            </span>
+                        </td>
+                        <td contenteditable='true' (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)"></td>
+                    </tr>
+                </ng-container>
+                <tr>
+                    <td></td>
+                    <td contenteditable='true'><span class="font-weight-bold">Total Debts and claims against estate  </span></td>
+                    <td></td>
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        <span *ngIf="totalDebtClaimsAgainstEstate!=''">
+                            $
+                            {{totalDebtClaimsAgainstEstate}}
+                        </span>
+                        <span *ngIf="totalDebtClaimsAgainstEstate==''">
+                            $ 0.00
+                        </span>
+                    </td>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="6"><span style="visibility:hidden">hidden text</span></td>
+                </tr>
+
+                <ng-container *ngFor="let ohioFederalEstateTax of exhibitModel.receiptModel.ohioFederalEstateTaxes">
+                    <tr>
+                        <td>{{ohioFederalEstateTax.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true'>{{ohioFederalEstateTax.category}}</td>
+                        <td contenteditable='true'>{{ohioFederalEstateTax.description}}</td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="ohioFederalEstateTax.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="ohioFederalEstateTax.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,ohioFederalEstateTax.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!ohioFederalEstateTax.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="ohioFederalEstateTax.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,ohioFederalEstateTax.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="ohioFederalEstateTax.subTotal !=null && ohioFederalEstateTax.subTotal != undefined && toNumber(ohioFederalEstateTax.subTotal) > 0">
+                                ${{ohioFederalEstateTax.subTotal}}
+                            </span>
+                        </td>
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="ohioFederalEstateTax.total !=null && ohioFederalEstateTax.total != undefined && toNumber(ohioFederalEstateTax.total) > 0">
+                                ${{ohioFederalEstateTax.total}}
+                            </span>
+                        </td>
+                    </tr>
+                </ng-container>
+                <tr>
+                    <td></td>
+                    <td contenteditable='true'><span class="font-weight-bold">Total Ohio and federal estate taxes</span></td>
+                    <td></td>
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        <span *ngIf="totalOhioFederalEstateTaxes!=''">
+                            $ {{totalOhioFederalEstateTaxes}}
+                        </span>
+                        <span *ngIf="totalOhioFederalEstateTaxes==''">
+                            $ 0.00
+                        </span>
+                    </td>
+                    <td colspan="2"></td>
+                </tr>
+
+
+
+                <tr>
+                    <td colspan="6"><span style="visibility:hidden">hidden text</span></td>
+                </tr>
+
+
+                <ng-container *ngFor="let personalPropertyDistributedInKind of exhibitModel.receiptModel.personalPropertyDistributedInKind">
+                    <tr>
+                        <td>{{personalPropertyDistributedInKind.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true'>{{personalPropertyDistributedInKind.category}}</td>
+                        <td contenteditable='true' (blur)="validateNoRoundOffForE($event)"></td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="personalPropertyDistributedInKind.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="personalPropertyDistributedInKind.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,personalPropertyDistributedInKind.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!personalPropertyDistributedInKind.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="personalPropertyDistributedInKind.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,personalPropertyDistributedInKind.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="personalPropertyDistributedInKind.total !=null && personalPropertyDistributedInKind.total != undefined && toNumber(personalPropertyDistributedInKind.total) > 0">
+                                ${{personalPropertyDistributedInKind.total}}
+                            </span>
+                        </td>
+                    </tr>
+                </ng-container>
+                <tr>
+                    <td></td>
+                    <td contenteditable='true'><span class="font-weight-bold">Total Personal property distributed in kind</span></td>
+                    <td></td>
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        <span *ngIf="totalPersonalPropertyDistributedInKind!=''">
+                            $
+                            {{totalPersonalPropertyDistributedInKind}}
+                        </span>
+                        <span *ngIf="totalPersonalPropertyDistributedInKind==''">
+                            $ 0.00
+                        </span>
+                    </td>
+                    <td colspan="2"></td>
+                </tr>
+
+
+
+                <tr>
+                    <td colspan="6"><span style="visibility:hidden">hidden text</span></td>
+                </tr>
+
+
+                <ng-container *ngFor="let realPropertyTransfer of exhibitModel.receiptModel.realPropertyTransferred">
+                    <tr>
+                        <td>{{realPropertyTransfer.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true'>{{realPropertyTransfer.category}}</td>
+                        <td contenteditable='true' (blur)="validateNoRoundOffForE($event)"></td>
+                        <td contenteditable='true' class="amountPrint" style="width: 80px;">
+                            <div *ngIf="realPropertyTransfer.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <span style="position: absolute; left: 2px;">$</span>
+                                <input [(ngModel)]="realPropertyTransfer.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,realPropertyTransfer.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div *ngIf="!realPropertyTransfer.amount" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                                <input [(ngModel)]="realPropertyTransfer.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForEDuplicate($event,realPropertyTransfer.amount)" type="text" style="padding-left: 12px;">
+                            </div>
+
+                        </td>
+                        <td contenteditable='true'>
+                            <span (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" *ngIf="realPropertyTransfer.total !=null && realPropertyTransfer.total != undefined && toNumber(realPropertyTransfer.total) > 0">
+                                ${{realPropertyTransfer.total}}
+                            </span>
+                        </td>
+
+                        <td contenteditable='true' (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)"></td>
+                    </tr>
+                </ng-container>
+                <tr>
+                    <td></td>
+                    <td contenteditable='true'><span class="font-weight-bold">Total Real Property transferred</span></td>
+                    <td></td>
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        <span *ngIf="totalRealPropertyTransferred!=''">
+                            $
+                            {{totalRealPropertyTransferred}}
+                        </span>
+                        <span *ngIf="totalRealPropertyTransferred==''">
+                            $ 0.00
+                        </span>
+                    </td>
+                    <td colspan="2"></td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td contenteditable='true'></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        <span *ngIf="totalDisbursementWithoutLastTwo!=''">
+                            $
+                            {{totalDisbursementWithoutLastTwo}}
+                        </span>
+                    </td>
+                </tr>
+
+                <tr class="sharevalue">
+                    <td></td>
+                    <td></td>
+                    <td><span>Balance remaining for beneficiaries</span></td>
+                    <td class="font-weight-bold" contenteditable='true'>
+                        <div *ngIf="totalRemainingBalance" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                            <span style="position: absolute; left: 2px;">$</span>
+                            <input [(ngModel)]="totalRemainingBalance" (keypress)="validateNo($event)" (blur)="calculateValueForShare();validateNoRoundOffForEForShare($event)" type="text" style="padding-left: 12px;">
+                        </div>
+                        <div *ngIf="!totalRemainingBalance" style="position: relative;display: flex;align-items: center;justify-content: center;">
+                            <input [(ngModel)]="totalRemainingBalance" (keypress)="validateNo($event)" (blur)="calculateValueForShare();validateNoRoundOffForEForShare($event)" type="text" style="padding-left: 12px;">
+                        </div>
+
+                    </td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td colspan="6"><span style="visibility:hidden">hidden text</span></td>
+                </tr>
+                <ng-container *ngFor="let otherDistributionToBeneficiary of exhibitModel.receiptModel.otherDistributionToBeneficiary">
+                    <tr>
+                        <td>{{otherDistributionToBeneficiary.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true'>Other Distribution to Beneficiary</td>
+                        <td contenteditable='true'>{{otherDistributionToBeneficiary.category}}</td>
+                        <td class="amountPrint" style="position:relative" contenteditable="true" (blur)="validateNoRoundOffForE($event)">
+                            <div *ngIf="otherDistributionToBeneficiary.amount !=null && otherDistributionToBeneficiary.amount != undefined && toNumber(otherDistributionToBeneficiary.amount) > 0" style=" position: relative;">
+                                <span style="position: absolute; left: 5px;margin-top:6px">$</span>
+                                <input [(ngModel)]="otherDistributionToBeneficiary.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" type="text" style="padding-left: 12px;">
+                            </div>
+                            <div style="margin-left: -17px;" *ngIf="otherDistributionToBeneficiary.amount ==null || otherDistributionToBeneficiary.amount == '' || otherDistributionToBeneficiary.amount == '0.00' || otherDistributionToBeneficiary.amount == '0'">
+                                <span>$ 0.00</span>
+                            </div>
+                        </td>
+                        <td contenteditable='true'></td>
+                        <td contenteditable='true'></td>
+                    </tr>
+                </ng-container>
+                <tr>
+                    <td></td>
+                    <td><span class="font-weight-bold">Total Other Distribution to Beneficiary</span></td>
+                    <td></td>
+                    <td></td>
+                    <td class="font-weight-bold">
+                        <span *ngIf="totalOtherDistributionToBeneficiary !=null && totalOtherDistributionToBeneficiary != undefined && toNumber(totalOtherDistributionToBeneficiary) > 0">
+                            $
+                            {{totalOtherDistributionToBeneficiary}}
+                        </span>
+                        <span *ngIf="totalOtherDistributionToBeneficiary =='' || totalOtherDistributionToBeneficiary =='0.00' || totalOtherDistributionToBeneficiary =='0'">
+                            $ 0.00
+                        </span>
+
+                    </td>
+                    <td colspan="2"></td>
+                </tr>
+
+
+                <tr>
+                    <td colspan="6"><span style="visibility:hidden">hidden text</span></td>
+                </tr>
+                <ng-container *ngFor="let receiptList of exhibitModel.receiptModel.otherDistribursements">
+                    <tr>
+                        <td>{{receiptList.date | date:"MM/dd/yyyy"}}</td>
+                        <td contenteditable='true'>{{receiptList.category}}</td>
+                        <td contenteditable='true'></td>
+                        <td class="amountPrint" contenteditable='true' style="width: 80px;" (blur)="validateNoRoundOffForE($event)">
+                            <div *ngIf="receiptList.amount !=null && receiptList.amount != undefined && toNumber(receiptList.amount) > 0" style="position: relative;">
+                                <span style="position: absolute; left: 5px;margin-top:6px">$</span>
+                                <input [(ngModel)]="receiptList.amount" (keypress)="validateNo($event)" (blur)="validateNoRoundOffForE($event)" type="text" style="padding-left: 12px;">
+                            </div>
+                        </td>
+                        <td contenteditable='true' (blur)="validateNoRoundOffForE($event)"></td>
+                        <td contenteditable='true' (blur)="validateNoRoundOffForE($event)">
+                            <span *ngIf="receiptList.total !=null && receiptList.total != undefined && toNumber(receiptList.total) > 0">
+                                ${{receiptList.total}}
+                            </span>
+                        </td>
+                    </tr>
+                </ng-container>
+                <tr>
+                    <td></td>
+                    <td><span class="font-weight-bold">Total Other Disbursements</span></td>
+                    <td></td>
+                    <td></td>
+                    <td class="font-weight-bold">
+                        <span *ngIf="totalOtherDistribution !=null && totalOtherDistribution != undefined && toNumber(totalOtherDistribution) > 0">
+                            $
+                            {{totalOtherDistribution}}
+                        </span>
+                        <span *ngIf="totalOtherDistribution ==''">
+                            $ 0.00
+                        </span>
+
+                    </td>
+                    <td colspan="2"></td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td><span class="font-weight-bold">TOTAL DISBURSEMENTS</span></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="font-weight-bold">
+                        <span *ngIf="totalDisbursement!=''">
+                            $
+                            {{totalDisbursement}}
+                        </span>
+                        <span *ngIf="totalDisbursement==''">
+                            $ 0.00
+                        </span>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+    </div>
+
+    <div class="m-top-10 description" style="display:flex;align-items:flex-start;justify-content:space-between;text-align:center;">
+        <table style="width:100% !important">
+            <tbody>
+                <tr>
+                    <td colspan="2"><span class="font-weight-bold">BALANCE REMAINING IN FIDUCIARY'S HANDS</span></td>
+                    <td colspan="4">
+                        <span *ngIf="totalRemainingBalanceForBottom !=''" class="font-weight-bold">
+                            $
+                            {{totalRemainingBalanceForBottom}}
+                        </span>
+                        <span *ngIf="totalRemainingBalanceForBottom ==''" class="font-weight-bold">
+                            $ 0.00
+                        </span>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>

@@ -1,0 +1,1407 @@
+<ng-container *ngIf="!data.mode || data.mode == 'edit' || data.mode == 'add' || data.mode === 'complete'">
+    <div class="transfer-personal-asset">
+        <div class="header">
+            <h1>Transfer Personal Asset</h1>
+            <button (click)="onCancel()">
+                <svg width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 6L18 18"
+                          stroke="#68717C"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                    <path d="M18 6L6 18"
+                          stroke="#68717C"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+        <div class="container" *ngIf="!data.mode || data.mode == 'edit' || data.mode == 'add' || data.mode === 'complete'">
+            <div class="wrapper">
+                <!-- Vehicles Section -->
+                <div class="flex justify-between items-end" style="margin-bottom: -12px;">
+                    <span class="distribution-title">The fiduciary asks the Court to authorize distribution in kind</span>
+                    <div class="distribution-warning">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8.50432 10.4623C8.50432 10.7383 8.28032 10.9623 8.00432 10.9623C7.72832 10.9623 7.50432 10.7383 7.50432 10.4623V7.59633C7.50432 7.32033 7.72832 7.09633 8.00432 7.09633C8.28032 7.09633 8.50432 7.32033 8.50432 7.59633V10.4623ZM7.50033 5.52766C7.50033 5.25166 7.72433 5.02766 8.00033 5.02766C8.27633 5.02766 8.50033 5.25166 8.50033 5.52766C8.50033 5.80366 8.27633 6.04899 8.00033 6.04899C7.72433 6.04899 7.50033 5.84566 7.50033 5.56966V5.52766ZM8.00033 1.66699C4.50833 1.66699 1.66699 4.50766 1.66699 8.00033C1.66699 11.4923 4.50833 14.3337 8.00033 14.3337C11.4923 14.3337 14.3337 11.4923 14.3337 8.00033C14.3337 4.50766 11.4923 1.66699 8.00033 1.66699Z" fill="#FFAD0A"/>
+                        </svg>
+                        <span class="warn-text">You may skip this section if you are transferring through Will</span>
+                    </div>
+                </div>
+                <form [formGroup]="distributionInKindForm">
+                    <div class="asset-wrap">
+                        <div>
+                            <p class="choose-option-text">Choose one of the following:</p>
+                            <div class="mb-1 flex gap-2 items-start">
+                                <input class="cursor-pointer mt-1" id="areDebtsPaidOrSecured" type="radio" formControlName="areDebtsPaidOrSecured" [value]="true">
+                                <label class="distribution-label" for="areDebtsPaidOrSecured">Decedent's known debts have been paid or secured to be paid Sufficient</label>
+                            </div>
+                            <div class="mb-1 flex gap-2 items-start">
+                                <input class="cursor-pointer mt-1" id="areAssetsSufficientForDebts" type="radio" formControlName="areAssetsSufficientForDebts" [value]="true">
+                                <label class="distribution-label" for="areAssetsSufficientForDebts">Assets are in hand to pay decedent's known debts.</label>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <p class="choose-option-text">Choose one of the following:</p>
+                            <div class="mb-1 flex gap-2 items-start">
+                                <input class="cursor-pointer mt-1" type="radio" id="allInterestedPersonsConsented" formControlName="allInterestedPersonsConsented" [value]="true">
+                                <label class="distribution-label" for="allInterestedPersonsConsented">All interested persons whose interests may be affected by the distribution have consented to the distribution as proposed in the within schedule.</label>
+                            </div>
+                            <div class="mb-1 flex gap-2 items-start">
+                                <input class="cursor-pointer mt-1" type="radio" id="allInterestedPersonsNotConsented" formControlName="allInterestedPersonsNotConsented" [value]="true">
+                                <label class="distribution-label" for="allInterestedPersonsNotConsented">All interested persons whose interests may be affected by the distribution have not consented to the distribution as proposed in the within schedule. The fiduciary will give notice as required by law to all interested persons who have not consented and who are listed on the notice of hearing accompanying this application.</label>
+                            </div>
+                        </div>
+                        <div class="mt-6 relative">
+                            <h2 class="consent-text">Consents <sup *ngIf="isMandatory" class="text-red-400">*</sup></h2>
+                            <mat-form-field style="width: 570px" [ngClass]="{
+                                'red-border': distributionInKindForm.get('consents')?.hasError('required') && (distributionInKindForm.get('consents')?.touched)
+                            }">
+                                <mat-select formControlName="consents" multiple placeholder="Select Beneficiaries">
+                                    <mat-select-trigger>
+                                        <div class="fieldWrapper customField">
+                                            <span class="chipWrapper" *ngFor="let val of distributionInKindForm.get('consents')?.value.slice(0, 2)">
+                                                {{ getConsentDisplay(val) }}
+                                                <button class="crossIconWrapper" (click)="removeConsent(val)">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                        <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </button>
+                                            </span>
+                                            <span *ngIf="(distributionInKindForm.get('consents')?.value.length || 0) > 2" class="example-additional-selection text-sm">
+                                                +{{ (distributionInKindForm.get('consents')?.value.length || 0) - 2 }} {{ (distributionInKindForm.get('consents')?.value.length || 0) === 3 ? 'other' : 'others' }}
+                                            </span>
+                                        </div>
+                                    </mat-select-trigger>
+                                    <mat-option *ngFor="let option of consentOptions" [value]="option.value">
+                                        <mat-pseudo-checkbox [ngClass]="{
+                                            'mat-pseudo-checkbox-checked': distributionInKindForm.get('consents')?.value.includes(option.value)
+                                        }"></mat-pseudo-checkbox>
+                                        {{ option.display }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <div *ngIf="distributionInKindForm.get('consents')?.invalid && distributionInKindForm.get('consents')?.touched" class="error-message !bottom-[-18px]">
+                                <span>*required</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <div class="mb-2 flex gap-2 items-start">
+                                <input class="cursor-pointer" type="checkbox" id="satisfyAllowanceForSupport" formControlName="satisfyAllowanceForSupport">
+                                <label class="distribution-label" for="satisfyAllowanceForSupport">The distribution is to satisfy part or all of the allowance for support due decedent's</label>
+                            </div>
+                            <div *ngIf="shouldShowDependentCheckboxes()" style="margin-left: 28px;">
+                                <div class="mb-1 flex gap-2 items-start">
+                                    <input class="cursor-pointer" type="checkbox" id="includeSurvivingSpouse" formControlName="includeSurvivingSpouse">
+                                    <label class="distribution-label" for="includeSurvivingSpouse">Surviving spouse</label>
+                                </div>
+                                <div class="mb-1 flex gap-2 items-start">
+                                    <input class="cursor-pointer" type="checkbox" id="includeMinorChildren" formControlName="includeMinorChildren">
+                                    <label class="distribution-label" for="includeMinorChildren">Minor children</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <div class="mb-2 flex gap-2 items-start">
+                                <input class="cursor-pointer" type="checkbox" id="consentBySurvivingSpouse" formControlName="consentBySurvivingSpouse">
+                                <label class="distribution-label" for="consentBySurvivingSpouse">The distribution is with the consent of the surviving spouse, and is to satisfy part or all of the specific monetary share due the surviving spouse under the Statute of Descent and Distribution</label>
+                            </div>
+                            <div *ngIf="shouldShowMonetaryShareFields()" class="share-details">
+                                <div class="mb-1 flex-col gap-2 items-start">
+                                    <label class="distribution-label">Specific monetary share due surviving spouse</label>
+                                    <div class="relative">
+                                        <span class="currency-symbol">$</span>
+                                        <input class="info-input" type="text" placeholder="Enter Amount" formControlName="specificMonetaryShareDue" (blur)="formatCurrency($event)" (keypress)="preventNonNumericInput($event)" style="padding-left: 28px;">
+                                    </div>
+                                </div>
+                                <div class="mb-1 flex-col gap-2 items-start">
+                                    <label class="distribution-label">Probate assets previously received by surviving spouse in excess of the allowance for support</label>
+                                    <div class="relative">
+                                        <span class="currency-symbol">$</span>
+                                        <input class="info-input" type="text" placeholder="Enter Amount" formControlName="probateAssetsPreviouslyReceived" (blur)="formatCurrency($event)" (keypress)="preventNonNumericInput($event)" style="padding-left: 28px;">
+                                    </div>
+                                </div>
+                                <div class="mb-1 flex-col gap-2 items-start">
+                                    <label class="distribution-label">Less: Value of property to be distributed hereunder to surviving spouse</label>
+                                    <div class="relative">
+                                        <span class="currency-symbol">$</span>
+                                        <input class="info-input" placeholder="Enter Amount" type="text" formControlName="propertyValueDistributedToSpouse" (blur)="formatCurrency($event)" (keypress)="preventNonNumericInput($event)" style="padding-left: 28px;" [ngClass]="{'red-border': distributionInKindForm.get('propertyValueDistributedToSpouse')?.hasError('exceedsSum')}">
+                                        <div *ngIf="distributionInKindForm.get('propertyValueDistributedToSpouse')?.hasError('exceedsSum')" class="error-message absolute">
+                                            <span>Decedent's share exceeds the total interest.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-1 flex-col gap-2 items-start">
+                                    <label class="distribution-label">Balance of Specific Monetary Share Remaining</label>
+                                    <div class="relative">
+                                        <span class="currency-symbol remaining-currency">$</span>
+                                        <input class="info-input remaining-field" type="text" formControlName="remainingSpecificMonetaryShare" readonly style="padding-left: 28px; border: none">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex gap-8">
+                            <div class="relative">
+                                <h2 class="consent-text" style="margin-top: 0;">Notice of hearing<sup *ngIf="isMandatory" class="text-red-400">*</sup></h2>
+                                <app-multi-choice-dropdown
+                                    [options]="noticeHearingOptions"
+                                    (selectedItems)="onNoticeOfHearingChange($event)"
+                                    [isMandatory]="isMandatory"
+                                    [selectedData]="distributionInKindForm.get('noticeOfHearingPersons')?.value"
+                                ></app-multi-choice-dropdown>
+                            </div>
+                        <div class="mb-1 flex flex-col gap-1 items-start relative">
+                            <label class="distribution-label">Select Date<sup *ngIf="isMandatory" class="text-red-400">*</sup></label>
+                            <mat-form-field [ngClass]="{
+                                'red-border': distributionInKindForm.get('hearingDate')?.hasError('required') && (distributionInKindForm.get('hearingDate')?.touched)
+                            }">
+                                <input matInput [matDatepicker]="picker" placeholder="Select Date" formControlName="hearingDate" readonly (click)="picker.open()" class="cursor-pointer">
+                                <mat-datepicker-toggle matSuffix [for]="picker" (click)="$event.stopPropagation(); picker.open()"></mat-datepicker-toggle>
+                                <mat-datepicker #picker></mat-datepicker>
+                            </mat-form-field>
+                            <div *ngIf="distributionInKindForm.get('hearingDate')?.invalid && distributionInKindForm.get('hearingDate')?.touched" class="error-message !bottom-[-18px]">
+                                <span>*required</span>
+                            </div>
+                        </div>
+                        <div class="mb-1 flex flex-col gap-1 items-start relative">
+                            <label class="distribution-label">Select Time<sup *ngIf="isMandatory" class="text-red-400">*</sup></label>
+                            <div class="relative">
+                                <span class="time-icon">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <g clip-path="url(#clip0_13313_323454)">
+                                        <path d="M10.0003 18.3337C14.6027 18.3337 18.3337 14.6027 18.3337 10.0003C18.3337 5.39795 14.6027 1.66699 10.0003 1.66699C5.39795 1.66699 1.66699 5.39795 1.66699 10.0003C1.66699 14.6027 4.50833 18.3337 8.00033 18.3337Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M10 5V10L13.3333 11.6667" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </g>
+                                        <defs>
+                                        <clipPath id="clip0_13313_323454">
+                                        <rect width="20" height="20" fill="white"/>
+                                        </clipPath>
+                                        </defs>
+                                    </svg>
+                                </span>
+                                <input [ngxTimepicker]="timepicker" placeholder="Select Time" readonly formControlName="hearingTime" class="saleForm-input" [ngClass]="{
+                                    'red-border': distributionInKindForm.get('hearingTime')?.hasError('required') && (distributionInKindForm.get('hearingTime')?.touched)
+                                }">
+                            </div>
+                            <ngx-material-timepicker #timepicker></ngx-material-timepicker>
+                            <div *ngIf="distributionInKindForm.get('hearingTime')?.invalid && distributionInKindForm.get('hearingTime')?.touched" class="error-message !bottom-[-18px]">
+                                <span>*required</span>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </form>            
+                <div   *ngIf="selectedAssets?.bank?.length > 0" >
+                    <form [formGroup]="form">
+                        <div formArrayName="bank" class="asset-wrap">
+                            <h2 class="asset-heading">Bank Account</h2>
+                            <div class="flex flex-wrap justify-between gap-2 mt-4">
+                                <div class="asset-item" *ngFor="let bankControl of bankFormArray.controls;let i = index" [formGroupName]="i">
+                                    <div class="flex items-center gap-4">
+                                        <span class="asset-label">{{bankControl?.get('bankName')?.value }}</span>
+                                        <div class="beneficiary-wrap">
+                                                <mat-form-field style="width:100% !important" [ngClass]="{
+                                                          'red-border': bankControl
+                                                            ?.get('entitlement')
+                                                            ?.hasError('required') && (bankControl.touched || submitted)
+                                                        }">
+                                                    <mat-select *ngIf="beneficiaryDuplicate.length>0" style="font-size: 14px"
+                                                                name="selectedBeneficiaryForBank[i]"
+                                                                [(ngModel)]="selectedBeneficiaryForBank[i]"
+                                                                (ngModelChange)="(selectedBeneficiaryForBank[i])"
+                                                                [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Add Transferee..">
+                                                        <mat-select-trigger>
+                                                            <div class="fieldWrapper customField">
+                                                                <span class="chipWrapper">
+                                                                    {{ getBeneficiaries(selectedBeneficiaryForBank[i]) }}
+                                                                    <button class="crossIconWrapper"
+                                                                            (click)="onRemoved(i)">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                                             width="16"
+                                                                             height="16"
+                                                                             viewBox="0 0 16 16"
+                                                                             fill="none">
+                                                                            <path d="M4 4L12 12"
+                                                                                  stroke="#68717C"
+                                                                                  stroke-width="1.5"
+                                                                                  stroke-linecap="round"
+                                                                                  stroke-linejoin="round" />
+                                                                            <path d="M12 4L4 12"
+                                                                                  stroke="#68717C"
+                                                                                  stroke-width="1.5"
+                                                                                  stroke-linecap="round"
+                                                                                  stroke-linejoin="round" />
+                                                                        </svg>
+                                                                    </button>
+                                                                </span>
+                                                            </div>
+                                                        </mat-select-trigger>
+                                                        <ng-container *ngFor="let topping of beneficiaryDuplicate; let i2 = index">
+                                                            <mat-option style="font-size: 14px; cursor: pointer"
+                                                                        [value]="topping.value"
+                                                                        (click)="beneficiarySelected(i,i2,topping?.value,topping?.name)">
+                                                                <span *ngIf="topping.value!=null">{{ topping.name }} | {{ topping.relationShip }}</span>
+                                                            </mat-option>
+
+                                                        </ng-container>
+                                                        <span style="
+                                                      cursor: pointer;
+                                                      color: #0d99ff;
+                                                      font-size: 14px;
+                                                      margin-left: 15px;
+                                                      cursor: pointer;
+                                                    ">
+                                                            <a (click)="
+                                addNewBeneficiaryForBank(selectedAssets.bank[i], i)"
+                                                               href="javascript:void(0);">
+                                                                + Add New Transferee
+                                                            </a>
+                                                        </span>
+                                                    </mat-select>
+
+
+                                                    <mat-select *ngIf="beneficiaryDuplicate.length == 0" style="font-size: 14px"
+                                                                name="selectedBeneficiaryForBank[i]"
+                                                                [(ngModel)]="selectedBeneficiaryForBank[i]"
+                                                                (ngModelChange)="(selectedBeneficiaryForBank[i])"
+                                                                [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Add Transferee..">
+                                                        <ng-container>
+                                                            <mat-option style="font-size: 14px; cursor: pointer">
+                                                                <span style="
+                                                              cursor: pointer;
+                                                              color: #0d99ff;
+                                                              font-size: 14px;
+                                                              margin-left: 15px;
+                                                              cursor: pointer;">
+                                                                    <a (click)="
+                                                      addNewBeneficiaryForBank(selectedAssets.bank[i], i)"
+                                                                       href="javascript:void(0);">
+                                                                        + Add New Transferee
+                                                                    </a>
+                                                                </span>
+                                                            </mat-option>
+
+                                                        </ng-container>
+
+                                                    </mat-select>
+                                                </mat-form-field>
+                                        </div>
+                                        <!-- Delete Button, only show if more than one vehicle -->
+                                        <button *ngIf="bankFormArray.controls.length > 1"
+                                                type="button"
+                                                (click)="openLocationModal(i,'bank')">
+                                            <svg width="20"
+                                                 height="20"
+                                                 viewBox="0 0 16 16"
+                                                 fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd"
+                                                      clip-rule="evenodd"
+                                                      d="M9.16198 1.51954H6.52551C5.83693 1.51782 5.2325 1.97893 5.05382 2.64517C5.04987 2.65989 5.04639 2.67473 5.04339 2.68967L4.84073 3.69702H2.55105C2.15341 3.69702 1.83105 4.01938 1.83105 4.41702C1.83105 4.81467 2.15341 5.13702 2.55105 5.13702H13.13C13.5276 5.13702 13.85 4.81467 13.85 4.41702C13.85 4.01938 13.5276 3.69702 13.13 3.69702H10.844L10.6391 2.68837C10.6362 2.67402 10.6328 2.65976 10.629 2.64562C10.4513 1.981 9.84872 1.51954 9.16198 1.51954ZM9.37456 3.69702L9.23458 3.00785C9.22256 2.97914 9.194 2.95954 9.16198 2.95954H6.52448H6.522V2.95953C6.48894 2.95942 6.46044 2.97899 6.44824 3.00781L6.30958 3.69702H9.37456ZM3.36171 5.71147C3.75829 5.68249 4.10328 5.9805 4.13226 6.37709L4.52391 11.7375L4.52392 11.7376C4.57742 12.471 5.1883 13.0388 5.92285 13.0388H9.75838C10.4936 13.0388 11.1038 12.471 11.1573 11.7382L11.1573 11.7381L11.549 6.3771C11.5779 5.98051 11.9229 5.6825 12.3195 5.71147C12.7161 5.74044 13.0141 6.08542 12.9851 6.48201L12.5935 11.843C12.4851 13.328 11.2486 14.4788 9.75838 14.4788H5.92285C4.43331 14.4788 3.19616 13.3281 3.08774 11.8424L3.08774 11.8423L2.69609 6.48202C2.66711 6.08543 2.96512 5.74045 3.36171 5.71147Z"
+                                                      fill="#EA0F0B" />
+                                            </svg>
+                                        </button>
+                                    </div>
+
+
+
+                                    <!-- 'Other' Details Input -->
+                                    <ng-container formArrayName="beneficiaryList">
+                                        <div *ngFor="let vehicleControl2 of vehicalDetailsListForm(i).controls;let i2 = index" [formGroupName]="i2">
+                                            <div class="info-wrap">
+                                                <div class="info-item">
+                                                    <label for="name" class="beneficiary-label">Name<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="name"
+                                                           formControlName="name"
+                                                           placeholder="Enter Name"
+                                                           class="info-input"
+                                                           [ngClass]="{
+                            'red-border': vehicleControl2
+                              ?.get('name')
+                              ?.hasError('required') && (vehicleControl2.touched || submitted)
+                          }"/>
+                                                </div>
+                                                <div style="width: 372px !important">
+                                                    <label for="streetAddress" class="beneficiary-label">Street Address<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="streetAddress"
+                                                           name="streetAddress"
+                                                           formControlName="streetAddress"
+                                                           class="info-input"
+                                                           placeholder="Enter Street Address"
+                                                           [ngClass]="{
+                            'red-border': vehicleControl2
+                              ?.get('streetAddress')
+                              ?.hasError('required') && (vehicleControl2.touched || submitted)
+                          }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="streetAddress" class="beneficiary-label">City<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="city"
+                                                           name="city"
+                                                           class="info-input"
+                                                           placeholder="Enter City"
+                                                           formControlName="city"
+                                                           [ngClass]="{
+                            'red-border': vehicleControl2
+                              ?.get('city')
+                              ?.hasError('required') && (vehicleControl2.touched || submitted)
+                          }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="state" class="beneficiary-label">State<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="state"
+                                                           name="state"
+                                                           class="info-input"
+                                                           placeholder="Enter State"
+                                                           formControlName="state"
+                                                           [ngClass]="{
+                            'red-border': vehicleControl2
+                              ?.get('state')
+                              ?.hasError('required') && (vehicleControl2.touched || submitted)
+                          }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="zipCode" class="beneficiary-label">Zip Code<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="zipCode"
+                                                           name="zipCode"
+                                                           class="info-input"
+                                                           placeholder="Enter Zip Code"
+                                                           formControlName="zipCode"
+                                                           appNumeric
+                                                           maxlength="6"
+                                                           [ngClass]="{
+                                                        'red-border': (vehicleControl2
+                                                          ?.get('zipCode')
+                                                          ?.hasError('required') || vehicleControl2
+                                                          ?.get('zipCode')
+                                                          ?.hasError('minlength')) && (vehicleControl2.touched || submitted)
+                                                      }"/>
+                                                </div>
+                                                <div class="delete-icon">
+                                                    <button *ngIf="vehicalDetailsListForm(i).length == 1"
+                                                            type="button"
+                                                            (click)="removeVehicleListForBank(i)">
+                                                        <svg width="20"
+                                                             height="20"
+                                                             viewBox="0 0 16 16"
+                                                             fill="none"
+                                                             xmlns="http://www.w3.org/2000/svg">
+                                                            <path fill-rule="evenodd"
+                                                                  clip-rule="evenodd"
+                                                                  d="M9.16198 1.51954H6.52551C5.83693 1.51782 5.2325 1.97893 5.05382 2.64517C5.04987 2.65989 5.04639 2.67473 5.04339 2.68967L4.84073 3.69702H2.55105C2.15341 3.69702 1.83105 4.01938 1.83105 4.41702C1.83105 4.81467 2.15341 5.13702 2.55105 5.13702H13.13C13.5276 5.13702 13.85 4.81467 13.85 4.41702C13.85 4.01938 13.5276 3.69702 13.13 3.69702H10.844L10.6391 2.68837C10.6362 2.67402 10.6328 2.65976 10.629 2.64562C10.4513 1.981 9.84872 1.51954 9.16198 1.51954ZM9.37456 3.69702L9.23458 3.00785C9.22256 2.97914 9.194 2.95954 9.16198 2.95954H6.52448H6.522V2.95953C6.48894 2.95942 6.46044 2.97899 6.44824 3.00781L6.30958 3.69702H9.37456ZM3.36171 5.71147C3.75829 5.68249 4.10328 5.9805 4.13226 6.37709L4.52391 11.7375L4.52392 11.7376C4.57742 12.471 5.1883 13.0388 5.92285 13.0388H9.75838C10.4936 13.0388 11.1038 12.471 11.1573 11.7382L11.1573 11.7381L11.549 6.3771C11.5779 5.98051 11.9229 5.6825 12.3195 5.71147C12.7161 5.74044 13.0141 6.08542 12.9851 6.48201L12.5935 11.843C12.4851 13.328 11.2486 14.4788 9.75838 14.4788H5.92285C4.43331 14.4788 3.19616 13.3281 3.08774 11.8424L3.08774 11.8423L2.69609 6.48202C2.66711 6.08543 2.96512 5.74045 3.36171 5.71147Z"
+                                                                  fill="#EA0F0B" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div [removeIfFeatureOffStandAlone]="'unused_asset_on_assettrasnfer_tab'" class="m-1" *ngIf="selectedAssets?.lifeInsurancePolicies?.length > 0">
+                    <form [formGroup]="form">
+                        <div formArrayName="lifeInsurancePolicies" class="asset-wrap">
+                            <h2 class="asset-heading">Life Insurance Policy</h2>
+                            <div class="flex flex-wrap justify-between gap-2 mt-4">
+                                <div class="asset-item" *ngFor="let bankControl of lifeInsuranceFormArray.controls;let i = index" [formGroupName]="i">
+                                    <div class="flex items-center gap-4">
+                                        <span class="asset-label">{{bankControl?.get('policyName')?.value }}</span>
+                                        <div class="beneficiary-wrap">
+                                                <mat-form-field style="width:100% !important" [ngClass]="{
+              'red-border': bankControl
+                ?.get('policyName')
+                ?.hasError('required') && (bankControl.touched || submitted)
+            }">
+                                                    <mat-select *ngIf="beneficiaryDuplicate.length>0" style="font-size: 14px"
+                                                                name="selectedBeneficiaryForInsurance[i]"
+                                                                [(ngModel)]="selectedBeneficiaryForInsurance[i]"
+                                                                (ngModelChange)="(selectedBeneficiaryForInsurance[i])"
+                                                                [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Add Transferee..">
+                                                        <mat-select-trigger>
+                                                            <div class="fieldWrapper customField">
+                                                                <span class="chipWrapper">
+                                                                    {{ getBeneficiaries(selectedBeneficiaryForInsurance[i]) }}
+                                                                    <button class="crossIconWrapper"
+                                                                            (click)="onRemovedLifeInsurance(i)">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                                             width="16"
+                                                                             height="16"
+                                                                             viewBox="0 0 16 16"
+                                                                             fill="none">
+                                                                            <path d="M4 4L12 12"
+                                                                                  stroke="#68717C"
+                                                                                  stroke-width="1.5"
+                                                                                  stroke-linecap="round"
+                                                                                  stroke-linejoin="round" />
+                                                                            <path d="M12 4L4 12"
+                                                                                  stroke="#68717C"
+                                                                                  stroke-width="1.5"
+                                                                                  stroke-linecap="round"
+                                                                                  stroke-linejoin="round" />
+                                                                        </svg>
+                                                                    </button>
+                                                                </span>
+                                                            </div>
+                                                        </mat-select-trigger>
+                                                        <ng-container *ngFor="let topping of beneficiaryDuplicate; let i2 = index">
+                                                            <mat-option style="font-size: 14px; cursor: pointer"
+                                                                        [value]="topping.value"
+                                                                        (click)="beneficiarySelectedForInsurance(i,i2,topping?.value,topping?.name)">
+                                                                <span *ngIf="topping.value!=null">{{ topping.name }} | {{ topping.relationShip }}</span>
+                                                            </mat-option>
+
+                                                        </ng-container>
+                                                        <span style="
+                                                              cursor: pointer;
+                                                              color: #0d99ff;
+                                                              font-size: 14px;
+                                                              margin-left: 15px;
+                                                              cursor: pointer;
+                                        ">
+                                                            <a (click)="
+                    addNewBeneficiaryForLifeInsurance(selectedAssets.lifeInsurancePolicies[i], i)"
+                                                               href="javascript:void(0);">
+                                                                + Add New Transferee
+                                                            </a>
+                                                        </span>
+                                                    </mat-select>
+
+
+                                                    <mat-select *ngIf="beneficiaryDuplicate.length == 0" style="font-size: 14px"
+                                                                name="selectedBeneficiaryForInsurance[i]"
+                                                                [(ngModel)]="selectedBeneficiaryForInsurance[i]"
+                                                                (ngModelChange)="(selectedBeneficiaryForInsurance[i])"
+                                                                [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Add Transferee..">
+                                                        <ng-container>
+                                                            <mat-option style="font-size: 14px; cursor: pointer">
+                                                                <span style="
+                                                  cursor: pointer;
+                                                  color: #0d99ff;
+                                                  font-size: 14px;
+                                                  margin-left: 15px;
+                                                  cursor: pointer;">
+                                                                    <a (click)="
+                                      addNewBeneficiaryForLifeInsurance(selectedAssets.lifeInsurancePolicies[i], i)"
+                                                                       href="javascript:void(0);">
+                                                                        + Add New Transferee
+                                                                    </a>
+                                                                </span>
+                                                            </mat-option>
+
+                                                        </ng-container>
+
+                                                    </mat-select>
+                                                </mat-form-field>
+                                        </div>
+
+                                        <!-- Delete Button, only show if more than one vehicle -->
+                                        <button *ngIf="lifeInsuranceFormArray.controls.length > 1"
+                                                type="button"
+                                                (click)="openLocationModal(i,'lifeInsurance')">
+                                            <svg width="20"
+                                                 height="20"
+                                                 viewBox="0 0 16 16"
+                                                 fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd"
+                                                      clip-rule="evenodd"
+                                                      d="M9.16198 1.51954H6.52551C5.83693 1.51782 5.2325 1.97893 5.05382 2.64517C5.04987 2.65989 5.04639 2.67473 5.04339 2.68967L4.84073 3.69702H2.55105C2.15341 3.69702 1.83105 4.01938 1.83105 4.41702C1.83105 4.81467 2.15341 5.13702 2.55105 5.13702H13.13C13.5276 5.13702 13.85 4.81467 13.85 4.41702C13.85 4.01938 13.5276 3.69702 13.13 3.69702H10.844L10.6391 2.68837C10.6362 2.67402 10.6328 2.65976 10.629 2.64562C10.4513 1.981 9.84872 1.51954 9.16198 1.51954ZM9.37456 3.69702L9.23458 3.00785C9.22256 2.97914 9.194 2.95954 9.16198 2.95954H6.52448H6.522V2.95953C6.48894 2.95942 6.46044 2.97899 6.44824 3.00781L6.30958 3.69702H9.37456ZM3.36171 5.71147C3.75829 5.68249 4.10328 5.9805 4.13226 6.37709L4.52391 11.7375L4.52392 11.7376C4.57742 12.471 5.1883 13.0388 5.92285 13.0388H9.75838C10.4936 13.0388 11.1038 12.471 11.1573 11.7382L11.1573 11.7381L11.549 6.3771C11.5779 5.98051 11.9229 5.6825 12.3195 5.71147C12.7161 5.74044 13.0141 6.08542 12.9851 6.48201L12.5935 11.843C12.4851 13.328 11.2486 14.4788 9.75838 14.4788H5.92285C4.43331 14.4788 3.19616 13.3281 3.08774 11.8424L3.08774 11.8423L2.69609 6.48202C2.66711 6.08543 2.96512 5.74045 3.36171 5.71147Z"
+                                                      fill="#EA0F0B" />
+                                            </svg>
+                                        </button>
+                                    </div>
+
+
+
+                                    <!-- 'Other' Details Input -->
+                                    <ng-container formArrayName="beneficiaryList">
+                                        <div *ngFor="let vehicleControl2 of lifeInsuranceListForm(i).controls;let i2 = index" [formGroupName]="i2">
+                                            <div class="info-wrap">
+                                                <div class="info-item">
+                                                    <label for="name" class="beneficiary-label">Name<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="name"
+                                                           class="info-input"
+                                                           formControlName="name"
+                                                           placeholder="Enter Name"
+                                                           [ngClass]="{
+                                                            'red-border': vehicleControl2
+                                                              ?.get('name')
+                                                              ?.hasError('required') && (vehicleControl2.touched || submitted)
+                                                          }"/>
+                                                </div>
+                                                <div style="width: 372px !important">
+                                                    <label for="streetAddress" class="beneficiary-label">Street Address<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="streetAddress"
+                                                           name="streetAddress"
+                                                           formControlName="streetAddress"
+                                                           [ngClass]="{
+                'red-border': vehicleControl2
+                  ?.get('streetAddress')
+                  ?.hasError('required') && (vehicleControl2.touched || submitted)
+              }"
+                                                           placeholder="Enter Street Address"
+                                                           class="info-input"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="streetAddress" class="beneficiary-label">City<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="city"
+                                                           name="city"
+                                                           class="info-input"
+                                                           placeholder="Enter City"
+                                                           formControlName="city"
+                                                           [ngClass]="{
+                'red-border': vehicleControl2
+                  ?.get('city')
+                  ?.hasError('required') && (vehicleControl2.touched || submitted)
+              }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="state" class="beneficiary-label">State<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           class="info-input"
+                                                           id="state"
+                                                           name="state"
+                                                           placeholder="Enter State"
+                                                           formControlName="state"
+                                                           [ngClass]="{
+                'red-border': vehicleControl2
+                  ?.get('state')
+                  ?.hasError('required') && (vehicleControl2.touched || submitted)
+              }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="zipCode" class="beneficiary-label">Zip Code<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="zipCode"
+                                                           name="zipCode"
+                                                           placeholder="Enter Zip Code"
+                                                           formControlName="zipCode"
+                                                           class="info-input"
+                                                           appNumeric
+                                                           maxlength="6"
+                                                           [ngClass]="{
+                                            'red-border': (vehicleControl2
+                                              ?.get('zipCode')
+                                              ?.hasError('required') || vehicleControl2
+                                              ?.get('zipCode')
+                                              ?.hasError('minlength')) && (vehicleControl2.touched || submitted)
+                                          }"/>
+                                                </div>
+                                                <div class="delete-icon"
+                                                     style="margin-top: 32px">
+                                                    <button *ngIf="lifeInsuranceListForm(i).length == 1"
+                                                            type="button"
+                                                            (click)="removeVehicleListForLifeInsurance(i)"
+                                                            class="ml-3">
+                                                        <svg width="20"
+                                                             height="20"
+                                                             viewBox="0 0 16 16"
+                                                             fill="none"
+                                                             xmlns="http://www.w3.org/2000/svg">
+                                                            <path fill-rule="evenodd"
+                                                                  clip-rule="evenodd"
+                                                                  d="M9.16198 1.51954H6.52551C5.83693 1.51782 5.2325 1.97893 5.05382 2.64517C5.04987 2.65989 5.04639 2.67473 5.04339 2.68967L4.84073 3.69702H2.55105C2.15341 3.69702 1.83105 4.01938 1.83105 4.41702C1.83105 4.81467 2.15341 5.13702 2.55105 5.13702H13.13C13.5276 5.13702 13.85 4.81467 13.85 4.41702C13.85 4.01938 13.5276 3.69702 13.13 3.69702H10.844L10.6391 2.68837C10.6362 2.67402 10.6328 2.65976 10.629 2.64562C10.4513 1.981 9.84872 1.51954 9.16198 1.51954ZM9.37456 3.69702L9.23458 3.00785C9.22256 2.97914 9.194 2.95954 9.16198 2.95954H6.52448H6.522V2.95953C6.48894 2.95942 6.46044 2.97899 6.44824 3.00781L6.30958 3.69702H9.37456ZM3.36171 5.71147C3.75829 5.68249 4.10328 5.9805 4.13226 6.37709L4.52391 11.7375L4.52392 11.7376C4.57742 12.471 5.1883 13.0388 5.92285 13.0388H9.75838C10.4936 13.0388 11.1038 12.471 11.1573 11.7382L11.1573 11.7381L11.549 6.3771C11.5779 5.98051 11.9229 5.6825 12.3195 5.71147C12.7161 5.74044 13.0141 6.08542 12.9851 6.48201L12.5935 11.843C12.4851 13.328 11.2486 14.4788 9.75838 14.4788H5.92285C4.43331 14.4788 3.19616 13.3281 3.08774 11.8424L3.08774 11.8423L2.69609 6.48202C2.66711 6.08543 2.96512 5.74045 3.36171 5.71147Z"
+                                                                  fill="#EA0F0B" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+
+
+                <div class="m-1" *ngIf="selectedAssets?.personalProperty?.length > 0">
+                    <form [formGroup]="form">
+                        <div formArrayName="personalProperty" class="asset-wrap">
+                            <h2 class="asset-heading">Personal Property</h2>
+                            <div class="flex flex-wrap justify-between gap-2 mt-4">
+                                <div class="asset-item" *ngFor="let bankControl of personalPropertyFormArray.controls;let i = index" [formGroupName]="i">
+                                    <div class="flex items-center gap-4">
+                                        <span class="asset-label">{{bankControl?.get('propertyName')?.value }}</span>
+                                        <div class="beneficiary-wrap">
+                                                <mat-form-field style="width:100% !important" [ngClass]="{
+                                                      'red-border': bankControl
+                                                        ?.get('propertyName')
+                                                        ?.hasError('required') && (bankControl.touched || submitted)}">
+                                                    <mat-select *ngIf="beneficiaryDuplicate.length>0" style="font-size: 14px"
+                                                                name="selectedBeneficiaryForPersonalProperty[i]"
+                                                                [(ngModel)]="selectedBeneficiaryForPersonalProperty[i]"
+                                                                (ngModelChange)="(selectedBeneficiaryForPersonalProperty[i])"
+                                                                [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Add Transferee..">
+                                                        <mat-select-trigger>
+                                                            <div class="fieldWrapper customField">
+                                                                <span class="chipWrapper">
+                                                                    {{ getBeneficiaries(selectedBeneficiaryForPersonalProperty[i]) }}
+                                                                    <button class="crossIconWrapper"
+                                                                            (click)="onRemovedPersonalProperty(i)">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                                             width="16"
+                                                                             height="16"
+                                                                             viewBox="0 0 16 16"
+                                                                             fill="none">
+                                                                            <path d="M4 4L12 12"
+                                                                                  stroke="#68717C"
+                                                                                  stroke-width="1.5"
+                                                                                  stroke-linecap="round"
+                                                                                  stroke-linejoin="round" />
+                                                                            <path d="M12 4L4 12"
+                                                                                  stroke="#68717C"
+                                                                                  stroke-width="1.5"
+                                                                                  stroke-linecap="round"
+                                                                                  stroke-linejoin="round" />
+                                                                        </svg>
+                                                                    </button>
+                                                                </span>
+                                                            </div>
+                                                        </mat-select-trigger>
+                                                        <ng-container *ngFor="let topping of beneficiaryDuplicate; let i2 = index">
+                                                            <mat-option style="font-size: 14px; cursor: pointer"
+                                                                        [value]="topping.value"
+                                                                        (click)="beneficiarySelectedForPersonalProperty(i,i2,topping?.value,topping?.name)">
+                                                                <span *ngIf="topping.value!=null">{{ topping.name }} | {{ topping.relationShip }}</span>
+                                                            </mat-option>
+
+                                                        </ng-container>
+                                                        <span style="
+                                                      cursor: pointer;
+                                                      color: #0d99ff;
+                                                      font-size: 14px;
+                                                      margin-left: 15px;
+                                                      cursor: pointer;
+                                ">
+                                                            <a (click)="
+            addNewBeneficiaryForPersonalProperty(selectedAssets.personalProperty[i], i)"
+                                                               href="javascript:void(0);">
+                                                                + Add New Transferee
+                                                            </a>
+                                                        </span>
+                                                    </mat-select>
+
+
+                                                    <mat-select *ngIf="beneficiaryDuplicate.length == 0" style="font-size: 14px"
+                                                                name="selectedBeneficiaryForPersonalProperty[i]"
+                                                                [(ngModel)]="selectedBeneficiaryForPersonalProperty[i]"
+                                                                (ngModelChange)="(selectedBeneficiaryForPersonalProperty[i])"
+                                                                [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Add Transferee..">
+                                                        <ng-container>
+                                                            <mat-option style="font-size: 14px; cursor: pointer">
+                                                                <span style="
+                                          cursor: pointer;
+                                          color: #0d99ff;
+                                          font-size: 14px;
+                                          margin-left: 15px;
+                                          cursor: pointer;">
+                                                                    <a (click)="
+                                  addNewBeneficiaryForPersonalProperty(selectedAssets.personalProperty[i], i)"
+                                                                       href="javascript:void(0);">
+                                                                        + Add New Transferee
+                                                                    </a>
+                                                                </span>
+                                                            </mat-option>
+
+                                                        </ng-container>
+
+                                                    </mat-select>
+                                                </mat-form-field>
+                                        </div>
+
+                                        <!-- Delete Button, only show if more than one vehicle -->
+                                        <button *ngIf="personalPropertyFormArray.controls.length > 1"
+                                                type="button"
+                                                (click)="openLocationModal(i,'personalProperty')">
+                                            <svg width="20"
+                                                 height="20"
+                                                 viewBox="0 0 16 16"
+                                                 fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd"
+                                                      clip-rule="evenodd"
+                                                      d="M9.16198 1.51954H6.52551C5.83693 1.51782 5.2325 1.97893 5.05382 2.64517C5.04987 2.65989 5.04639 2.67473 5.04339 2.68967L4.84073 3.69702H2.55105C2.15341 3.69702 1.83105 4.01938 1.83105 4.41702C1.83105 4.81467 2.15341 5.13702 2.55105 5.13702H13.13C13.5276 5.13702 13.85 4.81467 13.85 4.41702C13.85 4.01938 13.5276 3.69702 13.13 3.69702H10.844L10.6391 2.68837C10.6362 2.67402 10.6328 2.65976 10.629 2.64562C10.4513 1.981 9.84872 1.51954 9.16198 1.51954ZM9.37456 3.69702L9.23458 3.00785C9.22256 2.97914 9.194 2.95954 9.16198 2.95954H6.52448H6.522V2.95953C6.48894 2.95942 6.46044 2.97899 6.44824 3.00781L6.30958 3.69702H9.37456ZM3.36171 5.71147C3.75829 5.68249 4.10328 5.9805 4.13226 6.37709L4.52391 11.7375L4.52392 11.7376C4.57742 12.471 5.1883 13.0388 5.92285 13.0388H9.75838C10.4936 13.0388 11.1038 12.471 11.1573 11.7382L11.1573 11.7381L11.549 6.3771C11.5779 5.98051 11.9229 5.6825 12.3195 5.71147C12.7161 5.74044 13.0141 6.08542 12.9851 6.48201L12.5935 11.843C12.4851 13.328 11.2486 14.4788 9.75838 14.4788H5.92285C4.43331 14.4788 3.19616 13.3281 3.08774 11.8424L3.08774 11.8423L2.69609 6.48202C2.66711 6.08543 2.96512 5.74045 3.36171 5.71147Z"
+                                                      fill="#EA0F0B" />
+                                            </svg>
+                                        </button>
+                                    </div>
+
+
+
+                                    <!-- 'Other' Details Input -->
+                                    <ng-container formArrayName="beneficiaryList">
+                                        <div *ngFor="let vehicleControl2 of personalPropertyListForm(i).controls;let i2 = index" [formGroupName]="i2">
+                                            <div class="info-wrap">
+                                                <div class="info-item">
+                                                    <label for="name" class="beneficiary-label">Name<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="name"
+                                                           formControlName="name"
+                                                           placeholder="Enter Name"
+                                                           class="info-input"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('name')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"/>
+                                                </div>
+                                                <div style="width: 372px !important">
+                                                    <label for="streetAddress" class="beneficiary-label">Street Address<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="streetAddress"
+                                                           name="streetAddress"
+                                                           class="info-input"
+                                                           formControlName="streetAddress"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('streetAddress')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"
+                                                           placeholder="Enter Street Address"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="streetAddress" class="beneficiary-label">City<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="city"
+                                                           name="city"
+                                                           placeholder="Enter City"
+                                                           formControlName="city"
+                                                           class="info-input"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('city')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="state" class="beneficiary-label">State<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="state"
+                                                           name="state"
+                                                           placeholder="Enter State"
+                                                           class="info-input"
+                                                           formControlName="state"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('state')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="zipCode" class="beneficiary-label">Zip Code<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="zipCode"
+                                                           name="zipCode"
+                                                           placeholder="Enter Zip Code"
+                                                           class="info-input"
+                                                           formControlName="zipCode"
+                                                           appNumeric
+                                                           maxlength="6"
+                                                           [ngClass]="{
+                                    'red-border': (vehicleControl2
+                                      ?.get('zipCode')
+                                      ?.hasError('required') || vehicleControl2
+                                      ?.get('zipCode')
+                                      ?.hasError('minlength')) && (vehicleControl2.touched || submitted)
+                                  }"/>
+                                                </div>
+                                                <div class="delete-icon">
+                                                    <button *ngIf="personalPropertyListForm(i).length == 1"
+                                                            type="button"
+                                                            (click)="removeVehicleListForPersonalProperty(i)">
+                                                        <svg width="20"
+                                                             height="20"
+                                                             viewBox="0 0 16 16"
+                                                             fill="none"
+                                                             xmlns="http://www.w3.org/2000/svg">
+                                                            <path fill-rule="evenodd"
+                                                                  clip-rule="evenodd"
+                                                                  d="M9.16198 1.51954H6.52551C5.83693 1.51782 5.2325 1.97893 5.05382 2.64517C5.04987 2.65989 5.04639 2.67473 5.04339 2.68967L4.84073 3.69702H2.55105C2.15341 3.69702 1.83105 4.01938 1.83105 4.41702C1.83105 4.81467 2.15341 5.13702 2.55105 5.13702H13.13C13.5276 5.13702 13.85 4.81467 13.85 4.41702C13.85 4.01938 13.5276 3.69702 13.13 3.69702H10.844L10.6391 2.68837C10.6362 2.67402 10.6328 2.65976 10.629 2.64562C10.4513 1.981 9.84872 1.51954 9.16198 1.51954ZM9.37456 3.69702L9.23458 3.00785C9.22256 2.97914 9.194 2.95954 9.16198 2.95954H6.52448H6.522V2.95953C6.48894 2.95942 6.46044 2.97899 6.44824 3.00781L6.30958 3.69702H9.37456ZM3.36171 5.71147C3.75829 5.68249 4.10328 5.9805 4.13226 6.37709L4.52391 11.7375L4.52392 11.7376C4.57742 12.471 5.1883 13.0388 5.92285 13.0388H9.75838C10.4936 13.0388 11.1038 12.471 11.1573 11.7382L11.1573 11.7381L11.549 6.3771C11.5779 5.98051 11.9229 5.6825 12.3195 5.71147C12.7161 5.74044 13.0141 6.08542 12.9851 6.48201L12.5935 11.843C12.4851 13.328 11.2486 14.4788 9.75838 14.4788H5.92285C4.43331 14.4788 3.19616 13.3281 3.08774 11.8424L3.08774 11.8423L2.69609 6.48202C2.66711 6.08543 2.96512 5.74045 3.36171 5.71147Z"
+                                                                  fill="#EA0F0B" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+
+
+                <div [removeIfFeatureOffStandAlone]="'unused_asset_on_assettrasnfer_tab'" class="m-1" *ngIf="selectedAssets?.investments?.length > 0">
+                    <form [formGroup]="form">
+                        <div formArrayName="investments" class="asset-wrap">
+                            <h2 class="asset-heading">Investments</h2>
+                            <div class="flex flex-wrap justify-between gap-2 mt-4">
+                                <div class="asset-item" *ngFor="let bankControl of investmentsFormArray.controls;let i = index" [formGroupName]="i">
+                                    <div class="flex items-center gap-4">
+                                        <span class="asset-label">{{bankControl?.get('investmentName')?.value }}</span>
+                                        <div class="beneficiary-wrap">
+                                                <mat-form-field style="width:100% !important" [ngClass]="{
+                                                          'red-border': bankControl
+                                                            ?.get('investmentName')
+                                                            ?.hasError('required') && (bankControl.touched || submitted)
+                                                        }">
+                                                    <mat-select *ngIf="beneficiaryDuplicate.length>0" style="font-size: 14px"
+                                                                name="selectedBeneficiaryForInvestments[i]"
+                                                                [(ngModel)]="selectedBeneficiaryForInvestments[i]"
+                                                                (ngModelChange)="(selectedBeneficiaryForInvestments[i])"
+                                                                [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Add Transferee..">
+                                                        <mat-select-trigger>
+                                                            <div class="fieldWrapper customField">
+                                                                <span class="chipWrapper">
+                                                                    {{ getBeneficiaries(selectedBeneficiaryForInvestments[i]) }}
+                                                                    <button class="crossIconWrapper"
+                                                                            (click)="onRemoved(i)">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                                             width="16"
+                                                                             height="16"
+                                                                             viewBox="0 0 16 16"
+                                                                             fill="none">
+                                                                            <path d="M4 4L12 12"
+                                                                                  stroke="#68717C"
+                                                                                  stroke-width="1.5"
+                                                                                  stroke-linecap="round"
+                                                                                  stroke-linejoin="round" />
+                                                                            <path d="M12 4L4 12"
+                                                                                  stroke="#68717C"
+                                                                                  stroke-width="1.5"
+                                                                                  stroke-linecap="round"
+                                                                                  stroke-linejoin="round" />
+                                                                        </svg>
+                                                                    </button>
+                                                                </span>
+                                                            </div>
+                                                        </mat-select-trigger>
+                                                        <ng-container *ngFor="let topping of beneficiaryDuplicate; let i2 = index">
+                                                            <mat-option style="font-size: 14px; cursor: pointer"
+                                                                        [value]="topping.value"
+                                                                        (click)="beneficiarySelectedForInvestments(i,i2,topping?.value,topping?.name)">
+                                                                <span *ngIf="topping.value!=null">{{ topping.name }} | {{ topping.relationShip }}</span>
+                                                            </mat-option>
+
+                                                        </ng-container>
+                                                        <span style="
+                                                      cursor: pointer;
+                                                      color: #0d99ff;
+                                                      font-size: 14px;
+                                                      margin-left: 15px;
+                                                      cursor: pointer;
+                                ">
+                                                            <a (click)="
+            addNewBeneficiaryForInvestment(selectedAssets.investments[i], i)"
+                                                               href="javascript:void(0);">
+                                                                + Add New Transferee
+                                                            </a>
+                                                        </span>
+                                                    </mat-select>
+
+
+                                                    <mat-select *ngIf="beneficiaryDuplicate.length == 0" style="font-size: 14px"
+                                                                name="selectedBeneficiaryForInvestments[i]"
+                                                                [(ngModel)]="selectedBeneficiaryForInvestments[i]"
+                                                                (ngModelChange)="(selectedBeneficiaryForInvestments[i])"
+                                                                [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Add Transferee..">
+                                                        <ng-container>
+                                                            <mat-option style="font-size: 14px; cursor: pointer">
+                                                                <span style="
+                                          cursor: pointer;
+                                          color: #0d99ff;
+                                          font-size: 14px;
+                                          margin-left: 15px;
+                                          cursor: pointer;">
+                                                                    <a (click)="
+                                  addNewBeneficiaryForInvestment(selectedAssets.investments[i], i)"
+                                                                       href="javascript:void(0);">
+                                                                        + Add New Transferee
+                                                                    </a>
+                                                                </span>
+                                                            </mat-option>
+
+                                                        </ng-container>
+
+                                                    </mat-select>
+                                                </mat-form-field>
+                                        </div>
+
+                                        <!-- Delete Button, only show if more than one vehicle -->
+                                        <button *ngIf="investmentsFormArray.controls.length > 1"
+                                                type="button"
+                                                (click)="openLocationModal(i,'investments')">
+                                            <svg width="20"
+                                                 height="20"
+                                                 viewBox="0 0 16 16"
+                                                 fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd"
+                                                      clip-rule="evenodd"
+                                                      d="M9.16198 1.51954H6.52551C5.83693 1.51782 5.2325 1.97893 5.05382 2.64517C5.04987 2.65989 5.04639 2.67473 5.04339 2.68967L4.84073 3.69702H2.55105C2.15341 3.69702 1.83105 4.01938 1.83105 4.41702C1.83105 4.81467 2.15341 5.13702 2.55105 5.13702H13.13C13.5276 5.13702 13.85 4.81467 13.85 4.41702C13.85 4.01938 13.5276 3.69702 13.13 3.69702H10.844L10.6391 2.68837C10.6362 2.67402 10.6328 2.65976 10.629 2.64562C10.4513 1.981 9.84872 1.51954 9.16198 1.51954ZM9.37456 3.69702L9.23458 3.00785C9.22256 2.97914 9.194 2.95954 9.16198 2.95954H6.52448H6.522V2.95953C6.48894 2.95942 6.46044 2.97899 6.44824 3.00781L6.30958 3.69702H9.37456ZM3.36171 5.71147C3.75829 5.68249 4.10328 5.9805 4.13226 6.37709L4.52391 11.7375L4.52392 11.7376C4.57742 12.471 5.1883 13.0388 5.92285 13.0388H9.75838C10.4936 13.0388 11.1038 12.471 11.1573 11.7382L11.1573 11.7381L11.549 6.3771C11.5779 5.98051 11.9229 5.6825 12.3195 5.71147C12.7161 5.74044 13.0141 6.08542 12.9851 6.48201L12.5935 11.843C12.4851 13.328 11.2486 14.4788 9.75838 14.4788H5.92285C4.43331 14.4788 3.19616 13.3281 3.08774 11.8424L3.08774 11.8423L2.69609 6.48202C2.66711 6.08543 2.96512 5.74045 3.36171 5.71147Z"
+                                                      fill="#EA0F0B" />
+                                            </svg>
+                                        </button>
+                                    </div>
+
+
+
+                                    <!-- 'Other' Details Input -->
+                                    <ng-container formArrayName="beneficiaryList">
+                                        <div *ngFor="let vehicleControl2 of investmentsListForm(i).controls;let i2 = index" [formGroupName]="i2">
+                                            <div class="info-wrap">
+                                                <div class="info-item">
+                                                    <label for="name" class="beneficiary-label">Name<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="name"
+                                                           formControlName="name"
+                                                           placeholder="Enter Name"
+                                                           class="info-input"
+                                                           [ngClass]="{
+                                                        'red-border': vehicleControl2
+                                                          ?.get('name')
+                                                          ?.hasError('required') && (vehicleControl2.touched || submitted)
+                                                      }"/>
+                                                </div>
+                                                <div style="width: 372px !important">
+                                                    <label for="streetAddress" class="beneficiary-label">Street Address<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="streetAddress"
+                                                           name="streetAddress"
+                                                           class="info-input"
+                                                           formControlName="streetAddress"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('streetAddress')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"
+                                                           placeholder="Enter Street Address"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="streetAddress" class="beneficiary-label">City<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="city"
+                                                           name="city"
+                                                           placeholder="Enter City"
+                                                           class="info-input"
+                                                           formControlName="city"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('city')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="state" class="beneficiary-label">State<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="state"
+                                                           name="state"
+                                                           placeholder="Enter State"
+                                                           formControlName="state"
+                                                           class="info-input"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('state')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="zipCode" class="beneficiary-label">Zip Code<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="zipCode"
+                                                           name="zipCode"
+                                                           placeholder="Enter Zip Code"
+                                                           class="info-input"
+                                                           formControlName="zipCode"
+                                                           appNumeric
+                                                           maxlength="6"
+                                                           [ngClass]="{
+                                    'red-border': (vehicleControl2
+                                      ?.get('zipCode')
+                                      ?.hasError('required') || vehicleControl2
+                                      ?.get('zipCode')
+                                      ?.hasError('minlength')) && (vehicleControl2.touched || submitted)
+                                  }"/>
+                                                </div>
+                                                <div class="delete-icon">
+                                                    <button *ngIf="investmentsListForm(i).length == 1"
+                                                            type="button"
+                                                            (click)="removeVehicleListForInvestment(i)">
+                                                        <svg width="20"
+                                                             height="20"
+                                                             viewBox="0 0 16 16"
+                                                             fill="none"
+                                                             xmlns="http://www.w3.org/2000/svg">
+                                                            <path fill-rule="evenodd"
+                                                                  clip-rule="evenodd"
+                                                                  d="M9.16198 1.51954H6.52551C5.83693 1.51782 5.2325 1.97893 5.05382 2.64517C5.04987 2.65989 5.04639 2.67473 5.04339 2.68967L4.84073 3.69702H2.55105C2.15341 3.69702 1.83105 4.01938 1.83105 4.41702C1.83105 4.81467 2.15341 5.13702 2.55105 5.13702H13.13C13.5276 5.13702 13.85 4.81467 13.85 4.41702C13.85 4.01938 13.5276 3.69702 13.13 3.69702H10.844L10.6391 2.68837C10.6362 2.67402 10.6328 2.65976 10.629 2.64562C10.4513 1.981 9.84872 1.51954 9.16198 1.51954ZM9.37456 3.69702L9.23458 3.00785C9.22256 2.97914 9.194 2.95954 9.16198 2.95954H6.52448H6.522V2.95953C6.48894 2.95942 6.46044 2.97899 6.44824 3.00781L6.30958 3.69702H9.37456ZM3.36171 5.71147C3.75829 5.68249 4.10328 5.9805 4.13226 6.37709L4.52391 11.7375L4.52392 11.7376C4.57742 12.471 5.1883 13.0388 5.92285 13.0388H9.75838C10.4936 13.0388 11.1038 12.471 11.1573 11.7382L11.1573 11.7381L11.549 6.3771C11.5779 5.98051 11.9229 5.6825 12.3195 5.71147C12.7161 5.74044 13.0141 6.08542 12.9851 6.48201L12.5935 11.843C12.4851 13.328 11.2486 14.4788 9.75838 14.4788H5.92285C4.43331 14.4788 3.19616 13.3281 3.08774 11.8424L3.08774 11.8423L2.69609 6.48202C2.66711 6.08543 2.96512 5.74045 3.36171 5.71147Z"
+                                                                  fill="#EA0F0B" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+
+                <div class="m-1" *ngIf="selectedAssets?.business?.length > 0">
+                    <form [formGroup]="form">
+                        <div formArrayName="business" class="asset-wrap">
+                            <h2 class="asset-heading">Business</h2>
+                            <div class="flex flex-wrap justify-between gap-2 mt-4">
+                                <div class="asset-item" *ngFor="let bankControl of businessFormArray.controls;let i = index" [formGroupName]="i">
+                                    <div class="flex items-center gap-4">
+                                        <span class="asset-label">{{bankControl?.get('businessName')?.value }}</span>
+                                        <div class="beneficiary-wrap">
+                                                <mat-form-field style="width:100% !important" [ngClass]="{
+                                                      'red-border': bankControl
+                                                        ?.get('businessName')
+                                                        ?.hasError('required') && (bankControl.touched || submitted)
+                                                    }">
+                                                    <mat-select *ngIf="beneficiaryDuplicate.length>0" style="font-size: 14px"
+                                                                name="selectedBeneficiaryForBusiness[i]"
+                                                                [(ngModel)]="selectedBeneficiaryForBusiness[i]"
+                                                                (ngModelChange)="(selectedBeneficiaryForBusiness[i])"
+                                                                [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Add Transferee..">
+                                                        <mat-select-trigger>
+                                                            <div class="fieldWrapper customField">
+                                                                <span class="chipWrapper">
+                                                                    {{ getBeneficiaries(selectedBeneficiaryForBusiness[i]) }}
+                                                                    <button class="crossIconWrapper"
+                                                                            (click)="onRemovedBusiness(i)">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                                             width="16"
+                                                                             height="16"
+                                                                             viewBox="0 0 16 16"
+                                                                             fill="none">
+                                                                            <path d="M4 4L12 12"
+                                                                                  stroke="#68717C"
+                                                                                  stroke-width="1.5"
+                                                                                  stroke-linecap="round"
+                                                                                  stroke-linejoin="round" />
+                                                                            <path d="M12 4L4 12"
+                                                                                  stroke="#68717C"
+                                                                                  stroke-width="1.5"
+                                                                                  stroke-linecap="round"
+                                                                                  stroke-linejoin="round" />
+                                                                        </svg>
+                                                                    </button>
+                                                                </span>
+                                                            </div>
+                                                        </mat-select-trigger>
+                                                        <ng-container *ngFor="let topping of beneficiaryDuplicate; let i2 = index">
+                                                            <mat-option style="font-size: 14px; cursor: pointer"
+                                                                        [value]="topping.value"
+                                                                        (click)="beneficiarySelectedForBusiness(i,i2,topping?.value,topping?.name)">
+                                                                <span *ngIf="topping.value!=null">{{ topping.name }} | {{ topping.relationShip }}</span>
+                                                            </mat-option>
+
+                                                        </ng-container>
+                                                        <span style="
+                                                      cursor: pointer;
+                                                      color: #0d99ff;
+                                                      font-size: 14px;
+                                                      margin-left: 15px;
+                                                      cursor: pointer;">
+                                                            <a (click)="
+                                                                   addNewBeneficiaryForBusiness(selectedAssets.business[i], i)"
+                                                               href="javascript:void(0);">
+                                                                + Add New Transferee
+                                                            </a>
+                                                        </span>
+                                                    </mat-select>
+
+
+                                                    <mat-select *ngIf="beneficiaryDuplicate.length == 0" style="font-size: 14px"
+                                                                name="selectedBeneficiaryForBusiness[i]"
+                                                                [(ngModel)]="selectedBeneficiaryForBusiness[i]"
+                                                                (ngModelChange)="(selectedBeneficiaryForBusiness[i])"
+                                                                [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Add Transferee..">
+                                                        <ng-container>
+                                                            <mat-option style="font-size: 14px; cursor: pointer">
+                                                                <span style="
+                                      cursor: pointer;
+                                      color: #0d99ff;
+                                      font-size: 14px;
+                                      margin-left: 15px;
+                                      cursor: pointer;">
+                                                                    <a (click)="
+                              addNewBeneficiaryForBusiness(selectedAssets.business[i], i)"
+                                                                       href="javascript:void(0);">
+                                                                        + Add New Transferee
+                                                                    </a>
+                                                                </span>
+                                                            </mat-option>
+
+                                                        </ng-container>
+
+                                                    </mat-select>
+                                                </mat-form-field>
+                                        </div>
+
+                                        <!-- Delete Button, only show if more than one vehicle -->
+                                        <button *ngIf="businessFormArray.controls.length > 1"
+                                                type="button"
+                                                (click)="openLocationModal(i,'business')">
+                                            <svg width="20"
+                                                 height="20"
+                                                 viewBox="0 0 16 16"
+                                                 fill="none"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd"
+                                                      clip-rule="evenodd"
+                                                      d="M9.16198 1.51954H6.52551C5.83693 1.51782 5.2325 1.97893 5.05382 2.64517C5.04987 2.65989 5.04639 2.67473 5.04339 2.68967L4.84073 3.69702H2.55105C2.15341 3.69702 1.83105 4.01938 1.83105 4.41702C1.83105 4.81467 2.15341 5.13702 2.55105 5.13702H13.13C13.5276 5.13702 13.85 4.81467 13.85 4.41702C13.85 4.01938 13.5276 3.69702 13.13 3.69702H10.844L10.6391 2.68837C10.6362 2.67402 10.6328 2.65976 10.629 2.64562C10.4513 1.981 9.84872 1.51954 9.16198 1.51954ZM9.37456 3.69702L9.23458 3.00785C9.22256 2.97914 9.194 2.95954 9.16198 2.95954H6.52448H6.522V2.95953C6.48894 2.95942 6.46044 2.97899 6.44824 3.00781L6.30958 3.69702H9.37456ZM3.36171 5.71147C3.75829 5.68249 4.10328 5.9805 4.13226 6.37709L4.52391 11.7375L4.52392 11.7376C4.57742 12.471 5.1883 13.0388 5.92285 13.0388H9.75838C10.4936 13.0388 11.1038 12.471 11.1573 11.7382L11.1573 11.7381L11.549 6.3771C11.5779 5.98051 11.9229 5.6825 12.3195 5.71147C12.7161 5.74044 13.0141 6.08542 12.9851 6.48201L12.5935 11.843C12.4851 13.328 11.2486 14.4788 9.75838 14.4788H5.92285C4.43331 14.4788 3.19616 13.3281 3.08774 11.8424L3.08774 11.8423L2.69609 6.48202C2.66711 6.08543 2.96512 5.74045 3.36171 5.71147Z"
+                                                      fill="#EA0F0B" />
+                                            </svg>
+                                        </button>
+                                    </div>
+
+
+
+                                    <!-- 'Other' Details Input -->
+                                    <ng-container formArrayName="beneficiaryList">
+                                        <div *ngFor="let vehicleControl2 of businessListForm(i).controls;let i2 = index" [formGroupName]="i2">
+                                            <div class="info-wrap">
+                                                <div class="info-item">
+                                                    <label for="name" class="beneficiary-label">Name<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="name"
+                                                           formControlName="name"
+                                                           class="info-input"
+                                                           placeholder="Enter Name"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('name')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"/>
+                                                </div>
+                                                <div style="width: 372px !important">
+                                                    <label for="streetAddress" class="beneficiary-label">Street Address<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="streetAddress"
+                                                           name="streetAddress"
+                                                           formControlName="streetAddress"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('streetAddress')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"
+                                                           placeholder="Enter Street Address"
+                                                           class="info-input"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="streetAddress" class="beneficiary-label">City<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="city"
+                                                           name="city"
+                                                           class="info-input"
+                                                           placeholder="Enter City"
+                                                           formControlName="city"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('city')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="state" class="beneficiary-label">State<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="state"
+                                                           name="state"
+                                                           placeholder="Enter State"
+                                                           formControlName="state"
+                                                           class="info-input"
+                                                           [ngClass]="{
+        'red-border': vehicleControl2
+          ?.get('state')
+          ?.hasError('required') && (vehicleControl2.touched || submitted)
+      }"/>
+                                                </div>
+                                                <div class="info-item">
+                                                    <label for="zipCode" class="beneficiary-label">Zip Code<sup class="text-red-400">*</sup></label>
+                                                    <input type="text"
+                                                           id="zipCode"
+                                                           name="zipCode"
+                                                           placeholder="Enter Zip Code"
+                                                           formControlName="zipCode"
+                                                           class="info-input"
+                                                           appNumeric
+                                                           maxlength="6"
+                                                           [ngClass]="{
+                                    'red-border': (vehicleControl2
+                                      ?.get('zipCode')
+                                      ?.hasError('required') || vehicleControl2
+                                      ?.get('zipCode')
+                                      ?.hasError('minlength')) && (vehicleControl2.touched || submitted)
+                                  }"/>
+                                                </div>
+                                                <div class="delete-icon">
+                                                    <button *ngIf="businessListForm(i).length == 1"
+                                                            type="button"
+                                                            (click)="removeVehicleListForBusiness(i)">
+                                                        <svg width="20"
+                                                             height="20"
+                                                             viewBox="0 0 16 16"
+                                                             fill="none"
+                                                             xmlns="http://www.w3.org/2000/svg">
+                                                            <path fill-rule="evenodd"
+                                                                  clip-rule="evenodd"
+                                                                  d="M9.16198 1.51954H6.52551C5.83693 1.51782 5.2325 1.97893 5.05382 2.64517C5.04987 2.65989 5.04639 2.67473 5.04339 2.68967L4.84073 3.69702H2.55105C2.15341 3.69702 1.83105 4.01938 1.83105 4.41702C1.83105 4.81467 2.15341 5.13702 2.55105 5.13702H13.13C13.5276 5.13702 13.85 4.81467 13.85 4.41702C13.85 4.01938 13.5276 3.69702 13.13 3.69702H10.844L10.6391 2.68837C10.6362 2.67402 10.6328 2.65976 10.629 2.64562C10.4513 1.981 9.84872 1.51954 9.16198 1.51954ZM9.37456 3.69702L9.23458 3.00785C9.22256 2.97914 9.194 2.95954 9.16198 2.95954H6.52448H6.522V2.95953C6.48894 2.95942 6.46044 2.97899 6.44824 3.00781L6.30958 3.69702H9.37456ZM3.36171 5.71147C3.75829 5.68249 4.10328 5.9805 4.13226 6.37709L4.52391 11.7375L4.52392 11.7376C4.57742 12.471 5.1883 13.0388 5.92285 13.0388H9.75838C10.4936 13.0388 11.1038 12.471 11.1573 11.7382L11.1573 11.7381L11.549 6.3771C11.5779 5.98051 11.9229 5.6825 12.3195 5.71147C12.7161 5.74044 13.0141 6.08542 12.9851 6.48201L12.5935 11.843C12.4851 13.328 11.2486 14.4788 9.75838 14.4788H5.92285C4.43331 14.4788 3.19616 13.3281 3.08774 11.8424L3.08774 11.8423L2.69609 6.48202C2.66711 6.08543 2.96512 5.74045 3.36171 5.71147Z"
+                                                                  fill="#EA0F0B" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="btn-wrap">
+                <button class="back-btn" (click)="onCancel()">Cancel</button>
+                <button class="footer__button footer__button--save" (click)="onSaveNext()" [disabled]="getStatusOfButton()">{{ data.mode === 'complete' ? 'Complete' : 'Save' }}</button>
+            </div>
+        </div>
+    </div>
+</ng-container>
+
+
+<ng-container *ngIf="data.mode === 'success'">
+    <div class="transfer-personal-asset">
+        <div class="success-container">
+            <div class="success-message">
+                <img src="assets/images/brand/survey_complete.gif" alt="">
+                <h3 class="completed-text">Form Completed!</h3>
+                <p class="description">Thank you! Your form has been completed successfully.</p>
+                <button class="close-btn" (click)="onCancel(true)">Close Window</button>
+            </div>
+        </div>
+    </div>
+</ng-container>
+
+
+<ng-container *ngIf="data.mode === 'undo'">
+    <div class="transfer-personal-asset">
+        <div class="remove-wrapper">
+            <div class="remove-header">
+                <div class="header__title">Confirmation</div>
+                <div class="cursor-pointer" (click)="onCancel()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 6L18 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M18 6L6 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+            <div class="dialog-body">
+                <ng-container *ngIf="showPendingMessage">
+                    <p class="description">Are you sure you want to remove this from pending and move to available assets?</p>
+                </ng-container>
+    
+                <ng-container *ngIf="!showPendingMessage">
+                    <p class="description">Are you sure you want to remove this from completed and move to available assets?</p>
+                </ng-container>
+            </div>
+            <div class="remove-footer">
+                <button class="remove-footer__button remove-footer__button--cancel" (click)="onCancel()">No, Cancel</button>
+                <button class="remove-footer__button remove-footer__button--save !bg-[#EA0F0B]" (click)="onSuccess()">Yes, Remove</button>
+            </div>
+        </div>
+    </div>
+</ng-container>
+
+<!-- New Transferee Form -->
+<div class="transfer-personal-asset">
+    <div *ngIf="showNewTransfereeForm" class="backdrop">
+        <div class="new-transferee-form">
+            <form [formGroup]="newTransfereeForm">
+                <div class="field-row">
+                    <div class="field">
+                      <label>Name<sup class="text-red-400">*</sup></label>
+                      <input formControlName="name" type="text" placeholder="Enter Name" [ngClass]="{'invalid-field': newTransfereeForm.get('name')?.touched && newTransfereeForm.get('name')?.invalid}" />
+                      <div *ngIf="newTransfereeForm.get('name')?.touched && newTransfereeForm.get('name')?.invalid" class="error-message">*required</div>
+                    </div>
+                    <div class="field">
+                      <label>Street Address<sup class="text-red-400">*</sup></label>
+                      <input formControlName="streetAddress" type="text" placeholder="Enter Street Address" [ngClass]="{'invalid-field': newTransfereeForm.get('streetAddress')?.touched && newTransfereeForm.get('streetAddress')?.invalid}" />
+                      <div *ngIf="newTransfereeForm.get('streetAddress')?.touched && newTransfereeForm.get('streetAddress')?.errors?.['required']" class="error-message">*required</div>
+                    </div>
+                    <div class="field">
+                      <label>City<sup class="text-red-400">*</sup></label>
+                      <input formControlName="city" type="text" placeholder="Enter City" [ngClass]="{'invalid-field': newTransfereeForm.get('city')?.touched && newTransfereeForm.get('city')?.invalid}" />
+                      <div *ngIf="newTransfereeForm.get('city')?.touched && newTransfereeForm.get('city')?.invalid" class="error-message">*required</div>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>State<sup class="text-red-400">*</sup></label>
+                        <app-searchable-dropdown
+                          [items]="states"
+                          [displayKey]="'name'"
+                          [valueKey]="'value'"
+                          [placeholder]="'Select State'"
+                          [isSelected]="newTransfereeForm.get('state')?.value || 'OH'"
+                          (valueSelected)="newTransfereeForm.get('state')?.setValue($event)"
+                        ></app-searchable-dropdown>
+                        <div *ngIf="newTransfereeForm.get('state')?.touched && newTransfereeForm.get('state')?.invalid" class="error-message">*required</div>
+                    </div>
+                    <div class="field">
+                        <label>Zip Code<sup class="text-red-400">*</sup></label>
+                        <input formControlName="zip" appNumeric minlength="5" maxlength="6" required type="text" placeholder="Enter Zip Code" [ngClass]="{'invalid-field': newTransfereeForm.get('zip')?.touched && newTransfereeForm.get('zip')?.invalid}" />
+                        <div *ngIf="newTransfereeForm.get('zip')?.touched && newTransfereeForm.get('zip')?.invalid" class="error-message">
+                          <div *ngIf="newTransfereeForm.get('zip')?.errors?.['required']">*required</div>
+                          <div *ngIf="newTransfereeForm.get('zip')?.errors?.['minlength']">Zipcode must be 5 characters long.</div>
+                        </div>
+                    </div>                   
+                </div>
+                <div class="buttons">
+                    <button type="button" (click)="cancelNewTransfereeForm()">Cancel</button>
+                    <button type="button" (click)="saveNewTransferee()" [disabled]="newTransfereeForm.invalid">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

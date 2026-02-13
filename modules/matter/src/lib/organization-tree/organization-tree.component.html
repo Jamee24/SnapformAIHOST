@@ -1,0 +1,192 @@
+
+<div class="tree" id="FamilyTreeDiv">
+    <ul>
+        <li>
+            <div class="treeBox">
+
+                <span  class="{{decendentdata.descendent.gender}}">
+
+                <div class="w-8 h-8 p-2.5 bg-sky-50 rounded-[100px] border border-sky-500 flex-col justify-center items-center gap-2.5 inline-flex"><div _ngcontent-ng-c3965304447="" class="text-center text-sky-500 text-xs font-medium capitalize leading-tight">MW</div></div>
+                <div class="textContent">
+                    <h4 class="nameText">
+                        {{decendentdata.descendent.name}}
+                    </h4>
+                    <p class="descriptionText">
+                        {{decendentdata.descendent.age}}
+
+                        <svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="3" cy="3" r="3" fill="#CDD0D3"/>
+                        </svg>
+                            
+                        <span class="relationshipText">
+                            {{decendentdata.descendent.relationship}}
+                        </span>
+                    </p>
+                </div>  
+                </span>
+            </div>
+
+           <button type="button" class="collapseBtn" (click)="decendentdata.isChildrenVisible=!decendentdata.isChildrenVisible" > <span> {{decendentdata.children.length}}</span> 
+                <svg [class.rotated]="decendentdata.isChildrenVisible"    width="8" height="6" viewBox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.92878 4.46484L3.86478 1.40084L0.800781 4.46484" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <div  class="treeBox">
+                <span class="{{decendentdata.spouse.gender}}">
+                  <div class="w-8 h-8 p-2.5 bg-[#FFF7E7] rounded-[100px] border border-[#CC8A08] flex-col justify-center items-center gap-2.5 inline-flex"><div class="text-center text-[#CC8A08] text-xs font-medium capitalize leading-tight">MR</div></div>
+                    <div class="textContent">
+                        <h4 class="nameText">
+                            {{decendentdata.spouse.name}}
+                        </h4>
+                        <p class="descriptionText">
+                            {{decendentdata.spouse.age}}
+                            <svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="3" cy="3" r="3" fill="#CDD0D3"/>
+                            </svg>
+                            <span class="relationshipText">
+                                {{decendentdata.spouse.relationship}}
+                            </span>
+                        </p>
+                    </div>
+                </span>
+            </div>
+            
+            <ul *ngIf="decendentdata.isChildrenVisible">
+               
+               
+                <ng-container *ngFor="let data of decendentdata.children;let i = index">
+                    <li>
+
+                        <div class="mainBox">
+                            <div class="treeBox">
+                                <span class="{{data.gender}}">
+                                    <div class="w-8 h-8 p-2.5 bg-[#FFF7E7] rounded-[100px] border border-[#CC8A08] flex-col justify-center items-center gap-2.5 inline-flex"><div class="text-center text-[#CC8A08] text-xs font-medium capitalize leading-tight">PP</div></div>
+    
+                                    <div class="textContent">
+                                        <h4 class="nameText">
+                                            {{data.name}}
+                                        </h4>
+        
+                                        <p class="descriptionText">
+                                            {{data.age}}
+                                            <svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="3" cy="3" r="3" fill="#CDD0D3"/>
+                                            </svg>
+                                            <span class="relationshipText">
+                                                {{data.relationship}}
+                                            </span>
+                                        </p>
+                                    </div>
+                                    
+                                </span>
+                            </div>
+                            <div class="custodianBox" *ngIf="data?.custodian!=null">
+                                <h4 class="custodianName"> {{data?.custodian?.name}}</h4>
+                                <p class="custodianNumber">  {{data?.custodian?.phoneNumber}}</p>
+                            
+                            </div>           
+                        </div>
+                        
+
+                        
+                        <button type="button" class="collapseBtn" (click)="data.isChildrenVisile = !data.isChildrenVisile" *ngIf="data.children && data.children.length > 0" >
+                            <span>{{data.children.length}}</span>
+                            <svg [class.rotated]="decendentdata.isChildrenVisible" width="8" height="6" viewBox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6.92878 4.46484L3.86478 1.40084L0.800781 4.46484" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        
+
+                        <ul *ngIf="data.isChildrenVisile">
+                            
+                            <li *ngFor="let children of data.children;let i1 = index">
+                                
+                                
+                                <div class="treeBox">
+                                    <span class="{{children.gender}}">
+                                <div class="w-8 h-8 p-2.5 bg-[#FFF7E7] rounded-[100px] border border-[#CC8A08] flex-col justify-center items-center gap-2.5 inline-flex"><div class="text-center text-[#CC8A08] text-xs font-medium capitalize leading-tight">PP</div></div>
+
+                                <div class="textContent">
+                                    <h4 class="nameText">
+                                        {{children.name}}
+                                    </h4>
+    
+                                    <p class="descriptionText">
+                                        {{children.age}}
+                                        <svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="3" cy="3" r="3" fill="#CDD0D3"/>
+                                        </svg>
+                                        <span class="relationshipText">
+                                            {{children.relationship}}
+                                        </span>
+                                    </p>
+                                </div>
+                            </span>
+                                </div>
+
+                                <button type="button" class="collapseBtn" (click)="children.isChildrenVisile = !children.isChildrenVisile" *ngIf="children.children && children.children.length > 0" >
+                                    <span>{{data.children.length}}</span>
+                                    <svg [class.rotated]="decendentdata.isChildrenVisible" width="8" height="6" viewBox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M6.92878 4.46484L3.86478 1.40084L0.800781 4.46484" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+
+                                <ul *ngIf="children.isChildrenVisile">
+
+                                    <li *ngFor="let child of children.children;let i2 = index">
+                                        <div class="treeBox"  >
+                                            <span class="{{child.gender}}">
+
+                                <div class="w-8 h-8 p-2.5 bg-[#FFF7E7] rounded-[100px] border border-[#CC8A08] flex-col justify-center items-center gap-2.5 inline-flex"><div class="text-center text-[#CC8A08] text-xs font-medium capitalize leading-tight">PP</div></div>
+
+                                <div class="textContent">
+                                    <h4 class="nameText">
+                                        {{child.name}}
+                                    </h4>
+                                        <p class="descriptionText">
+                                            {{child.age}}
+                                            <svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="3" cy="3" r="3" fill="#CDD0D3"/>
+                                            </svg>
+                                            <span class="relationshipText">
+                                                {{child.relationship}}
+                                            </span>
+                                            </p>
+                                        </div>
+                                        </span>
+                                        </div>
+                                        <ul *ngIf="child.isChildrenVisile">
+                                            <li *ngFor="let ch of child.children;let i3 = index">
+                                                <div class="treeBox">
+                                                    <span class="{{ch.gender}}">
+                                                       <div class="w-8 h-8 p-2.5 bg-[#FFF7E7] rounded-[100px] border border-[#CC8A08] flex-col justify-center items-center gap-2.5 inline-flex"><div class="text-center text-[#CC8A08] text-xs font-medium capitalize leading-tight">PP</div></div>
+                                                        <div class="textContent">
+                                                            <h4 class="nameText">
+                                                                {{ch.name}}
+                                                            </h4>
+                                                                <p class="descriptionText">
+                                                                    {{ch.age}}
+                                                                    <svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                        <circle cx="3" cy="3" r="3" fill="#CDD0D3"/>
+                                                                    </svg>
+                                                                    <span class="relationshipText">
+                                                                        {{ch.relationship}}
+                                                                    </span>
+                                                                    </p>
+                                                                </div>
+                                                    </span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ng-container>
+            </ul>
+        </li>
+    </ul>
+</div>

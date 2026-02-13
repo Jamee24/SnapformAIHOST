@@ -1,0 +1,64 @@
+.confirmationHeading{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background-color: #EFF0F1;
+    border-bottom: 1px solid #E1E3E5;
+}
+
+.confirmationTitle{
+    font-size: 16px;
+    font-weight: 600;
+    color: #121B26;
+    font-family: 'Inter', sans-serif;
+}
+
+
+::ng-deep  .mat-mdc-dialog-container .mdc-dialog__surface {
+    border-radius: 15px !important;
+}
+
+.matterActionWrapper{
+    border-top: 1px solid #E1E3E5;
+}
+::ng-deep .mdc-dialog__actions{
+   padding: 14px 24px !important;}
+
+.dataText{
+    font-size: 16px;
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    line-height: 24px;
+    color: #111827;
+
+}
+
+.fontStyle{
+    font-family: 'Inter', sans-serif;
+}
+
+.cancelBtn{
+    font-family: 'Inter', sans-serif;
+    border: 1px solid #E1E3E5;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.matter-name {
+    font-size: 16px;
+   font-weight: 500;
+   font-family: "Inter", sans-serif;
+  }
+
+  .reopenBtn{
+    background-color: #0D99FF;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    border-radius: 8px;
+    color: #fff !important;
+  }
+  

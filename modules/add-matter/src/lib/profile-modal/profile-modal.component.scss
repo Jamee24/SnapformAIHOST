@@ -1,0 +1,59 @@
+.customHover{
+    transition: all ease-in-out 0.1s;
+}
+
+.customHover:hover{
+     border: 1px solid #0D99FF;
+}
+.customHover{
+    border: 1px solid #CDD0D3;
+}
+
+.customHover:focus{
+    border: 2px solid #0D99FF;
+}
+.border-filled{
+    border: 1px solid #041325;
+}
+
+.interFont{
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: #121B26 !important;
+}
+
+.border-grey {
+    border: 1px solid #CDD0D3;
+}
+
+.editText{
+    font-family: "Inter", sans-serif !important;
+}
+
+.btn-save{
+    font-family: "Inter", sans-serif !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+
+}
+
+.btn-cancel{
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #121B26 !important;
+}
+input{
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #121B26 !important;
+}
+
+input::placeholder {
+    font-family: "Inter", sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #ABB4BF !important;
+  }

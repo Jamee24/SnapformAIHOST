@@ -1,0 +1,6 @@
+{
+  "environmentName": "STAGE",
+  "backendUrl": "https://localhost",
+  "webApiKey": null,
+  "apiGateWayUrl": "https://qa-kps-public-api.taazaahost.com/graphql/"
+}

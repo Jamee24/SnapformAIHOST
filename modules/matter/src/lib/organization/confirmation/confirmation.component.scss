@@ -1,0 +1,291 @@
+
+.modalHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--Colors-Greyscale-200, #EFF0F1);
+    padding: 24px;
+}
+
+.modalTitle{
+    color: var(--Colors-Typography-Main, #121B26);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 150% */
+}
+
+
+.footerBtnsWrapper {
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #E1E3E5;
+  position: relative;
+  z-index: 9999;
+  background-color: #EFF0F1;
+}
+
+
+.btnCancel{
+    padding: 8px 12px;
+    border-radius: var(--Border-Radius-Medium, 8px);
+    border: 1px solid var(--Border-Border--1, #CDD0D3);
+    background: var(--Colors-Background-White, #FFF);
+    color: var(--Colors-Typography-Main, #121B26);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px; 
+    text-transform: capitalize;
+}
+
+.btnDelete {
+    padding: 8px 12px;
+    border-radius: var(--Border-Radius-Medium, 8px);
+    background: var(--Button-button-Alert, #EA0F0B);
+    color: var(--Colors-Background-White, #FFF);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px; /* 142.857% */
+    text-transform: capitalize;
+    font-family: Inter;
+    &:disabled {
+      background-color: #d6d6d6; /* Disabled background color */
+      color: #a9a9a9; /* Disabled text color */
+      border-color: #ccc; /* Disabled border color */
+      cursor: not-allowed; /* Cursor change for disabled state */
+      opacity: 0.65; /* Slightly transparent */
+    }
+}
+
+.btnInactive {
+    padding: 8px 12px;
+    border-radius: var(--Border-Radius-Medium, 8px);
+    background: var(--Button-button-Alert, #0D99FF);
+    color: var(--Colors-Background-White, #FFF);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px; /* 142.857% */
+    text-transform: capitalize;
+    font-family: Inter;
+    &:disabled {
+      background-color: #d6d6d6; /* Disabled background color */
+      color: #a9a9a9; /* Disabled text color */
+      border-color: #ccc; /* Disabled border color */
+      cursor: not-allowed; /* Cursor change for disabled state */
+      opacity: 0.65; /* Slightly transparent */
+    }
+}
+
+.modalContentWrapper{
+    padding: 24px 20px;
+}
+
+.modalContentWrapper h4{
+  color: var(--Text-Main, #111827);
+  font-feature-settings: 'clig' off, 'liga' off;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px; /* 150% */
+}
+
+
+.modalContentWrapper p {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: var(--Text-Main, #111827);
+  font-feature-settings: 'clig' off, 'liga' off;
+  font-family: Inter;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px; /* 157.143% */
+}
+
+
+.activeName{
+  font-weight: 500;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #ddd;
+  }
+
+  th {
+    background-color: #f2f2f2;
+    color: var(--Colors-Typography-800, #2E4360);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px; /* 166.667% */
+  }
+  th:first-child{
+    border-top-left-radius: 8px !important;
+  }
+
+  th:last-child{
+    border-top-right-radius: 8px !important;
+  }
+
+  tr:hover {
+    background-color: #f5f5f5;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  
+  td {
+    border: solid 1px #ddd;
+    border-style: none solid solid none;
+    padding: 0 10px 0 10px;
+    border-right: none;
+    color: var(--Colors-Typography-800, #2E4360);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; /* 166.667% */
+    
+  }
+
+
+  tbody tr td:nth-child(3){
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  td:nth-child(2){
+    font-weight: 500;
+  }
+
+  tr td:last-child{
+    border-right: solid 1px #ddd;
+  }
+
+  tr:last-child td:first-child { border-bottom-left-radius: 10px; }
+  tr:last-child td:last-child { border-bottom-right-radius: 10px; }
+
+  tr:first-child td { border-top-style: solid; }
+  tr td:first-child { border-left-style: solid; }
+
+  .selectAttorney{
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    }
+
+  .selectedAttorneyBtn{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 8px;
+      width: 100%;
+  }  
+
+  .dropdown ul {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dropdown ul li{
+   line-height: 20px;
+   padding: 8px 15px;
+  }
+  .dropdown ul li:hover{
+    background-color: #f2f2f2;
+  }
+  
+
+  .selectedAttorneyBtn{
+    border-radius: var(--Border-Radius-None, 0px);
+    border: 1px solid var(--Colors-Primary-Main, #0D99FF);
+    background: var(--Colors-Background-White, #FFF);
+    padding: 15px;
+
+  }
+
+  .selectedAttorneyList{
+    border-radius: var(--Border-Radius-None, 0px) var(--Border-Radius-None, 0px) var(--Border-Radius-Small, 6px) var(--Border-Radius-Small, 6px);
+    border: 1px solid var(--Border-Border-2, #E1E3E5);
+    background: #FFF;   
+    box-shadow: 0px 4px 8px 0px rgba(205, 208, 211, 0.20);
+    
+  }
+
+  .selectedAttorneyList {
+    visibility: hidden;
+    opacity: 0;
+    transition: ease-in-out 0.3s;
+  }
+
+  .selectedAttorneyList.show {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .rotate{
+    transform: rotate(180deg);
+  }
+
+
+  .attorneyTableWrapper{
+    overflow-y: auto;
+    max-height: 260px;
+  }
+
+  .error-message {
+    color: red; /* Example styling for the error message */
+    font-weight: bold;
+  }
+
+.attorney-list {
+  mat-form-field {
+    width: 100%;
+  }
+  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: transparent;
+  }
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+  ::ng-deep .mdc-line-ripple::before {
+    border-bottom: none;
+  }
+  ::ng-deep .mat-mdc-form-field-type-mat-select.mat-form-field-appearance-fill .mat-mdc-floating-label {
+    color: #2E4360;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  ::ng-deep .mat-mdc-select-value {
+    color: #2E4360;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+}

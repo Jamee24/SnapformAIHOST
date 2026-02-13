@@ -1,0 +1,100 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900 bg-opacity-50 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl bg-white rounded-xl shadow-2xl overflow-hidden font-sans">
+        <!-- Modal Header -->
+        <div
+            class="flex justify-between items-center bg-[#EFF0F1] border border-[#E1E3E5] px-[24px] py-[14px] rounded-tr-[16px] rounded-tl-[16px]">
+            <h2 class="text-[#121B26] text-[16px] font-[600] font-sans">Invite New User</h2>
+            <i-icon (click)="onClose()" [name]="'close'" class="w-6 h-6 text-[#68717C]"></i-icon>
+        </div>
+
+        <!-- Form Body -->
+        <form [formGroup]="inviteForm" class="p-6 space-y-4 max-h-[400px] overflow-y-auto">
+            <!-- Users FormArray -->
+                <div formArrayName="users" class="mb-8 flex flex-col gap-10">
+                    <div *ngFor="let userFormGroup of getUserControls(); let i = index"
+                        class="flex items-end gap-4" [formGroup]="userFormGroup">
+                        <!-- Full Name Input -->
+                        <!-- Removed fullName field and added firstName and lastName fields -->
+                        <div class="flex-1 w-full relative">
+                            <label [for]="'firstName-' + i" class="block site-control-label mb-1">
+                                First Name<span class="text-red-500 ml-1">*</span>
+                            </label>
+                            <input trimInput type="text" [id]="'firstName-' + i" formControlName="firstName" class="site-control-input"
+                                [ngClass]="{'!border-red-500': userFormGroup.get('firstName')?.invalid && userFormGroup.get('firstName')?.touched}"
+                                placeholder="e.g., John" />
+                            <div *ngIf="userFormGroup.get('firstName')?.invalid && userFormGroup.get('firstName')?.touched"
+                                class="text-red-500 text-xs mt-1 absolute -bottom-6">
+                                First Name is required.
+                            </div>
+                        </div>
+                        <div class="flex-1 w-full relative">
+                            <label [for]="'lastName-' + i" class="block site-control-label mb-1">
+                                Last Name<span class="text-red-500 ml-1">*</span>
+                            </label>
+                            <input trimInput type="text" [id]="'lastName-' + i" formControlName="lastName" class="site-control-input"
+                                [ngClass]="{'!border-red-500': userFormGroup.get('lastName')?.invalid && userFormGroup.get('lastName')?.touched}"
+                                placeholder="e.g., Doe" />
+                            <div *ngIf="userFormGroup.get('lastName')?.invalid && userFormGroup.get('lastName')?.touched"
+                                class="text-red-500 text-xs mt-1 absolute -bottom-6">
+                                Last Name is required.
+                            </div>
+                        </div>
+    
+                        <!-- Email Address Input -->
+                        <div class="flex-1 w-full relative">
+                            <label [for]="'email-' + i" class="block site-control-label mb-1">
+                                Email Address <span class="text-red-500 ml-1">*</span>
+                            </label>
+                            <input trimInput type="email" [id]="'email-' + i" formControlName="email" class="site-control-input"
+                                [ngClass]="{'!border-red-500': (userFormGroup.get('email')?.invalid && userFormGroup.get('email')?.touched) || (isDuplicateEmail(i) && userFormGroup.get('email')?.touched)}"
+                                placeholder="e.g., john.doe@example.com" />
+                            <div *ngIf="(userFormGroup.get('email')?.invalid && userFormGroup.get('email')?.touched) || (isDuplicateEmail(i) && userFormGroup.get('email')?.touched)"
+                                class="text-red-500 text-xs mt-1 absolute">
+                                <span *ngIf="userFormGroup.get('email')?.errors?.['required']">Email is required.</span>
+                                <span *ngIf="userFormGroup.get('email')?.errors?.['invalidEmail']">Please enter a valid email address.</span>
+                                <span *ngIf="userFormGroup.get('email')?.errors?.['domainMismatch']">
+                                    Only emails from {{userFormGroup.get('email')?.errors?.['domainMismatch']?.allowedDomain}} can be invited for this firm.
+                                    (e.g., {{userFormGroup.get('email')?.errors?.['domainMismatch']?.example}})
+                                </span>
+                                <span *ngIf="isDuplicateEmail(i) && userFormGroup.get('email')?.touched && !userFormGroup.get('email')?.errors">Duplicate not allowed.</span>
+                            </div>
+                        </div>
+    
+                        <!-- Delete button (only show if there's more than one user) -->
+                        <button *ngIf="users.length > 1" type="button" (click)="removeUser(i)"
+                            class="flex-shrink-0 flex items-center justify-center p-2 rounded-full text-gray-400 hover:bg-red-100 hover:text-red-500 transition-colors"
+                            aria-label="Remove user">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.3853 7.3197C15.7818 7.34867 16.0802 7.69365 16.0513 8.09021L15.562 14.7914C15.4333 16.5534 13.9659 17.9191 12.1978 17.9193H7.40283C5.69057 17.9192 4.2589 16.6374 4.0542 14.9545L4.03857 14.7904L3.54932 8.09021C3.52039 7.69379 3.81799 7.34888 4.21436 7.3197C4.61082 7.29073 4.9557 7.58834 4.98486 7.98474L5.4751 14.6859C5.549 15.6965 6.39048 16.4788 7.40283 16.4789H12.1978C13.2109 16.4787 14.0518 15.6958 14.1255 14.6859L14.6147 7.98474C14.6439 7.58847 14.989 7.29101 15.3853 7.3197ZM11.4517 2.08044C12.2285 2.08047 12.9105 2.60218 13.1118 3.35388C13.1156 3.36789 13.1187 3.38265 13.1216 3.39685L13.4067 4.80212H16.4116C16.8093 4.80212 17.1313 5.12422 17.1313 5.52185C17.1313 5.9195 16.8093 6.24158 16.4116 6.24158H3.18799C2.79049 6.24141 2.46826 5.91939 2.46826 5.52185C2.46828 5.12432 2.7905 4.80229 3.18799 4.80212H6.19775L6.47998 3.3988L6.49072 3.35388C6.69279 2.60044 7.37601 2.07903 8.15479 2.08044H11.4517ZM8.15283 3.5199C8.02931 3.51947 7.92175 3.5995 7.88525 3.71521L7.6665 4.80212H11.937L11.7153 3.7113C11.678 3.59828 11.5721 3.51992 11.4517 3.5199H8.15283Z" fill="#EA0F0B"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            <!-- "Invite More" button -->
+            <button type="button" (click)="addMoreUser()"
+                class="flex items-center text-[#0D99FF] hover:text-blue-500 transition-colors font-medium text-xs">
+                <svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-plus w-4 h-4 mr-1" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                Add More
+            </button>
+        </form>
+
+        <!-- Modal Footer -->
+        <div class="border-t border-[#E1E3E5] px-[24px] py-[20px] rounded-br-[16px] rounded-bl-[16px]">
+            <div class="flex justify-end space-x-4">
+                <button type="button" (click)="onClose()" class="site-btn-cancel">
+                    Cancel
+                </button>
+                <button (click)="onSubmit()" type="submit" [disabled]="isLoading || inviteForm.invalid" 
+                    class="site-btn-primary disabled:bg-gray-400 disabled:text-gray-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-gray-400"
+                    [ngClass]="isLoading ? 'disabled' : 'enabled'">
+                    Send Invite
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

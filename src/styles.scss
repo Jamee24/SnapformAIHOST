@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* You can add global styles to this file, and also import other style files */
+@import './assets/scss/base';
+@import './assets/scss/style';
+
+// =====================
+// Form INPUT (.site-input)
+// =====================
+
+.toast-title-spacing {
+  letter-spacing: 0.05em !important;
+  /* Adjust 0.05em to your preferred spacing */
+}
+
+.site-control-label {
+  @apply text-sm font-primary font-medium text-typo-900;
+}
+.site-control-input {
+  @apply w-full p-[9px] border rounded-[8px] focus:outline-none font-primary font-normal 
+         transition-colors duration-200 text-typo-900 placeholder-secondary-600/60
+         border-secondary-400;
+
+  // hover & focus only when NOT disabled
+  &:not(.disabled):hover,
+  &:not(.disabled):focus {
+    @apply border-primary-400;
+  }
+
+  &:disabled,
+  &.disabled {
+    @apply bg-secondary-100 cursor-not-allowed text-typo-400;
+  }
+
+  &::placeholder {
+    @apply text-secondary-600/60;
+  }
+}
+
+// =================
+// Buttons
+// =================
+.site-btn-cancel {
+  @apply px-[14px] py-[6px] 
+         text-typo-900 
+         border border-secondary-400 
+         rounded-[8px] 
+         bg-white 
+         hover:bg-secondary-200 
+         transition-colors duration-200;
+}
+.site-btn-primary {
+  @apply relative flex items-center justify-center 
+         px-[14px] py-[6px] 
+         font-primary font-medium
+         text-white 
+         rounded-[8px] 
+         transition-all duration-200;
+
+  &:not(:disabled):not(.disabled),
+  &.enabled {
+    @apply bg-primary-400 hover:bg-primary-500;
+  }
+
+  &:disabled,
+  &.disabled {
+    @apply bg-secondary-400 pointer-events-none;
+  }
+}
+
+// =================================
+// AUTH FORMS
+// =================================
+.auth-btn-primary {
+  @apply flex items-center justify-center w-full px-4 py-3 text-white font-primary font-medium text-sm rounded-full focus:outline-none;
+
+  &:disabled,
+  &.disabled {
+    @apply bg-gray-400 cursor-not-allowed;
+  }
+
+  &:not(:disabled):not(.disabled) {
+    @apply bg-sky-500 hover:bg-sky-600;
+  }
+}
+
+.sso-btn {
+  @apply w-full border-[1px] border-secondary-400 px-4 py-[9px] text-[#121B26] bg-white rounded-full
+       hover:bg-sky-500 
+       hover:text-[#fff] 
+       focus:outline-none;
+}
+
+// Complete Firm Details & Signup Form
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+.auth-input {
+  @apply w-full px-[12px] py-[10px]  
+  rounded-lg 
+  border border-secondary-400  hover:border-sky-400 focus:border-sky-400
+  font-primary font-normal text-sm text-secondary-900 placeholder-secondary-600/60
+  transition-colors duration-200 focus:outline-none tracking-normal;
+  background-color: #ffffff; 
+}
+
+.auth-select {
+  @apply w-full px-3 py-[9px] border border-secondary-400 rounded-lg focus:outline-none hover:border-sky-400 focus:border-secondary-600 transition-colors duration-200 appearance-none bg-white pr-8;
+}
+
+// Trial Expired Modal Styles
+.trial-expired-modal-panel {
+  .mat-mdc-dialog-container {
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  
+  .mat-mdc-dialog-surface {
+    background: transparent !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px !important;
+  }
+}

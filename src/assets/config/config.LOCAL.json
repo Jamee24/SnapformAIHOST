@@ -1,0 +1,15 @@
+{
+  "environmentName": "DEV",
+  "backendUrl": "https://localhost",
+  "webApiKey": null,
+  "apiGateWayUrl": "https://kps-dev-apigateway.taazaahost.com/graphql/",
+  "openingSurveyUrl": "",
+  "clientId": "",
+  "tenantId": "",
+  "remoteJs": "http://localhost:5600/remoteEntry.js",
+  "surveyUrl": "http://localhost:5600/",
+  "redirectURI": "http://localhost:5500",
+  "authority": "https://login.microsoftonline.com/",
+  "flagFeatureId": "cNrYL48cboLVDCrDskmSet"
+}
+

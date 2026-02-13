@@ -1,0 +1,421 @@
+﻿<form [formGroup]="matterForm" (ngSubmit)="onSubmit()">
+    <div class="kpModalHeader px-6 py-2.5 bg-zinc-100 border-b border-zinc-200 justify-start items-center gap-2 flex w-full">
+        <h2 class="grow shrink basis-0 text-gray-900 text-base font-semibold leading-normal editText">
+            {{ data.title }}
+        </h2>
+        <a href="javascript:void(0);"
+           class="h-[24px] inline-block"
+           mat-dialog-close>
+            <span aria-hidden="true" ng-reflect-name="close" ng-reflect-height="h-[24px]" ng-reflect-width="w-[24px]" role="icon" class="h-[24px] w-[24px] i-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                    <path d="M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </span>
+        </a>
+    </div>
+    <mat-dialog-content>
+        <div class="kpModalBody">
+
+            <div class="grid gap-x-5 gap-y-6 sm:grid-cols-6">
+                <div class="col-span-full">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText">Matter Name <sup class="text-red-400">*</sup></label>
+
+                    <div class="mt-1.5 relative">
+                        <span class="absolute top-[12px] left-0 flex items-center pointer-events-none z-20 pl-3 estText">Estate of </span>
+
+                        <input type="text"
+                               name="matterName"
+                               trimInput
+                               placeholder="Enter Decedent Name"
+                               class="block border-grey w-full rounded-md border-0 py-3 pr-3
+                               !pl-[6rem] text-gray-900 shadow-sm outline-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset
+                               focus:ring-primary-400 text-sm font-normal customHover"
+                               formControlName="matterName"
+                               [ngClass]="{'border-grey': matterForm.get('matterName')?.value}" />
+
+                    </div>
+                    <div *ngIf="
+              f['matterName']?.errors && (submitted || f['matterName']?.touched)
+            "
+                         class="invalid-feedback">
+                        <div class="alert alert-danger"
+                             *ngIf="f['matterName']!.errors!['required']"
+                             style="color: red; font-size: 12px">
+                            Matter Name is required.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText">Matter ID <sup class="text-red-400">*</sup></label>
+                    <div class="mt-1.5">
+                        <input type="text"
+                               name="matterId"
+                               trimInput
+                               placeholder="Enter Matter ID"
+                               class="block border-grey w-full rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal customHover"
+                               formControlName="matterId"
+                               minlength="4"
+                               maxlength="12"
+                               (keydown)="restrictInput($event)"
+                               [ngClass]="{'border-grey': matterForm.get('matterId')?.value}" />
+
+                        <div *ngIf="f['matterId']!=null && f['matterId']!.errors! != null && f['matterId']!.errors!['required']"
+                             class="invalid-feedback">
+                            <div class="alert alert-danger"
+                                 style="color: red; font-size: 12px">
+                                Matter ID is required.
+                            </div>
+                        </div>
+
+                        <div class="alert alert-danger"
+                             *ngIf="isMatterIdAlreadyPresent"
+                             style="color: red; font-size: 12px">
+                            Matter Id Already Present
+                        </div>
+                        <div class="alert alert-danger"
+                             *ngIf="f['matterId']!=null && f['matterId']!.errors! != null && f['matterId']!.errors!['minlength']"
+                             style="color: red; font-size: 12px">
+                            Minimum 4 characters required.
+                        </div>
+                        <div class="alert alert-danger"
+                             *ngIf="f['matterId']!=null && f['matterId']!.errors! != null && f['matterId']!.errors!['maxlength']"
+                             style="color: red; font-size: 12px">
+                            External Matter ID cannot be more than 12 characters.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText mb-1.5">Court Name</label>
+                    <app-searchable-dropdown [items]="courtList"
+                                             [displayKey]="'name'"
+                                             [placeholder]="'Select Court'"
+                                             [valueKey]="'iid'"
+                                             [isSelected]="matterDetail.courtId"
+                                             (valueSelected)="onCourtSelect($event)"></app-searchable-dropdown>
+                </div>
+
+
+
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText mb-1.5">Assigned Attorney</label>
+                    <app-searchable-dropdown [items]="attorneyList"
+                                             [displayKey]="'name'"
+                                             [placeholder]="'Select Attorney'"
+                                             [valueKey]="'iid'"
+                                             [isSelected]="matterDetail.attorneyId ? matterDetail.attorneyId : null"
+                                             (valueSelected)="onAttorneySelect($event)"></app-searchable-dropdown>
+
+                </div>
+
+                <ng-container formGroupName="address">
+                    <div class="col-span-full">
+                        <label class="block text-xs font-normal leading-tight text-gray-900 labelText">Street Address</label>
+                        <div class="mt-1.5">
+                            <input type="text"
+                                   trimInput
+                                   name="street"
+                                   placeholder="Enter Street Address"
+                                   class="block w-full !border-grey rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0  placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal customHover"
+                                   formControlName="street"
+                                   [ngClass]="{'!border-grey': addressControl['street'].value}" />
+                        </div>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-normal leading-tight text-gray-900">City</label>
+                        <div class="mt-1.5">
+                            <input type="text"
+                                   trimInput 
+                                   name="city"
+                                   placeholder="Enter City"
+                                   class="block border-grey w-full rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal customHover"
+                                   formControlName="city"
+                                   [ngClass]="{'border-grey': addressControl['city'].value}" />
+                        </div>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-normal leading-tight text-gray-900 labelText !mb-1.5">State</label>
+                        <app-searchable-dropdown [items]="states"
+                                                 [displayKey]="'name'"
+                                                 [placeholder]="'Select State'"
+                                                 [valueKey]="'value'"
+                                                 [isSelected]="this.matterDetail.openingSurvey.decedentInformation.decedentAddress.state ? this.matterDetail.openingSurvey.decedentInformation.decedentAddress.state : 'OH'"
+                                                 (valueSelected)="onStateSelect($event)"></app-searchable-dropdown>
+
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-normal leading-tight text-gray-900 labelText">Zip Code</label>
+                        <div class="mt-1.5">
+                            <input type="text"
+                                   trimInput
+                                   name="zipCode"
+                                   placeholder="Enter Zip Code"
+                                   class="block border-grey w-full rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal customHover"
+                                   formControlName="zipCode"
+                                   appNumeric
+                                   min="6"
+                                   maxlength="6"
+                                   [ngClass]="{'border-grey': addressControl['zipCode'].value}" />
+                        </div>
+                        <div *ngIf="
+  addressControl['zipCode']?.errors &&
+  ( submitted || addressControl['zipCode']?.touched)
+" class="invalid-feedback">
+
+                            <div class="alert alert-danger"
+                                 *ngIf="addressControl['zipCode']!.errors!['minlength']"
+                                 style="color: red; font-size: 12px">
+                                Zip Code must be at least 5 digits.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-normal leading-tight text-gray-900 labelText">County</label>
+                        <div class="mt-1.5">
+                            <input 
+                                type="text"
+                                trimInput
+                                name="county"
+                                placeholder="Enter County"
+                                class="block w-full border-grey rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal customHover"
+                                formControlName="county"
+                                [ngClass]="{'border-grey': addressControl['county'].value}"
+                            />
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-normal leading-tight text-gray-900 labelText">Post Office</label>
+                        <div class="mt-1.5">
+                            <input type="text"
+                                   trimInput
+                                   name="postalOffice"
+                                   placeholder="Enter Post Office"
+                                   class="block border-grey w-full rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal customHover"
+                                   formControlName="postalOffice" />
+                        </div>
+                    </div>
+                </ng-container>
+
+            </div>
+            <div class="grid gap-x-5 gap-y-6 sm:grid-cols-6 mt-6">
+                <div class="sm:col-span-3 block">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText">Date of Birth<sup class="text-red-400">*</sup></label>
+                    <div class="mt-1.5 relative">
+                        <input 
+                            type="text"
+                            name="email"
+                            placeholder="Enter Date of Birth"
+                            [max]="maxDate"
+                            class="block cursor-pointer border-grey w-full rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0  placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal customHover"
+                            formControlName="dateOfBirth"
+                            readonly
+                            required
+                            [matDatepicker]="dateOfBirthPicker"
+                            (click)="dateOfBirthPicker.open()"
+                            (dateChange)="onDateChangeBirth($event)"
+                            [ngClass]="{'border-grey': matterForm.get('dateOfBirth')?.value}"
+                        />
+                        <div *ngIf="f['dateOfBirth']?.errors && (submitted || f['dateOfBirth']?.touched)"
+                             class="invalid-feedback">
+                            <div *ngIf="f['dateOfBirth']!=null && f['dateOfBirth']!.errors! != null && f['dateOfBirth']!.errors!['required']" class="alert alert-danger"
+                                 style="color: red; font-size: 12px">
+                                Date of Birth is required.
+                            </div>
+                        </div>
+                        <a href="javascript:void(0);"
+                           class="absolute top-[1px] right-0 py-2.5 px-2.5 leading-none"
+                           (click)="$event.stopPropagation(); dateOfBirthPicker.open()">
+                            <span aria-hidden="true" ng-reflect-name="calendar-outline" role="icon" class="h-5 w-5 i-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" style="width:20px" width="100%" height="100%" viewBox="0 0 18 20" fill="none" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                                    <path d="M1.57812 7.83691H16.4314" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M12.7031 11.0918H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M9.00391 11.0918H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M5.29688 11.0918H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M12.7031 14.3301H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M9.00391 14.3301H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M5.29688 14.3301H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M12.3711 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M5.63672 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5319 2.9834H5.4758C3.02856 2.9834 1.5 4.34668 1.5 6.85259V14.394C1.5 16.9393 3.02856 18.3341 5.4758 18.3341H12.5242C14.9791 18.3341 16.5 16.9629 16.5 14.457V6.85259C16.5077 4.34668 14.9868 2.9834 12.5319 2.9834Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </span>
+                        </a>
+                        <mat-datepicker #dateOfBirthPicker></mat-datepicker>
+                    </div>
+                </div>
+
+                <div class="sm:col-span-3">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText">Date of Death<sup class="text-red-400">*</sup></label>
+                    <div class="mt-1.5 relative">
+                        <input 
+                            type="text"
+                            name="dateOfDate"
+                            placeholder="Enter Date of Death"
+                            [max]="maxDate"
+                            class="block cursor-pointer border-grey w-full rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0  placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal customHover"
+                            formControlName="dateOfDate"
+                            readonly
+                            required
+                            [matDatepicker]="dateOfDeathPicker"
+                            (click)="dateOfDeathPicker.open()"
+                            (dateChange)="onDateChange($event)"
+                            [ngClass]="{'border-grey': matterForm.get('dateOfDate')?.value}"
+                        />
+                        <div *ngIf="f['dateOfDate']?.errors && (submitted || f['dateOfDate']?.touched)"
+                             class="invalid-feedback">
+                            <div *ngIf="f['dateOfDate']!=null && f['dateOfDate']!.errors! != null && f['dateOfDate']!.errors!['required']" class="alert alert-danger"
+                                 style="color: red; font-size: 12px">
+                                Date of Death is required.
+                            </div>
+                        </div>
+
+                        <a href="javascript:void(0);"
+                           class="absolute top-[1px] right-0 py-2.5 px-2.5 leading-none"
+                           (click)="$event.stopPropagation(); dateOfDeathPicker.open()">
+                            <span aria-hidden="true" ng-reflect-name="calendar-outline" role="icon" class="h-5 w-5 i-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" style="width:20px" width="100%" height="100%" viewBox="0 0 18 20" fill="none" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                                    <path d="M1.57812 7.83691H16.4314" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M12.7031 11.0918H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M9.00391 11.0918H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M5.29688 11.0918H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M12.7031 14.3301H12.7108" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M9.00391 14.3301H9.01163" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M5.29688 14.3301H5.30459" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M12.3711 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M5.63672 1.66699V4.40931" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5319 2.9834H5.4758C3.02856 2.9834 1.5 4.34668 1.5 6.85259V14.394C1.5 16.9393 3.02856 18.3341 5.4758 18.3341H12.5242C14.9791 18.3341 16.5 16.9629 16.5 14.457V6.85259C16.5077 4.34668 14.9868 2.9834 12.5319 2.9834Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                            </span>
+                        </a>
+                        <mat-datepicker #dateOfDeathPicker></mat-datepicker>
+                    </div>
+                </div>
+
+                <div class="sm:col-span-3">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText">Case Number</label>
+                    <div class="mt-1.5">
+                        <input type="text"
+                               trimInput
+                               name="caseNumber"
+                               placeholder="Enter Case Number"
+                               maxlength="16"
+                               class="block border-grey w-full rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0  placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal customHover"
+                               formControlName="caseNumber"
+                               [ngClass]="{'border-grey': matterForm.get('caseNumber')?.value}" />
+                    </div>
+                </div>
+
+
+                <div class="sm:col-span-3">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText mb-1.5">Judge Name</label>
+                    <app-searchable-dropdown [items]="judgeList"
+                                             [displayKey]="'name'"
+                                             [placeholder]="'Select Judge'"
+                                             [valueKey]="'iid'"
+                                             [position]="'top'"
+                                             [readonly]="true"
+                                             [isSelected]="matterDetail.judgeId ? matterDetail.judgeId : null"
+                                             (valueSelected)="onJudgeSelect($event)"></app-searchable-dropdown>
+                </div>
+
+                <div class="sm:col-span-3">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText">Add Docket</label>
+                    <div class="mt-1.5 relative">
+                        <input type="text"
+                               trimInput
+                               name="docketField"
+                               (keyUp)="checkForDocketLink()"
+                               placeholder="Enter URL"
+                               class="block border-grey w-full rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0  placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal customHover"
+                               formControlName="docketField"
+                               [ngClass]="{'border-grey': matterForm.get('docketField')?.value}" />
+
+                    </div>
+                </div>
+                <div class="sm:col-span-3">
+                    <label class="block text-xs font-normal leading-tight text-gray-900 labelText">
+                        Signing Authority
+                        <span class="ml-1 align-middle"
+                              style="cursor: pointer; display: inline-block;"
+                              matTooltip="Select who (fiduciary or attorney) will sign court notices for Probate of Will, Inventory, and Account (Forms 2.2, 6.3, 13.5)"
+                              matTooltipClass="wide-tooltip">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="16"
+                                 height="16"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 style="vertical-align: middle;">
+                                <circle cx="12" cy="12" r="10" stroke="#1976d2" stroke-width="2" fill="#fff" />
+                                <text x="12"
+                                      y="16"
+                                      text-anchor="middle"
+                                      font-size="14"
+                                      fill="#1976d2"
+                                      font-family="Arial"
+                                      font-weight="bold">
+                                    i
+                                </text>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="inline-flex gap-2 mt-1.5 relative">
+                        <label class="ts-card-radio realative">
+                            <input type="radio"
+                                   formControlName="signingAuthority"
+                                   name="signingAuthority"
+                                   class="opacity-0 absolute"
+                                   [value]="'ATTORNEY'"
+                            />
+                            <span class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                                <span class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                                Attorney
+                            </span>
+                        </label>
+                        <label class="ts-card-radio realative">
+                            <input type="radio"
+                                   name="signingAuthority"
+                                   formControlName="signingAuthority"
+                                   class="opacity-0 absolute"
+                                   [value]="'FIDUCIARY'"
+                                />
+                            <span class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                                <span class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                                Fiduciary
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="!border-gray-200">
+        <div class="items-start gap-3 inline-flex p-2">
+            <button type="button"
+                    (click)="matterDetail.matterState=originalStateValue"
+                    class="h-[36px] px-4 py-2 bg-white rounded-lg border border-neutral-300 text-gray-900 text-sm font-medium capitalize hover:border-red-600 hover:bg-red-100 transition-all"
+                    mat-dialog-close>
+                Cancel
+            </button>
+            <button type="submit"
+                    class="px-4 py-2 bg-primary-400 rounded-lg text-white text-sm font-medium capitalize hover:bg-primary-500 transition-all">
+                Save
+            </button>
+        </div>
+    </mat-dialog-actions>
+</form>
+
+<style>
+  .wide-tooltip {
+    max-width: 350px;
+    white-space: normal;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+</style>

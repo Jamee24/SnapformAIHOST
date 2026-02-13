@@ -1,0 +1,182 @@
+<div class="flex items-center justify-between">
+  <h2 class="text-deep font-primary text-lg font-semibold">
+    Account Information
+  </h2>
+  <button (click)="edit()"
+    class="flex items-center gap-2 py-2 px-5 bg-primary rounded-md border-lighter cursor-pointer font-medium text-xs font-primary text-deep">
+    <i-icon [name]="'edit-pen'" [width]="'w-4'" [height]="'h-4'"></i-icon>
+    Edit
+  </button>
+</div>
+<div class="rounded-3xl border-lighter bg-primary p-6 mt-4">
+  <div class="grid grid-cols-4 gap-x-4 gap-y-8">
+    <div>
+      <h4 class="text-secondary font-primary text-sm font-medium mb-1">
+        Firm Name
+      </h4>
+      <ng-container *ngIf="!isProfileDataLoading; else skeleton">
+        <ng-container *ngIf="profileData?.tenantName; else noData">
+          <p class="text-deep font-primary text-sm font-medium">
+            {{ profileData.tenantName }}
+          </p>
+        </ng-container>
+      </ng-container>
+    </div>
+    <div>
+      <h4 class="text-secondary font-primary text-sm font-medium mb-1">
+        Contact Person
+      </h4>
+      <ng-container *ngIf="!isProfileDataLoading; else skeleton">
+        <ng-container *ngIf="profileData?.contactInformation; else noData">
+          <p class="text-deep font-primary text-sm font-medium">
+            {{ profileData.contactInformation }}
+          </p>
+        </ng-container>
+      </ng-container>
+    </div>
+    <div>
+      <h4 class="text-secondary font-primary text-sm font-medium mb-1">
+        Email
+      </h4>
+      <ng-container *ngIf="!isProfileDataLoading; else skeleton">
+        <ng-container *ngIf="profileData?.tenantEmail; else noData">
+          <p class="text-deep font-primary text-sm font-medium">
+            {{ profileData.tenantEmail }}
+          </p>
+        </ng-container>
+      </ng-container>
+    </div>
+    <div>
+      <h4 class="text-secondary font-primary text-sm font-medium mb-1">
+        Phone Number
+      </h4>
+
+      <ng-container *ngIf="!isProfileDataLoading; else skeleton">
+
+        <ng-container *ngIf="profileData?.phoneNumber; else noData">
+          <!-- Uncomment the line below when matterData is available -->
+          <!-- <p class="text-deep font-primary text-sm font-medium">
+                    {{ profileData.phoneNumber | phoneNumber }}
+                </p> -->
+          <p class="text-deep font-primary text-sm font-medium">
+            {{ profileData.phoneNumber | phoneNumber }}
+          </p>
+        </ng-container>
+      </ng-container>
+    </div>
+    <div>
+      <h4 class="text-secondary font-primary text-sm font-medium mb-1">
+        Address
+      </h4>
+
+      <ng-container *ngIf="!isProfileDataLoading; else skeleton">
+        <ng-container *ngIf="profileData?.tenantAddress; else noData">
+          <!-- Uncomment the line below when matterData is available -->
+          <!-- <p class="text-deep font-primary text-sm font-medium">
+                    {{ profileData.address | address }}
+                </p> -->
+          <p class="text-deep font-primary text-sm font-medium">
+            {{ profileData.tenantAddress }}
+          </p>
+        </ng-container>
+      </ng-container>
+    </div>
+    <div>
+      <h4 class="text-secondary font-primary text-sm font-medium mb-1">
+        Firm Size
+      </h4>
+
+      <ng-container *ngIf="!isProfileDataLoading; else skeleton">
+        <ng-container *ngIf="profileData?.tenantSize; else noData">
+          <p class="text-deep font-primary text-sm font-medium">
+            {{ profileData.tenantSize }}
+          </p>
+        </ng-container>
+      </ng-container>
+    </div>
+    <!-- <div>
+      <h4 class="text-secondary font-primary text-sm font-medium mb-1">
+        Firm Domain
+      </h4>
+
+      <ng-container *ngIf="!isProfileDataLoading; else skeleton">
+        <ng-container *ngIf="profileData?.tenantDomain; else noData">
+          <a href="javascript:void(0)" target="_blank"
+            class="text-brand font-primary text-sm font-normal bg-sidebar rounded-2xl px-3 py-1">{{
+            profileData.tenantDomain }}</a>
+        </ng-container>
+      </ng-container>
+    </div> -->
+    <ng-template #noData>
+      <p class="text-deep font-primary text-sm font-medium">N/A</p>
+    </ng-template>
+    <ng-template #skeleton>
+      <div class="h-5 bg-gray-100 w-3/4 rounded animate-pulse"></div>
+    </ng-template>
+  </div>
+</div>
+<div class="flex flex-col gap-4">
+  <div class="flex items-center justify-between mt-10">
+    <div class="flex items-center gap-2">
+      <h2 class="text-deep font-primary text-lg font-semibold">Locations</h2>
+      <i-icon [name]="'info-outline'" class="cursor-pointer" [appTooltip]="'Manage your firm’s office locations for attorney assignments and forms.'"
+        tooltipPosition="right"></i-icon>
+    </div>
+    <button
+      class="flex items-center gap-2 py-2 px-5 bg-primary rounded-md border-lighter cursor-pointer font-medium text-xs font-primary text-deep"
+      (click)="addItem()">
+      <i-icon [name]="'plus'" [width]="'w-4'" [height]="'h-4'"></i-icon>
+      Add Location
+    </button>
+  </div>
+  <div class="flex flex-wrap gap-6 w-full">
+    <ng-container *ngIf="locationsUI.length === 0; else locationList">
+      <div class="flex justify-center w-full">
+        <h2 class="h-[25vh] text-[28px] font-semibold flex justify-center items-center">
+          No Data Found!
+        </h2>
+      </div>
+    </ng-container>
+    <ng-template #locationList>
+      <div *ngFor="let location of locationsUI; let index = index">
+        <app-card 
+          [item]="location" 
+          [showMenuIcon]="true"
+          [menuOptions]="[ 
+              { label: 'Edit', icon: 'edit-pen' }, 
+              { label: 'Set as Primary', icon: 'complete-outline' }, 
+              { label: 'Delete', icon: 'trash-outline', danger: true } 
+            ]"
+          [currentAuthMode]="currentAuthMode"
+          [index]="index" 
+          [phoneNumberField]="'primary'" 
+          [showStatus]="true"
+          [hideAction]="true" 
+          (menuOptionSelected)="onMenuOptionSelected($event)">
+          <!-- <span title-icon>
+            <i-icon [name]="'location-circle'"></i-icon>
+          </span> -->
+          <span secondary-icon>
+            <i-icon [name]="'location-filled'"></i-icon>
+          </span>
+        </app-card>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+
+
+<app-account-info-modal *ngIf="showModal" [accountData]="profileData" (updated)="onProfileUpdated($event)"
+  (closed)="onModalClosed()">
+</app-account-info-modal>
+
+
+<!-- <app-edit-profile *ngIf="showModal" (closed)="onModalClosed()"></app-edit-profile> -->
+<!-- <app-change-password *ngIf="showModal" (closed)="onModalClosed()"></app-change-password> -->
+
+
+<!-- <app-edit-user-details *ngIf="showModal" [initialUserData]="" (updated)="onProfileUpdated($event)"
+    (closed)="onModalClosed()"></app-edit-user-details> -->
+<!-- <app-invite-user-modal *ngIf="showModal"(updated)="onProfileUpdated($event)"
+    (closed)="onModalClosed()"></app-invite-user-modal> -->

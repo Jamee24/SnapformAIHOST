@@ -1,0 +1,8 @@
+.pdfToolBar{
+  @apply bg-gray-700 text-white;
+  .pdfToolBarButton{
+    .toolbarButton {
+      @apply text-white;
+    }
+  }
+}

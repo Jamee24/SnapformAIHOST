@@ -1,0 +1,52 @@
+<div class="min-h-screen flex auth-container">
+  <div class="w-1/2 flex left-screen justify-center items-center">
+    <app-auth-left-screen></app-auth-left-screen>
+  </div>
+  <!-- Right Screen -->
+  <div class="w-1/2 px-5 py-5 flex flex-col justify-center items-center">
+    <div class="form-inner-screen max-w-[490px] w-full m-auto">
+      <h2 class="text-deep !text-[36px] font-primary font-semibold mb-6">
+        Login with Microsoft SSO
+      </h2>
+      <p class="font-primary text-base text-secondary-600 font-normal mb-6">
+        Enter your work email to continue
+      </p>
+      
+      <form [formGroup]="emailForm">
+        <div class="mb-6">
+          <label class="block font-medium font-primary text-base text-deep mb-2" for="email">
+            Work Email<span class="text-red-500 ml-1">*</span>
+          </label>
+          <input trimInput type="email" id="email" formControlName="email" placeholder="Enter your work email"
+            class="w-full auth-input"
+            [ngClass]="{
+              '!border-red-500': email?.invalid && email?.touched,
+              '!bg-gray-200 pointer-events-none opacity-70': email?.disabled
+            }" />
+          <div *ngIf="email?.invalid && email?.touched">
+            <span class="text-xs font-primary font-normal text-red-500" *ngIf="email?.errors?.['required']">
+              Email is required.
+            </span>
+            <span class="text-xs font-primary font-normal text-red-500" *ngIf="email?.errors?.['pattern']">
+              Please enter a valid email address.
+            </span>
+          </div>
+        </div>
+      </form>
+
+      <!-- Button -->
+      <button [disabled]="emailForm.invalid || isLoading" class="auth-btn-primary" (click)="onSignInWithMicrosoft()">
+        <span *ngIf="!isLoading">Login with Microsoft SSO</span>
+        <span *ngIf="isLoading">Processing...</span>
+      </button>
+
+      <!-- Footer -->
+      <p class="text-secondary-600 font-primary text-sm font-normal text-center mt-6">
+        <a href="javascript:void(0)" (click)="onBackToLogin()" class="font-medium text-sky-500">Back to Login</a>
+      </p>
+    </div>
+    <div class="w-full">
+      <app-footer></app-footer>
+    </div>
+  </div>
+</div>

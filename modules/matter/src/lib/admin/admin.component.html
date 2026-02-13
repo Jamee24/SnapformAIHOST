@@ -1,0 +1,483 @@
+<div class="py-5 px-8">
+    <app-sub-header
+        [config]="subHeaderConfig"
+        (selectedView)="handleViewChange($event)"
+        (inputChange)="handleInputChange($event)"
+        #subHeader
+    >
+    </app-sub-header>
+
+    <div class="tabs">
+        <div class="tooltip" *ngFor="let tab of tabs">
+            <button 
+                class="tab" 
+                [ngClass]="{ 'active': tab.id === activeTab }" 
+                [disabled]="tab.disabled" 
+                (click)="!tab.disabled && setActiveTab(tab.id)"
+            >
+                {{ tab.title }}
+                <span *ngIf="tab.count" class="tab-count" [ngClass]="{ 'active': tab.id === activeTab }">{{ tab.count }}</span>
+            </button>
+            <span *ngIf="tab.disabled" class="tooltip-text">{{ tab.tooltipMessage }}</span>
+        </div>
+    </div>      
+    <div class="mt-4">
+
+        <!-- Attorneys -->
+        <ng-container *ngIf="activeTab === 'attorneys'">
+            <div class="flex justify-between mb-4 mt-5">
+                <div class="flex items-start gap-3">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M8.06441 12.3008C5.36342 12.3008 3.06055 12.7089 3.06055 14.343C3.06055 15.9779 5.35119 16.3997 8.06441 16.3997C10.7639 16.3997 13.0683 15.9909 13.0683 14.3574C13.0683 12.7233 10.7783 12.3008 8.06441 12.3008Z"
+                                stroke="#0D99FF" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M14.4492 11.9785C15.5859 12.1476 16.3799 12.5464 16.3799 13.3679C16.3799 13.9322 16.0056 14.2993 15.4023 14.5283"
+                                stroke="#0D99FF" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M11.2616 6.79585C11.2616 8.56097 9.83047 9.99209 8.06535 9.99209C6.29952 9.99209 4.86914 8.56097 4.86914 6.79585C4.86914 5.02999 6.29952 3.59961 8.06535 3.59961C9.83047 3.59961 11.2616 5.02999 11.2616 6.79585Z"
+                                stroke="#0D99FF" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M12.9004 9.15793C14.0918 8.98873 14.9779 7.97015 14.9794 6.76724C14.9794 5.58377 14.1234 4.57379 12.9551 4.38086"
+                                stroke="#0D99FF" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <div class="flex flex-col">
+                        <h3 class="title mb-2">Attorneys</h3>
+                        <p class="description">Attorney can add or edit matter and manage organization level settings.
+                        </p>
+                    </div>
+                </div>
+                <button class="btn" (click)="addItem('attorney')">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.69337 3.16797C8.69337 2.75376 8.35759 2.41797 7.94337 2.41797C7.52916 2.41797 7.19337 2.75376 7.19337 3.16797V7.19533H3.16602C2.7518 7.19533 2.41602 7.53111 2.41602 7.94533C2.41602 8.35954 2.7518 8.69533 3.16602 8.69533H7.19337V12.7227C7.19337 13.1369 7.52916 13.4727 7.94337 13.4727C8.35759 13.4727 8.69337 13.1369 8.69337 12.7227V8.69533H12.7207C13.1349 8.69533 13.4707 8.35954 13.4707 7.94533C13.4707 7.53111 13.1349 7.19533 12.7207 7.19533H8.69337V3.16797Z" fill="white"/>
+                    </svg>
+                    <span>Add Attorney</span>
+                </button>
+            </div>
+            <ng-container *ngIf="attorneys.length === 0; else attorneysData">
+                <div class="no-data flex justify-center">
+                    <h2 class="title flex justify-center items-center">No Data Found!</h2>
+                </div>
+            </ng-container>
+            <ng-template #attorneysData>
+                <ng-container *ngIf="activeView === 'grid'">
+                    <div class="card-container">
+                        <ng-container *ngIf="(attorneysUI | filter: searchText: attorneyfilterKeys).length === 0; else attorneyList">
+                            <div class="no-data flex justify-center">
+                                <h2 class="title flex justify-center items-center">No Data Found!</h2>
+                            </div>
+                        </ng-container>
+                        <ng-template #attorneyList>
+                            <div *ngFor="let attorney of attorneysUI | filter: searchText: attorneyfilterKeys; let index = index;">
+                                <app-card
+                                    [item]="attorney"
+                                    [index]="index"
+                                    [hasAvatar]="true"
+                                    [showStatus]="true"
+                                    [hideAction]="true"
+                                    [phoneNumberField]="'secondary'"
+                                    (editClick)="editItem($event, 'attorney')"
+                                    (deleteClick)="deleteItem($event, 'attorney')"
+                                >
+                                    <span primary-icon>
+                                        <svg width="16" height="18" viewBox="0 0 16 18" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M12.8333 9.66798H9.99997C9.5833 9.58465 9.3333 9.33465 9.3333 9.00132C9.3333 8.66798 9.5833 8.33465 9.99997 8.33465H12.8333C13.1666 8.33465 13.5 8.58465 13.5 9.00132C13.5 9.41798 13.25 9.66798 12.8333 9.66798ZM12.8333 12.668H11C10.6666 12.668 10.3333 12.418 10.3333 12.0013C10.3333 11.668 10.5833 11.3347 11 11.3347H12.8333C13.1666 11.3347 13.5 11.5847 13.5 12.0013C13.5 12.418 13.1666 12.668 12.8333 12.668ZM8.91663 4.58464C8.91663 4.66797 8.8333 4.7513 8.8333 4.7513H7.3333C7.24997 4.7513 7.16663 4.66797 7.16663 4.58464V2.33464C7.16663 2.2513 7.24997 2.16797 7.3333 2.16797H8.8333C8.91663 2.16797 8.91663 2.2513 8.91663 2.33464V4.58464ZM8.5558 14.0738L3.14833 14.0813C3.065 14.0813 2.985 14.048 2.92583 13.9897C2.86667 13.9305 2.83333 13.8505 2.83333 13.7672C2.83333 12.6247 3.7675 11.4713 5.85167 11.4713C7.93663 11.4713 8.86997 12.6205 8.86997 13.7597C8.86997 13.933 8.72913 14.0738 8.5558 14.0738ZM5.85167 6.58463C6.93163 6.58463 7.80997 7.46299 7.80997 8.54298C7.80997 9.62298 6.93163 10.5013 5.85167 10.5013C4.77167 10.5013 3.89333 9.62298 3.89333 8.54298C3.89333 7.46299 4.77167 6.58463 5.85167 6.58463ZM12.1666 3.16797H10.1666V2.33464C10.1666 1.58464 9.5833 0.917969 8.8333 0.917969H7.3333C6.5833 0.917969 5.91667 1.5013 5.91667 2.33464V3.16797H4.08333C1.83333 3.16797 0.25 4.83464 0.25 7.16797V13.0847C0.25 15.418 1.83333 17.0847 4.08333 17.0847H12.1666C14.4166 17.0847 16 15.418 16 13.0847V7.16797C16 4.83464 14.4166 3.16797 12.1666 3.16797Z"
+                                                fill="#68717C" />
+                                        </svg>
+                                    </span>
+                                    <span secondary-icon>
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M7.61044 8.39431C10.9347 11.7176 11.6888 7.87292 13.8054 9.98799C15.8459 12.0279 17.0187 12.4367 14.4333 15.0213C14.1095 15.2815 12.052 18.4125 4.82115 11.1837C-2.41058 3.95398 0.718638 1.89435 0.978959 1.57061C3.57054 -1.02114 3.9722 0.15847 6.01273 2.19842C8.12929 4.3144 4.2862 5.071 7.61044 8.39431Z"
+                                                fill="#68717C" />
+                                        </svg>
+                                    </span>
+                                    <span ternary-icon>
+                                        <svg width="16" height="18" viewBox="0 0 16 18" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M7.99389 0.667969C11.8794 0.667969 15.0827 3.76621 15.0827 7.59943C15.0827 9.53104 14.3802 11.3243 13.2239 12.8443C11.9484 14.5209 10.3761 15.9817 8.60647 17.1283C8.20144 17.3933 7.83591 17.4133 7.39139 17.1283C5.61163 15.9817 4.03942 14.5209 2.77477 12.8443C1.61767 11.3243 0.916016 9.53104 0.916016 7.59943C0.916016 3.76621 4.11925 0.667969 7.99389 0.667969ZM7.99389 5.482C6.70906 5.482 5.66121 6.54113 5.66121 7.81526C5.66121 9.09939 6.70906 10.1094 7.99389 10.1094C9.27955 10.1094 10.3375 9.09939 10.3375 7.81526C10.3375 6.54113 9.27955 5.482 7.99389 5.482Z"
+                                                fill="#68717C" />
+                                        </svg>
+                                    </span>
+                                </app-card>
+                            </div>
+                        </ng-template>
+                    </div>
+                </ng-container>
+                <ng-container *ngIf="activeView === 'table'">
+                    <div class="ml-11">
+                        <app-table-listing
+                            [symbolInfo]="symbolInfo"
+                            [tableData]="attorneysTable"
+                            [filterData]="attorneysFilterConfig"
+                            (editClick)="editItem($event, 'attorney')"
+                            (deleteClick)="deleteItem($event, 'attorney')"
+                        ></app-table-listing>
+                    </div>
+                </ng-container>
+            </ng-template>
+        </ng-container>
+
+        <!-- Locations -->
+        <ng-container *ngIf="activeTab === 'locations'">
+            <div class="flex justify-between mb-4 mt-5">
+                <div class="flex items-start gap-3">
+                    <span class="icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.625 14.8535L9.62667 14.8618" stroke="#0D99FF" stroke-width="1.44"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M9.625 10.5508L9.62667 10.5591" stroke="#0D99FF" stroke-width="1.44"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M9.625 12.7246L9.62667 12.7329" stroke="#0D99FF" stroke-width="1.44"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12.6465 14.8535L12.6481 14.8618" stroke="#0D99FF" stroke-width="1.44"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12.6465 10.5508L12.6481 10.5591" stroke="#0D99FF" stroke-width="1.44"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12.6465 12.7246L12.6481 12.7329" stroke="#0D99FF" stroke-width="1.44"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M3.16211 17.1992H16.7923" stroke="#0D99FF" stroke-width="1.44"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M15.6685 17.1985V9.25584C15.6685 8.38098 14.9594 7.67188 14.0845 7.67188H8.20311C7.32824 7.67188 6.61914 8.38098 6.61914 9.25584V17.1985"
+                                stroke="#0D99FF" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M8.81162 5.33789L8.81242 5.34588M6.55859 5.33789L6.55937 5.34588" stroke="#0D99FF"
+                                stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M4.2832 17.1985V4.38556C4.2832 3.50911 4.99231 2.80078 5.86876 2.80078H9.55825C10.4347 2.80078 11.1439 3.50911 11.1439 4.38556V7.67187"
+                                stroke="#0D99FF" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <div class="flex flex-col">
+                        <h3 class="title mb-2">Locations</h3>
+                        <p class="description">Attorney can add or edit location for the court.</p>
+                    </div>
+                </div>
+                <button class="btn" (click)="addItem('location')">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.69337 3.16797C8.69337 2.75376 8.35759 2.41797 7.94337 2.41797C7.52916 2.41797 7.19337 2.75376 7.19337 3.16797V7.19533H3.16602C2.7518 7.19533 2.41602 7.53111 2.41602 7.94533C2.41602 8.35954 2.7518 8.69533 3.16602 8.69533H7.19337V12.7227C7.19337 13.1369 7.52916 13.4727 7.94337 13.4727C8.35759 13.4727 8.69337 13.1369 8.69337 12.7227V8.69533H12.7207C13.1349 8.69533 13.4707 8.35954 13.4707 7.94533C13.4707 7.53111 13.1349 7.19533 12.7207 7.19533H8.69337V3.16797Z" fill="white"/>
+                    </svg>
+                    <span>Add Location</span>
+                </button>
+            </div>
+            <ng-container *ngIf="locations.length === 0; else locationsData">
+                <div class="no-data flex justify-center">
+                    <h2 class="title flex justify-center items-center">No Data Found!</h2>
+                </div>
+            </ng-container>
+            <ng-template #locationsData>
+                <ng-container *ngIf="activeView === 'grid'">
+                    <div class="card-container">
+                        <ng-container *ngIf="(locationsUI | filter: searchText: locationfilterKeys).length === 0; else locationList">
+                            <div class="no-data flex justify-center">
+                                <h2 class="title flex justify-center items-center">No Data Found!</h2>
+                            </div>
+                        </ng-container>
+                        <ng-template #locationList>
+                            <div *ngFor="let location of locationsUI | filter: searchText: locationfilterKeys; let index = index;">
+                                <app-card
+                                    [item]="location"
+                                    [index]="index"
+                                    [phoneNumberField]="'primary'"
+                                    [showStatus]="true"
+                                    [hideAction]="true"
+                                    (editClick)="editItem($event, 'location')"
+                                    (deleteClick)="deleteItem($event, 'location')"
+                                >
+                                    <span title-icon>
+                                        <svg width="14" height="18" viewBox="0 0 14 18" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M6.99959 16.5C6.00086 16.5 0.75 12.2486 0.75 7.80274C0.75 4.3222 3.54758 1.5 6.99959 1.5C10.4516 1.5 13.25 4.3222 13.25 7.80274C13.25 12.2486 7.99832 16.5 6.99959 16.5Z"
+                                                stroke="#68717C" stroke-width="1.5" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M6.83719 8.32982C8.22229 9.71453 8.53651 8.11258 9.41841 8.99386C10.2686 9.84384 10.7573 10.0141 9.68007 11.091C9.54514 11.1995 8.68784 12.5041 5.67499 9.49207C2.66177 6.47969 3.96561 5.62151 4.07408 5.48661C5.1539 4.40672 5.32126 4.89822 6.17148 5.7482C7.05338 6.62986 5.45209 6.94511 6.83719 8.32982Z"
+                                                fill="#68717C" />
+                                        </svg>
+                                    </span>
+                                    <span secondary-icon>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 16 18" fill="none">
+                                            <path d="M7.99389 0.666016C11.8794 0.666016 15.0827 3.76426 15.0827 7.59748C15.0827 9.52909 14.3802 11.3224 13.2239 12.8423C11.9484 14.5189 10.3761 15.9797 8.60647 17.1264C8.20144 17.3914 7.83591 17.4114 7.39139 17.1264C5.61163 15.9797 4.03942 14.5189 2.77477 12.8423C1.61767 11.3224 0.916016 9.52909 0.916016 7.59748C0.916016 3.76426 4.11925 0.666016 7.99389 0.666016ZM7.99389 5.48004C6.70906 5.48004 5.66121 6.53918 5.66121 7.81331C5.66121 9.09744 6.70906 10.1074 7.99389 10.1074C9.27955 10.1074 10.3375 9.09744 10.3375 7.81331C10.3375 6.53918 9.27955 5.48004 7.99389 5.48004Z" fill="#68717C"/>
+                                        </svg>
+                                    </span>
+                                </app-card>
+                            </div>
+                        </ng-template>
+                    </div>
+                </ng-container>
+                <ng-container *ngIf="activeView === 'table'">
+                    <div class="ml-11">
+                        <app-table-listing
+                            [symbolInfo]="symbolInfo"
+                            [tableData]="locationsTable"
+                            [primaryIndex]="primaryIndex"
+                            [filterData]="locationsFilterConfig"
+                            (editClick)="editItem($event, 'location')"
+                            (deleteClick)="deleteItem($event, 'location')"
+                        ></app-table-listing>
+                    </div>
+                </ng-container>
+            </ng-template>
+        </ng-container>
+
+        <!-- Court -->
+        <ng-container *ngIf="activeTab === 'courts'">
+            <div class="flex justify-between mb-4 mt-5">
+                <div class="flex items-center gap-3">
+                    <span class="icon">
+                        <svg width="18" height="18" viewBox="0 0 17 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M14.2487 7.65969L14.2488 7.65995C14.2947 8.01907 14.5933 8.34616 15.011 8.34616H15.5419C15.6055 8.34616 15.7 8.40832 15.7 8.53847C15.7 8.66863 15.6055 8.73078 15.5419 8.73078H15.2883C14.8432 8.73078 14.525 9.10275 14.525 9.5077V16.3385C14.525 16.7434 14.8432 17.1154 15.2883 17.1154H15.5419C15.6055 17.1154 15.7 17.1775 15.7 17.3077C15.7 17.4378 15.6055 17.5 15.5419 17.5H0.658144C0.594532 17.5 0.5 17.4378 0.5 17.3077C0.5 17.1775 0.594533 17.1154 0.658144 17.1154H0.910872C1.35594 17.1154 1.67413 16.7434 1.67413 16.3385V9.5077C1.67413 9.10274 1.35594 8.73078 0.910872 8.73078H0.658144C0.594533 8.73078 0.5 8.66863 0.5 8.53847C0.5 8.40832 0.594532 8.34616 0.658144 8.34616H1.18813C1.60579 8.34616 1.90455 8.01911 1.95037 7.65971L1.95037 7.6597C2.32368 4.73117 4.52893 2.4322 7.27384 2.04527L7.27386 2.04527C7.66233 1.99049 7.94142 1.65412 7.94142 1.27009V0.692307C7.94142 0.561673 8.03553 0.5 8.09956 0.5H8.10044C8.16321 0.5 8.25771 0.561262 8.25771 0.692307V1.2701C8.25771 1.65411 8.53678 1.9905 8.92526 2.04528L8.99493 1.55125L8.92527 2.04528C11.6695 2.43222 13.8754 4.73123 14.2487 7.65969ZM1.99042 16.3385C1.99042 16.7434 2.30862 17.1154 2.75368 17.1154H4.04539C4.49047 17.1154 4.80865 16.7434 4.80865 16.3385V9.5077C4.80865 9.10274 4.49046 8.73078 4.04539 8.73078H2.75368C2.30863 8.73078 1.99042 9.10272 1.99042 9.5077V16.3385ZM8.25771 16.3385C8.25771 16.7434 8.57587 17.1154 9.02096 17.1154H10.3118C10.7569 17.1154 11.0751 16.7434 11.0751 16.3385V9.5077C11.0751 9.10275 10.7569 8.73078 10.3118 8.73078H9.02096C8.57588 8.73078 8.25771 9.10275 8.25771 9.5077V16.3385ZM5.12494 16.3385C5.12494 16.7434 5.44315 17.1154 5.8882 17.1154H7.17816C7.62325 17.1154 7.94142 16.7434 7.94142 16.3385V9.5077C7.94142 9.10275 7.62325 8.73078 7.17816 8.73078H5.8882C5.44315 8.73078 5.12494 9.10272 5.12494 9.5077V16.3385ZM11.3922 16.3385C11.3922 16.7434 11.7104 17.1154 12.1555 17.1154H13.4454C13.8905 17.1154 14.2087 16.7434 14.2087 16.3385V9.5077C14.2087 9.10275 13.8905 8.73078 13.4454 8.73078H12.1555C11.7104 8.73078 11.3922 9.10275 11.3922 9.5077V16.3385Z"
+                                fill="#0D99FF" stroke="#0D99FF" />
+                        </svg>
+                    </span>
+                    <h3 class="title">Court</h3>
+                </div>
+                <button class="btn" (click)="addItem('court')">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M8.69337 3.16797C8.69337 2.75376 8.35759 2.41797 7.94337 2.41797C7.52916 2.41797 7.19337 2.75376 7.19337 3.16797V7.19533H3.16602C2.7518 7.19533 2.41602 7.53111 2.41602 7.94533C2.41602 8.35954 2.7518 8.69533 3.16602 8.69533H7.19337V12.7227C7.19337 13.1369 7.52916 13.4727 7.94337 13.4727C8.35759 13.4727 8.69337 13.1369 8.69337 12.7227V8.69533H12.7207C13.1349 8.69533 13.4707 8.35954 13.4707 7.94533C13.4707 7.53111 13.1349 7.19533 12.7207 7.19533H8.69337V3.16797Z"
+                            fill="white" />
+                    </svg>
+                    <span>Add Court</span>
+                </button>
+            </div>
+            <ng-container *ngIf="courts.length === 0; else courtsData">
+                <div class="no-data flex justify-center">
+                    <h2 class="title flex justify-center items-center">No Data Found!</h2>
+                </div>
+            </ng-container>
+            <ng-template #courtsData>
+                <ng-container *ngIf="activeView === 'grid'">
+                    <div class="card-container">
+                        <ng-container *ngIf="(courtsUI | filter: searchText: courtsfilterKeys).length === 0; else courtsList">
+                            <div class="no-data flex justify-center">
+                                <h2 class="title flex justify-center items-center">No Data Found!</h2>
+                            </div>
+                        </ng-container>
+                        <ng-template #courtsList>
+                            <div *ngFor="let court of courtsUI | filter: searchText: courtsfilterKeys; let index = index;">
+                                <app-card 
+                                    [item]="court" 
+                                    [hideAction]="true" 
+                                    [hideDeleteAction]="true"
+                                    [index]="index"
+                                    [phoneNumberField]="'secondary'" 
+                                    (editClick)="editItem($event, 'court')"
+                                    (deleteClick)="deleteItem($event, 'court')"
+                                >
+                                    <span title-icon>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none">
+                                            <path d="M3.91564 10.0547H7.1851V11.4713H3.91564V10.0547Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M6.57691 17.5586H4.52521V11.4698H6.57691V17.5586Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M3.91564 17.5586H7.1851V18.9752H3.91564V17.5586Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M10.5452 10.0547H13.8147V11.4713H10.5452V10.0547Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M13.2041 17.5586H11.1524V11.4698H13.2041V17.5586Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M10.5452 17.5586H13.8147V18.9752H10.5452V17.5586Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M17.1714 10.0547H20.4409V11.4713H17.1714V10.0547Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M19.8316 17.5586H17.7799V11.4698H19.8316V17.5586Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M17.1714 17.5586H20.4409V18.9752H17.1714V17.5586Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M2.8479 18.9746H21.5086V20.4227H2.8479V18.9746Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M22.3565 22H1.99997V20.4194H22.3565V22Z" stroke="#041325"
+                                                stroke-width="0.767634" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M21.0654 10.0566H3.28753V8.82841H21.0654V10.0566Z" stroke="#041325"
+                                                stroke-width="0.7" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path d="M21.0794 8.82504H22.1506L12.1783 2L2.21984 8.82504H3.29105"
+                                                stroke="#041325" stroke-width="0.767634" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M13.8112 7.4121H17.1679L12.1817 3.99609L7.20253 7.4121H10.5453"
+                                                stroke="#041325" stroke-width="0.767634" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </span>
+                                    <span primary-icon>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 16 18" fill="none">
+                                            <path d="M7.99389 0.666016C11.8794 0.666016 15.0827 3.76426 15.0827 7.59748C15.0827 9.52909 14.3802 11.3224 13.2239 12.8423C11.9484 14.5189 10.3761 15.9797 8.60647 17.1264C8.20144 17.3914 7.83591 17.4114 7.39139 17.1264C5.61163 15.9797 4.03942 14.5189 2.77477 12.8423C1.61767 11.3224 0.916016 9.52909 0.916016 7.59748C0.916016 3.76426 4.11925 0.666016 7.99389 0.666016ZM7.99389 5.48004C6.70906 5.48004 5.66121 6.53918 5.66121 7.81331C5.66121 9.09744 6.70906 10.1074 7.99389 10.1074C9.27955 10.1074 10.3375 9.09744 10.3375 7.81331C10.3375 6.53918 9.27955 5.48004 7.99389 5.48004Z" fill="#68717C"/>
+                                        </svg>
+                                    </span>
+                                </app-card>
+                            </div>
+                        </ng-template>
+                    </div>
+                </ng-container>
+                <ng-container *ngIf="activeView === 'table'">
+                    <div class="ml-11">
+                        <app-table-listing 
+                            [symbolInfo]="symbolInfo" 
+                            [tableData]="courtsTable"
+                            [hideDeleteAction]="true"
+                            [filterData]="courtsFilterConfig"
+                            (editClick)="editItem($event, 'court')"
+                            (deleteClick)="deleteItem($event, 'court')"
+                        ></app-table-listing>
+                    </div>
+                </ng-container>
+            </ng-template>
+        </ng-container>
+
+        <!-- Judge -->
+        <ng-container *ngIf="activeTab === 'judges'">
+            <div class="flex justify-between mb-4 mt-5">
+                <div class="flex items-center gap-3">
+                    <span class="icon">
+                        <svg width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M6.98712 11.7852C3.7641 11.7852 1.01172 12.2725 1.01172 14.224C1.01172 16.1756 3.74664 16.6804 6.98712 16.6804C10.2101 16.6804 12.9617 16.1923 12.9617 14.2415C12.9617 12.2907 10.2276 11.7852 6.98712 11.7852Z"
+                                stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M6.98645 9.00327C9.10153 9.00327 10.8158 7.28819 10.8158 5.17311C10.8158 3.05804 9.10153 1.34375 6.98645 1.34375C4.87137 1.34375 3.15627 3.05804 3.15627 5.17311C3.14915 7.28105 4.85233 8.99613 6.95947 9.00327H6.98645Z"
+                                stroke="#0D99FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <h3 class="title">Judge</h3>
+                </div>
+                <button class="btn" (click)="addItem('judge')">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M8.69337 3.16797C8.69337 2.75376 8.35759 2.41797 7.94337 2.41797C7.52916 2.41797 7.19337 2.75376 7.19337 3.16797V7.19533H3.16602C2.7518 7.19533 2.41602 7.53111 2.41602 7.94533C2.41602 8.35954 2.7518 8.69533 3.16602 8.69533H7.19337V12.7227C7.19337 13.1369 7.52916 13.4727 7.94337 13.4727C8.35759 13.4727 8.69337 13.1369 8.69337 12.7227V8.69533H12.7207C13.1349 8.69533 13.4707 8.35954 13.4707 7.94533C13.4707 7.53111 13.1349 7.19533 12.7207 7.19533H8.69337V3.16797Z"
+                            fill="white" />
+                    </svg>
+                    <span>Add Judge</span>
+                </button>
+            </div>
+            <ng-container *ngIf="judges.length === 0; else judgesData">
+                <div class="no-data flex justify-center">
+                    <h2 class="title flex justify-center items-center">No Data Found!</h2>
+                </div>
+            </ng-container>
+            <ng-template #judgesData>
+                <ng-container *ngIf="activeView === 'grid'">
+                    <div class="card-container">
+                        <ng-container *ngIf="(judgesUI | filter: searchText: judgesfilterKeys).length === 0; else judgesList">
+                            <div class="no-data flex justify-center">
+                                <h2 class="title flex justify-center items-center">No Data Found!</h2>
+                            </div>
+                        </ng-container>
+                        <ng-template #judgesList>
+                            <div *ngFor="let judge of judgesUI | filter: searchText: judgesfilterKeys; let index = index;">
+                                <app-card 
+                                    [item]="judge" 
+                                    [index]="index" 
+                                    [phoneNumberField]="'secondary'"
+                                    [hideAction]="true"
+                                    [hideDeleteAction]="true"
+                                    (editClick)="editItem($event, 'judge')"
+                                    (deleteClick)="deleteItem($event, 'judge')"
+                                >
+                                    <span title-icon>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none">
+                                            <path
+                                                d="M10.3884 20.6328H3.41264C3.18475 20.6328 3 20.8176 3 21.0455V21.5874C3 21.8152 3.18475 22 3.41264 22H10.3883C10.6162 22 10.801 21.8152 10.801 21.5874V21.0455C10.801 20.8176 10.6162 20.6328 10.3884 20.6328Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M9.17528 19.0352H4.62598C4.16533 19.0352 3.79192 19.4086 3.79192 19.8692V20.6317H10.0093V19.8692C10.0093 19.4086 9.63593 19.0352 9.17528 19.0352Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M8.36054 9.4707H3.4099C3.1835 9.4707 3 9.65425 3 9.88061V11.9761C3 12.2025 3.1835 12.386 3.4099 12.386H8.36054C8.58694 12.386 8.77049 12.2025 8.77049 11.9761V9.88061C8.77045 9.65421 8.5869 9.4707 8.36054 9.4707Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M6.56881 16.9175V12.3867H5.20163V16.9175C5.20163 17.295 5.50767 17.6011 5.88522 17.6011C6.26277 17.6011 6.56881 17.295 6.56881 16.9175Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M7.4636 9.4707H4.30677V12.386H7.4636V9.4707Z" stroke="#041325"
+                                                stroke-width="0.76" stroke-miterlimit="10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <path
+                                                d="M9.87368 13.402L10.956 14.4843C11.111 14.6394 11.3625 14.6394 11.5175 14.4843L12.0681 13.9338C12.2231 13.7787 12.2231 13.5273 12.0681 13.3722L11.4732 12.7773L9.87368 13.402Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M15.1021 14.4811C15.2572 14.6361 15.5086 14.6361 15.6636 14.4811L16.7386 13.406C15.9876 13.1152 15.3105 12.853 15.1354 12.7852L14.5515 13.369C14.3964 13.5241 14.3964 13.7755 14.5515 13.9306L15.1021 14.4811Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M16.0822 6.47572C15.201 6.49447 14.4494 6.1898 13.9507 5.91104C13.5637 5.6947 13.0927 5.69317 12.7059 5.90972C12.1999 6.1929 11.4325 6.5034 10.5332 6.47459C10.4618 6.4723 10.401 6.52904 10.4008 6.60051C10.4008 6.60135 10.4008 6.60224 10.4008 6.60308V9.15168C10.4008 10.6478 11.5722 12.0143 13.3445 12.0163C14.9222 12.0182 16.2131 10.7082 16.2131 9.13039V6.60308C16.2131 6.60264 16.2131 6.6022 16.2131 6.60176C16.2131 6.53081 16.1531 6.47423 16.0822 6.47572Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M18.5721 8.64208C18.4248 8.53133 18.3674 8.33962 18.4315 8.16686C18.4875 8.01583 18.518 7.85249 18.518 7.68203C18.518 7.35776 18.4074 7.05936 18.2218 6.8225C18.1038 6.67195 18.1038 6.46282 18.2218 6.31227C18.4074 6.07537 18.518 5.77701 18.518 5.45275C18.518 4.98972 18.2924 4.57958 17.9452 4.32593C17.6767 4.12975 17.3859 3.82448 17.169 3.46206C16.6082 2.5247 15.5279 1.51656 13.6132 2.255C13.4293 2.32591 13.225 2.32591 13.0411 2.255C11.1265 1.51656 10.0461 2.5247 9.48527 3.46206C9.27037 3.82126 8.98031 4.12782 8.70912 4.32593C8.36187 4.57962 8.13624 4.98976 8.13624 5.45275C8.13624 5.77701 8.2469 6.07541 8.4325 6.31227C8.55045 6.46282 8.55045 6.67195 8.4325 6.8225C8.2469 7.05936 8.13624 7.35776 8.13624 7.68203C8.13624 7.85281 8.16694 8.01644 8.22312 8.1677C8.28722 8.34026 8.22928 8.53145 8.08215 8.64208C7.80549 8.85013 7.59209 9.13725 7.47426 9.46965H8.36051C8.58691 9.46965 8.77045 9.65319 8.77045 9.87959V11.7999C8.91444 11.8312 9.06486 11.8453 9.21955 11.8393C9.92209 11.8123 10.5761 11.2995 10.8222 10.644C10.5503 10.1996 10.4009 9.68309 10.4009 9.14981V6.60121V6.59863C10.4009 6.52744 10.4598 6.4703 10.531 6.47264C11.4314 6.50205 12.1998 6.19114 12.7061 5.90768C13.0928 5.69122 13.5637 5.69275 13.9505 5.90901C14.4495 6.188 15.2022 6.49308 16.0843 6.47376C16.1551 6.47223 16.2131 6.52905 16.2131 6.59988V6.60121V9.12852C16.2131 9.65931 16.0665 10.1595 15.8125 10.5899C16.0421 11.2712 16.713 11.8115 17.4347 11.8393C18.4483 11.8784 19.2822 11.0683 19.2822 10.0634C19.2822 9.48221 19.0033 8.96634 18.5721 8.64208Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M15.1021 14.4809L14.5515 13.9303C14.528 13.9068 14.5084 13.8808 14.4921 13.8535C14.1402 14.0102 13.752 14.0974 13.3444 14.0969C12.8972 14.0964 12.4884 14.0089 12.127 13.8544C12.1107 13.8814 12.0914 13.907 12.068 13.9304L11.5175 14.4809C11.4934 14.505 11.4668 14.5249 11.4388 14.5415C11.8184 15.1302 12.4865 15.5419 13.3356 15.5429C14.1014 15.5438 14.7782 15.1391 15.1694 14.5348C15.1456 14.5195 15.1229 14.5017 15.1021 14.4809Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M14.8108 18.8064L13.9608 15.6376C13.8098 15.7109 13.6441 15.7517 13.4705 15.7515C13.2789 15.7512 13.1033 15.7099 12.9472 15.6367L12.0982 18.8019C12.0732 18.89 12.1144 18.9841 12.1909 19.0159C12.587 19.1806 13.0256 19.2724 13.4996 19.2731C13.9292 19.2736 14.3413 19.1834 14.7223 19.0187C14.7968 18.9865 14.8354 18.8926 14.8108 18.8064Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M6.56881 16.9188C6.56881 17.2964 6.26277 17.6024 5.88522 17.6024C5.88522 18.0081 5.88522 18.5205 5.88522 19.0393H8.37038V17.3737C8.37038 16.8171 8.15243 16.2828 7.76326 15.885L6.73319 14.832C6.67718 14.8853 6.62217 14.9421 6.56881 15.0022V16.9188Z"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M14.0825 21.9993C16.0533 21.9993 18.0503 21.9993 20.2053 21.9993C20.4944 21.9993 20.7288 21.765 20.7288 21.4758C20.7288 21.2997 20.7288 16.9566 20.7288 16.7808C20.7288 15.6694 20.0172 14.6978 19.1578 14.3441C18.9624 14.2684 15.29 12.8461 15.0988 12.7722C14.9875 12.7291 14.9136 12.622 14.9132 12.502L14.9124 11.5472C14.4624 11.8417 13.9253 12.0137 13.3484 12.0137C12.7124 12.0137 12.1542 11.8373 11.699 11.543V12.5002C11.699 12.6199 11.6415 12.6904 11.5753 12.7354L7.45614 14.3441C7.1726 14.4608 6.84869 14.6836 6.56877 14.9988V16.915C6.56877 17.2926 6.26273 17.5986 5.88518 17.5986C5.88518 18.0043 5.88518 18.5167 5.88518 19.0355H9.17524C9.63589 19.0355 10.0093 19.4089 10.0093 19.8695V20.632L10.3883 20.6322C10.6162 20.6322 10.801 20.8169 10.801 21.0448V21.5867C10.801 21.8146 10.6162 21.9993 10.3883 21.9993C11.156 21.9993 11.9154 21.9993 12.674 21.9993"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                            <path
+                                                d="M18.2436 19.7394V21.999C18.885 21.999 19.5374 21.999 20.2053 21.999C20.4944 21.999 20.7288 21.7646 20.7288 21.4755C20.7288 21.2993 20.7288 16.9562 20.7288 16.7805C20.7288 16.0068 20.3838 15.3011 19.8844 14.8242L18.8507 15.8808C18.4615 16.2786 18.2436 16.813 18.2436 17.3695V19.5244"
+                                                stroke="#041325" stroke-width="0.76" stroke-miterlimit="10"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </span>
+                                    <span primary-icon>
+                                        <svg width="16" height="16" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M16.9026 6.8512L12.4593 10.4642C11.6198 11.1302 10.4387 11.1302 9.59919 10.4642L5.11841 6.8512" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M15.9089 19C18.9502 19.0084 21 16.5095 21 13.4384V6.57001C21 3.49883 18.9502 1 15.9089 1H6.09114C3.04979 1 1 3.49883 1 6.57001V13.4384C1 16.5095 3.04979 19.0084 6.09114 19H15.9089Z" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>                                            
+                                    </span>
+                                </app-card>
+                            </div>
+                        </ng-template>
+                    </div>
+                </ng-container>
+                <ng-container *ngIf="activeView === 'table'">
+                    <div class="ml-11">
+                        <app-table-listing 
+                            [symbolInfo]="symbolInfo" 
+                            [tableData]="judgesTable"
+                            [hideDeleteAction]="true"
+                            [filterData]="judgesFilterConfig" 
+                            (editClick)="editItem($event, 'judge')"
+                            (deleteClick)="deleteItem($event, 'judge')"
+                        ></app-table-listing>
+                    </div>
+                </ng-container>
+            </ng-template>
+        </ng-container>
+    </div>
+</div>

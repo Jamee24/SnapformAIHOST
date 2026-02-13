@@ -1,0 +1,96 @@
+/* sonar-disable */
+body,
+html {
+  height: 100%;
+  width: 100%;
+  font-family: 'Arial Regular', Arial, sans-serif;
+  font-weight: 400;
+  color: $theme-gray-900;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: subpixel-antialiased;
+  -webkit-text-stroke: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+@font-face {
+  font-family: 'Arial Regular';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Arial Regular'), url('../../fonts/ARIAL.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Arial Italic';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Arial Italic'), url('../../fonts/ARIALI.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Arial Medium';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Arial Medium'), url('../../fonts/ArialMdm.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Arial Bold';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Arial Bold'), url('../../fonts/ARIALBD.woff') format('woff');
+}
+
+body {
+  // overflow-x: hidden;
+  // @include transition(all 500ms ease-in-out);
+  background-color: $white;
+}
+
+input[type='file'] {
+  cursor: pointer;
+
+  &::-webkit-file-upload-button {
+    cursor: pointer;
+  }
+}
+
+button,
+input {
+  &[type='button'],
+  &[type='submit'] {
+    cursor: pointer;
+  }
+}
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url('/assets/images/brand/Chevron.svg');
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 23px 23px;
+}
+
+.getStartedBox .mat-mdc-dialog-container .mdc-dialog__surface {
+  background: #fbfbfb !important;
+  border-radius: 10px !important;
+}
+
+.adjustedPosition ul li::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 15px; /* Adjusted top position */
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  background-color: #000;
+  border-radius: 50%;
+}
+/* sonar-enable */

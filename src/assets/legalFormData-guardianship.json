@@ -1,0 +1,52 @@
+[
+  {
+    "legalFormName": "PC-EGT-1.E",
+    "stage": "Opening",
+    "graphQLFormName": "openingSurvey1e",
+    "status": "yes",
+    "visible": true,
+    "blankFormUrl": "",
+    "title": "Entry Setting Hearing",
+    "isChecked": false
+  },
+  {
+    "legalFormName": "PC-G-15.2A",
+    "stage": "Opening",
+    "graphQLFormName": "openingSurvey152a",
+    "status": "yes",
+    "visible": true,
+    "blankFormUrl": "",
+    "title": "Guardian - Fiduciary's Acceptance",
+    "isChecked": false
+  },
+  {
+    "legalFormName": "PC-G-16.0C",
+    "stage": "Opening",
+    "graphQLFormName": "openingSurvey160c",
+    "status": "yes",
+    "visible": true,
+    "blankFormUrl": "",
+    "title": "Attention Applicants",
+    "isChecked": false
+  },
+  {
+    "legalFormName": "PC-G-17.0G",
+    "stage": "Opening",
+    "graphQLFormName": "openingSurvey170g",
+    "status": "yes",
+    "visible": true,
+    "blankFormUrl": "",
+    "title": "Applicant's Credibility Application",
+    "isChecked": false
+  },
+  {
+    "legalFormName": "PC-G-17.0C",
+    "stage": "Opening",
+    "graphQLFormName": "openingSurvey170g",
+    "status": "yes",
+    "visible": false,
+    "blankFormUrl": "",
+    "title": "Adult Guardianship Service Information",
+    "isChecked": false
+  }
+]

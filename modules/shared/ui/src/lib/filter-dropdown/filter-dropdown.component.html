@@ -1,0 +1,90 @@
+<div class="filter-container">
+    <button 
+        [disabled]="isDisabled" [class.pointer-events-none]="isDisabled" [class.opacity-50]="isDisabled"
+        *ngIf="!isSingleSelection" class="btn" [ngClass]="{'active': dropdownOpen}" (click)="toggleDropdown()">
+        <svg *ngIf="!dropdownOpen" width="14" height="12" viewBox="0 0 14 12" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M4.20492 2.62322C4.20492 2.00634 4.70499 1.50626 5.32188 1.50626H7.1491C7.76601 1.50626 8.2661 2.00636 8.2661 2.62322C8.2661 3.24008 7.76601 3.74018 7.1491 3.74018H5.32188C4.70499 3.74018 4.20492 3.2401 4.20492 2.62322ZM2.81564 3.37878H1.54736C1.13315 3.37878 0.797363 3.043 0.797363 2.62878C0.797363 2.21457 1.13315 1.87878 1.54736 1.87878H2.81232C3.13299 0.796114 4.13519 0.0062561 5.32188 0.0062561H7.1491C8.33577 0.0062561 9.338 0.79609 9.65869 1.87875H13.0669C13.4811 1.87875 13.8169 2.21454 13.8169 2.62875C13.8169 3.04297 13.4811 3.37875 13.0669 3.37875H9.65539C9.33116 4.45573 8.33172 5.24018 7.1491 5.24018H5.32188C4.13926 5.24018 3.13986 4.45573 2.81564 3.37878ZM7.22347 9.37575C7.22347 8.75886 7.72359 8.25874 8.34048 8.25874H9.29382C9.91063 8.25874 10.4108 8.75884 10.4108 9.37575C10.4108 9.99258 9.91065 10.4927 9.29382 10.4927H8.34048C7.72357 10.4927 7.22347 9.99256 7.22347 9.37575ZM8.34048 6.75874C7.15789 6.75874 6.15849 7.54317 5.83423 8.62008H1.54736C1.13315 8.62008 0.797363 8.95587 0.797363 9.37008C0.797363 9.7843 1.13315 10.1201 1.54736 10.1201H5.83085C6.15151 11.2028 7.15377 11.9927 8.34048 11.9927H9.29382C10.4805 11.9927 11.4828 11.2027 11.8034 10.12H13.067C13.4812 10.12 13.817 9.7842 13.817 9.36999C13.817 8.95578 13.4812 8.61999 13.067 8.61999H11.8C11.4757 7.54313 10.4763 6.75874 9.29382 6.75874H8.34048Z"
+                fill="#68717C" />
+        </svg>
+        <svg *ngIf="dropdownOpen" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+            fill="none">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M5.20516 4.62322C5.20516 4.00634 5.70524 3.50626 6.32212 3.50626H8.14934C8.76625 3.50626 9.26635 4.00636 9.26635 4.62322C9.26635 5.24008 8.76625 5.74018 8.14934 5.74018H6.32212C5.70524 5.74018 5.20516 5.2401 5.20516 4.62322ZM3.81588 5.37878H2.54761C2.13339 5.37878 1.79761 5.043 1.79761 4.62878C1.79761 4.21457 2.13339 3.87878 2.54761 3.87878H3.81256C4.13323 2.79611 5.13543 2.00626 6.32212 2.00626H8.14934C9.33601 2.00626 10.3382 2.79609 10.6589 3.87875H14.0672C14.4814 3.87875 14.8172 4.21454 14.8172 4.62875C14.8172 5.04297 14.4814 5.37875 14.0672 5.37875H10.6556C10.3314 6.45573 9.33196 7.24018 8.14934 7.24018H6.32212C5.1395 7.24018 4.14011 6.45573 3.81588 5.37878ZM8.22371 11.3758C8.22371 10.7589 8.72383 10.2587 9.34072 10.2587H10.2941C10.9109 10.2587 11.411 10.7588 11.411 11.3758C11.411 11.9926 10.9109 12.4927 10.2941 12.4927H9.34072C8.72382 12.4927 8.22371 11.9926 8.22371 11.3758ZM9.34072 8.75874C8.15813 8.75874 7.15873 9.54317 6.83447 10.6201H2.54761C2.13339 10.6201 1.79761 10.9559 1.79761 11.3701C1.79761 11.7843 2.13339 12.1201 2.54761 12.1201H6.83109C7.15175 13.2028 8.15401 13.9927 9.34072 13.9927H10.2941C11.4808 13.9927 12.483 13.2027 12.8037 12.12H14.0672C14.4815 12.12 14.8172 11.7842 14.8172 11.37C14.8172 10.9558 14.4815 10.62 14.0672 10.62H12.8002C12.4759 9.54313 11.4766 8.75874 10.2941 8.75874H9.34072Z"
+                fill="#0D99FF" />
+        </svg>
+        <span class="font-sans text-sm">Filter</span>
+        <span *ngIf="overallCount" class="outer-count">{{ overallCount }}</span>
+    </button>
+    <button [disabled]="isDisabled" [class.pointer-events-none]="isDisabled" [class.opacity-50]="isDisabled"
+        title="Export legal forms linked to a stage" *ngIf="isSingleSelection" class="btn" (click)="toggleDropdown()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M8.69931 2.71953C8.69931 2.33293 8.38591 2.01953 7.99931 2.01953C7.61271 2.01953 7.29931 2.33293 7.29931 2.71953V7.64569L6.21703 6.48015C5.95396 6.19685 5.51105 6.18044 5.22775 6.4435C4.94446 6.70656 4.92805 7.14948 5.19111 7.43277L7.48635 9.90458C7.6188 10.0472 7.80467 10.1283 7.99932 10.1283C8.19397 10.1283 8.37983 10.0472 8.51228 9.90457L10.8074 7.43276C11.0704 7.14945 11.054 6.70654 10.7707 6.44349C10.4874 6.18044 10.0445 6.19685 9.78144 6.48016L8.69931 7.64561V2.71953ZM3.57969 9.78211C3.57969 9.39551 3.26629 9.08211 2.87969 9.08211C2.49309 9.08211 2.17969 9.39551 2.17969 9.78211V10.8416C2.17969 12.3979 3.44176 13.66 4.99809 13.66H11.0009C12.5572 13.66 13.8193 12.3979 13.8193 10.8416V9.78211C13.8193 9.39551 13.5059 9.08211 13.1193 9.08211C12.7327 9.08211 12.4193 9.39551 12.4193 9.78211V10.8416C12.4193 11.6247 11.784 12.26 11.0009 12.26H4.99809C4.21496 12.26 3.57969 11.6247 3.57969 10.8416V9.78211Z"
+                fill="#68717C" />
+        </svg>
+        <span> Export Forms</span>
+    </button>
+    <div *ngIf="dropdownOpen" class="filter-dropdown-menu">
+        <div class="filters-wrap" *ngIf="!isSingleSelection">
+            <div class="flex justify-between">
+                <p>Filters</p>
+                <span (click)="clearAll()" style="cursor: pointer;">Clear All</span>
+            </div>
+        </div>
+        <div class="categories-container py-1">
+            <div *ngFor="let filter of tempFilters; let i = index; let first = first;" class="py-1">
+                <div (click)="toggleFilterOptions(i)" class="category-wrap" [ngStyle]="{'top': first ? '4px' : '0'}">
+                    <h4 class="category-name">
+                        {{ filter.label }}
+                    </h4>
+                    <div class="flex items-center gap-2">
+                        <span *ngIf="getCheckedCount(filter.options) &&  !isSingleSelection" class="count">
+                            {{ getCheckedCount(filter.options) }}
+                            <svg width="9" height="8" viewBox="0 0 9 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2.5 2L6.5 6" stroke="white" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M6.5 2L2.5 6" stroke="white" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                        <ng-container *ngIf="openFilterIndex !== i; else dropdownOpenIcon">
+                            <svg *ngIf="!isSingleSelection" width="8" height="6" viewBox="0 0 8 6" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6.92805 1.39999L3.86405 4.46399L0.800049 1.39999" stroke="#68717C"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </ng-container>
+                        <ng-template #dropdownOpenIcon>
+                            <svg *ngIf="!isSingleSelection" width="8" height="6" viewBox="0 0 8 6" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6.92781 4.46399L3.86381 1.39999L0.799805 4.46399" stroke="#041325"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </ng-template>
+                    </div>
+                </div>
+                <div *ngIf="openFilterIndex === i && !isSingleSelection" class="internal-dropdown">
+                    <div *ngFor="let option of filter.options">
+                        <label class="flex items-center">
+                            <input type="checkbox" [checked]="option.checked" (change)="onCheckboxChange(option)" />
+                            {{ option.label }}
+                        </label>
+                    </div>
+                </div>
+                <div *ngIf="isSingleSelection" class="internal-dropdown">
+                    <div *ngFor="let option of filter.options">
+                        <label class="flex gap-1 items-center" *ngIf="isSingleSelection">
+                            <input type="radio" [checked]="option.checked" (change)="onCheckboxChange(option)" />
+                            {{ option.label }}
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 mt-3">
+            <button class="btn-white" (click)="close()">Close</button>
+            <button *ngIf="!isSingleSelection" class="btn-primary" (click)="applyFilters()">Apply</button>
+            <button *ngIf="isSingleSelection" class="btn-primary" (click)="applyFilters()">Export</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="h-full flex flex-col py-4 px-10">
+  <div [class]="bannerVisible ? 'pt-[10px] px-[35px]' : ''">
+    <app-notification-banner #notificationBanner></app-notification-banner>
+  </div>
+  <div class="flex justify-between">
+    <app-tabs
+      [tabs]="tabItems"
+      [activeKey]="currentTab"
+      (tabChange)="onTabChange($event)"
+    >
+    </app-tabs>
+    <div class="flex gap-3">
+      <app-sub-header
+        [config]="subHeaderConfig"
+        (inputChange)="handleInputChange($event)"
+      >
+      </app-sub-header>
+      <app-filter-dropdown
+        [filters]="filters"
+        (filtersChanged)="onFiltersChanged($event)"
+      >
+      </app-filter-dropdown>
+      <app-button
+        label="Add Matter"
+        variant="primary"
+        iconPosition="left"
+        [disabled]="isReadOnlyMode"
+        (clickEvent)="openDialog()"
+      >
+        <i-icon [name]="'plus'" [width]="'w-4'" [height]="'h-4'"></i-icon>
+      </app-button>
+    </div>
+  </div>
+
+  <!-- Table Content -->
+  <div class="mt-6 flex-1 h-[calc(100vh-200px)]">
+    <app-table-view
+      [config]="tableConfig"
+      [isLoading]="isLoading"
+      (rowClick)="handleClick($event)"
+    >
+    </app-table-view>
+  </div>
+  <app-footer [showLegalLinks]="true"></app-footer>
+</div>

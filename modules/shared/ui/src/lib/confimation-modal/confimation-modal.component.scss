@@ -1,0 +1,97 @@
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #EFF0F1;
+  padding: 24px;
+}
+
+.modalTitle {
+  color: #121B26;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modalContentWrapper {
+    padding: 24px 20px;
+    height: 150px
+}
+
+.modalContentWrapper h4 {
+  color: #111827;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.modalContentWrapper p {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #111827;
+  font-family: Inter;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.footerBtnsWrapper {
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #E1E3E5;
+  position: relative;
+  z-index: 9999;
+  background-color: #EFF0F1;
+}
+
+.btnCancel {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #CDD0D3;
+  background: #FFF;
+  color: #121B26;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btnDelete {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #EA0F0B;
+  color: #FFF;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: Inter;
+  &:disabled {
+    background-color: #d6d6d6;
+    color: #a9a9a9;
+    border-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+}
+
+.btnInactive {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #0D99FF;
+  color: #FFF;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: Inter;
+  &:disabled {
+    background-color: #d6d6d6;
+    color: #a9a9a9;
+    border-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+}
+
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+    border-radius: 16px
+}

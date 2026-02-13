@@ -1,0 +1,181 @@
+// .add-attorney-wrapper{
+    
+// }
+
+.genearlInformation{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 24px;
+}
+
+.inputBoxWrapper{
+    display: flex;
+    flex-direction: column;
+}
+
+.inputBox{
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: var(--Border-Radius-Medium, 8px);
+    border: 1px solid var(--Colors-Greyscale-Main, #CDD0D3);
+    background: var(--Colors-Background-White, #FFF);
+}
+
+.inputBox input{
+    width: 100%;
+    border: none;
+    outline: none;
+    line-height: 2;
+}
+
+label {
+    display: inline-block;
+    line-height: 1.5; /* Adjust line height as needed for vertical alignment */
+    color: var(--Text-Main, #121B26);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; /* 166.667% */
+}
+
+span {
+    display: inline-block;
+    vertical-align: text-top;
+   
+}
+
+svg {
+    vertical-align: middle;
+}
+
+.modalHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--Colors-Greyscale-200, #EFF0F1);
+    padding: 24px;
+}
+
+.modalTitle{
+    color: var(--Colors-Typography-Main, #121B26);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 150% */
+}
+
+
+.inputBox select{
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.addressInformationWrapper{
+        padding: 0 24px 0 24px;
+ }
+
+.statusWrapper{
+        padding: 0 24px 24px 24px;
+ }
+
+::placeholder {
+    color: var(--Colors-Typography-300, #ABB4BF);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+
+  .stateSelect{
+    color: var(--Colors-Typography-500, #6D7B90);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px; /* 200% */
+  }
+
+
+  .radioBtnsWrapper{
+    display:flex ;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 32px;
+  }
+
+  .radioBtn{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .radioBtn label{
+    color: var(--Text-Subheading, #2E4360);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px; 
+  }
+ 
+
+  .radioBtn input[type="radio"]:checked + label {
+    font-weight: 500;
+}
+
+
+.footerBtnsWrapper{
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #E1E3E5;
+}
+
+
+.btnCancel{
+    padding: 8px 12px;
+    border-radius: var(--Border-Radius-Medium, 8px);
+    border: 1px solid var(--Border-Border--1, #CDD0D3);
+    background: var(--Colors-Background-White, #FFF);
+    color: var(--Colors-Typography-Main, #121B26);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px; 
+    text-transform: capitalize;
+}
+
+.btnSave{
+    padding: 8px 12px;
+    border-radius: var(--Border-Radius-Medium, 8px);
+    background: var(--Button-button-Primary, #0D99FF);
+    color: var(--Colors-Background-White, #FFF);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px; /* 142.857% */
+    text-transform: capitalize;
+    font-family: Inter;
+    &:disabled {
+        background-color: #cccccc; /* Disabled background color */
+        color: #666666; /* Disabled text color */
+        border: 1px solid #aaaaaa; /* Disabled border color */
+        cursor: not-allowed; /* Change cursor to indicate it's not clickable */
+    }
+}

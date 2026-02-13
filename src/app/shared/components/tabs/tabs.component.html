@@ -1,0 +1,25 @@
+<div class="rounded-lg border border-[#E1E3E5] inline-flex p-1">
+  <button
+    *ngFor="let tab of tabs"
+    type="button"
+    [disabled]="tab.disabled"
+    (click)="onTabClick(tab)"
+    [ngClass]="{
+      '!bg-[#0D99FF] text-white rounded-md': isActive(tab.key),
+      'opacity-50 cursor-not-allowed': tab.disabled
+    }"
+    class="cursor-pointer flex gap-2 px-3 py-1.5 bg-white font-sans font-medium text-sm">
+    
+    <!-- Tab Label -->
+    <span>{{ tab.label }}</span>
+    
+    <!-- Optional Count Badge -->
+    <span 
+      [ngClass]="{
+        'bg-white text-[#0D99FF]': isActive(tab.key),
+      }"
+      class="bg-gray-100 px-2 rounded-full font-sans text-[10px]">
+      {{ tab.count || 0 }}
+    </span>
+  </button>
+</div>

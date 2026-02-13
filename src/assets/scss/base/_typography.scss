@@ -1,0 +1,205 @@
+// Typography Design System
+@import './variables';
+
+// Font Family Mixins
+@mixin font-primary {
+  font-family: $font, sans-serif;
+}
+
+@mixin font-awesome {
+  font-family: $font-awesome;
+}
+
+// Font Weight Mixins
+@mixin font-light {
+  font-weight: 300;
+}
+
+@mixin font-normal {
+  font-weight: 400;
+}
+
+@mixin font-medium {
+  font-weight: 500;
+}
+
+@mixin font-semibold {
+  font-weight: 600;
+}
+
+@mixin font-bold {
+  font-weight: 700;
+}
+
+// Font Size and Line Height Mixins
+@mixin text-xs {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@mixin text-sm {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@mixin text-base {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@mixin text-lg {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+@mixin text-xl {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+@mixin text-2xl {
+  font-size: 24px;
+  line-height: 32px;
+}
+
+@mixin text-3xl {
+  font-size: 30px;
+  line-height: 36px;
+}
+
+// Combined Typography Mixins
+@mixin heading-1 {
+  @include font-primary;
+  @include font-bold;
+  @include text-3xl;
+}
+
+@mixin heading-2 {
+  @include font-primary;
+  @include font-semibold;
+  @include text-2xl;
+}
+
+@mixin heading-3 {
+  @include font-primary;
+  @include font-semibold;
+  @include text-xl;
+}
+
+@mixin heading-4 {
+  @include font-primary;
+  @include font-medium;
+  @include text-lg;
+}
+
+@mixin heading-5 {
+  @include font-primary;
+  @include font-semibold;
+  @include text-base;
+}
+
+@mixin body-large {
+  @include font-primary;
+  @include font-normal;
+  @include text-base;
+}
+
+@mixin body-medium {
+  @include font-primary;
+  @include font-normal;
+  @include text-sm;
+}
+
+@mixin body-small {
+  @include font-primary;
+  @include font-normal;
+  @include text-xs;
+}
+
+@mixin body-x-small {
+  @include font-primary;
+  @include font-medium;
+  @include text-sm;
+}
+
+@mixin caption {
+  @include font-primary;
+  @include font-medium;
+  @include text-xs;
+}
+
+@mixin button-text {
+  @include font-primary;
+  @include font-medium;
+  @include text-sm;
+}
+
+// Utility Classes for Direct Use in HTML
+.font-primary {
+  @include font-primary;
+}
+
+.font-light {
+  @include font-light;
+}
+
+.font-normal {
+  @include font-normal;
+}
+
+.font-medium {
+  @include font-medium;
+}
+
+.font-semibold {
+  @include font-semibold;
+}
+
+.font-bold {
+  @include font-bold;
+}
+
+// Typography Classes
+.heading-1 {
+  @include heading-1;
+}
+
+.heading-2 {
+  @include heading-2;
+}
+
+.heading-3 {
+  @include heading-3;
+}
+
+.heading-4 {
+  @include heading-4;
+}
+
+.heading-5 {
+  @include heading-5;
+}
+
+.body-large {
+  @include body-large;
+}
+
+.body-medium {
+  @include body-medium;
+}
+
+.body-small {
+  @include body-small;
+}
+
+.body-x-small {
+  @include body-x-small;
+}
+
+.caption {
+  @include caption;
+}
+
+.button-text {
+  @include button-text;
+}

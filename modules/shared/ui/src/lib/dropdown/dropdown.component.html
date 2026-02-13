@@ -1,0 +1,26 @@
+<div class="dropdown-container">
+  <label *ngIf="label" class="label">{{ label }}<sup *ngIf="required" class="required">*</sup></label>
+  <div class="dropdown-wrap" [class.disabled]="isDisabled" [class.open]="dropdownOpen" [ngStyle]="{'--dropdown-width': width}">
+    <button 
+      [ngClass]="InputClasses" 
+      class="auth-input flex items-center justify-between cursor-pointer"
+      type="button" [disabled]="isDisabled" (click)="toggleDropdown()" [class.error]="hasError">
+      {{ value || placeholder }}
+      <span class="chevron" [class.up]="dropdownOpen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 10L12 15L17 10" stroke="#2E4360" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </button>
+    <div class="dropdown-menu" [class.show]="dropdownOpen" [class.top]="position === 'top'">
+      <button [ngClass]="optionsClasses" *ngFor="let option of options" (click)="onSelect(option)" [class.selected]="option === value">
+        {{ option }}
+      </button>
+    </div>
+  </div>
+  <div *ngIf="hasError" class="error-message">
+    <span>
+        {{ errorMessage }}
+    </span>
+  </div>
+</div>

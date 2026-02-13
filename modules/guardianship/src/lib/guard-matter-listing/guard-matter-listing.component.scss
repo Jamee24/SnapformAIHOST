@@ -1,0 +1,213 @@
+.tabs {
+    border-radius: 8px;
+    border: 1px solid #E1E3E5;
+    background: #FFF;
+    display: flex;
+    height: 40px;
+    padding: 4px;
+    align-items: center;
+    gap: 8px;
+    width: 225px;
+}
+.tab {
+    flex: 1;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    &.active {
+        background-color: #0D99FF;
+        border-radius: 6px;
+        color: white;
+        height: 30px;
+        .count.active {
+          background-color: #fff;
+          color: #0D99FF;
+        }
+    }
+    span {
+        color: #2E4360;
+        font-family: Inter;
+        font-size: 12px;
+        font-weight: 400;
+        &.active {
+            color: #fff;
+        }
+    }
+    .count {
+        background-color: #EFF0F1;
+        border-radius: 10px;
+        font-size: 10px;
+        color: #2E4360;
+        transition: background-color 0.3s, color 0.3s;
+        height: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 24px;
+    }
+    .count.active {
+        background-color: white;
+        color: #007bff;
+    }
+}
+
+.dropdown {
+    position: absolute;
+    z-index: 1000;
+    width: 100%;
+    margin-top: 4px;
+    padding: 4px;
+    border-radius: 6px;
+    border: 1px solid #E1E3E5;
+    background: #FFF;
+    box-shadow: 0px 4px 8px 0px rgba(205, 208, 211, 0.20);
+}
+
+.dropdown ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dropdown li {
+  padding: 8px 16px;
+  cursor: pointer;
+  color: #121B26;
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.dropdown li:hover {
+  background-color: #F1F9FF;
+  border-radius: 6px;
+}
+
+.add-matter-btn {
+    border-radius: 8px;
+    background: #0D99FF;
+    display: flex;
+    height: 36px;
+    padding: 8px 12px 8px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    color: #FFF;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.table {
+    width: 100%;
+    overflow: hidden; /* Ensures the radius is visible */
+}
+
+.table thead {
+    background-color: #EFF0F1; /* Header background color */
+}
+
+.table th {
+    border: 1px solid #ddd; /* Border for header cells */
+    padding: 8px;
+    text-align: left;
+    color: #2E4360;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.table td {
+    padding: 8px;
+    text-align: left;
+    color: #2E4360;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    border: none; /* Remove all borders from body cells */
+}
+
+.table tbody tr {
+    border-bottom: 1px solid #ddd; /* Bottom border for every row */
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none; /* Remove bottom border from the last row's cells */
+}
+
+.table tbody tr td:first-child {
+    border-left: 1px solid #ddd; /* Left border for the first cell */
+}
+
+.table tbody tr td:last-child {
+    border-right: 1px solid #ddd; /* Right border for the last cell */
+}
+
+.table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 10px; /* Bottom left corner radius */
+}
+
+.table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 10px; /* Bottom right corner radius */
+}
+
+.table tbody tr:first-child td:first-child {
+    border-top-left-radius: 10px; /* Top left corner radius */
+}
+
+.table tbody tr:first-child td:last-child {
+    border-top-right-radius: 10px; /* Top right corner radius */
+}
+
+.matter-name {
+    color: #0D99FF !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+}
+
+.chip {
+    height: 24px;
+    display: inline-flex;
+    padding: 6px 8px;
+    justify-content: center;
+    align-items: center;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    border-radius: 6px;
+}
+
+.chip.pending {
+    color: #C30C09;
+    border: 2px solid #FDD8D8;
+    background-color: #FEECEC;
+}
+
+.chip.survey {
+    color: #0A7ACC;
+    border: 2px solid #DBF0FF;
+    background-color: #F1F9FF;
+}
+
+.chip.in-progress {
+    color: #E07000;
+    border: 2px solid #FFEBD6;
+    background-color: #FFF5EB;
+}
+
+.chip.completed {
+    color: #008B47;
+    border: 2px solid #D9F3E6;
+    background-color: #E6F7EE;
+}
+
+.chip.review {
+    color: #CC8A08;
+    border: 2px solid #FFF3DA;
+    background-color: #FFF7E7;
+}

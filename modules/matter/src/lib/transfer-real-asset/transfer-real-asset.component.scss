@@ -1,0 +1,994 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  height: 52px;
+  padding: 10px 24px;
+  align-items: center;
+  border-radius: 20px 20px 0px 0px;
+  border-bottom: 1px solid #e1e3e5;
+  background: #eff0f1;
+}
+
+.header h1 {
+  color: #121b26;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.header button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+::ng-deep .mat-mdc-dialog-surface {
+  border-radius: 15px !important;
+  overflow: hidden !important;
+}
+
+.transfer-real-asset {
+  .mid-section {
+    max-width: 1350px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-container {
+    padding-top: 40px;
+    height: calc(100vh - 138px);
+  }
+
+  .form-scrollable {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    padding-right: 30px;
+  }
+
+  .real-property-form {
+    display: flex;
+    border-radius: 20px;
+    border: 1px solid #cdd0d3;
+    padding: 30px 40px;
+    margin-bottom: 24px;
+  }
+
+  .left-section,
+  .right-section {
+    flex: 1;
+  }
+
+  .vertical-line {
+    width: 1px;
+    background-color: #ccc;
+    margin: 0 40px;
+  }
+
+  .copy-to-all-button {
+    background-color: #0d99ff;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    height: 36px;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+    &:disabled {
+      background-color: #cccccc;
+      color: #666666;
+      border: 1px solid #aaaaaa;
+      cursor: not-allowed;
+    }
+  }
+
+  .footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 24px 40px;
+    background: #fff;
+  }
+
+  .footer__button {
+    display: flex;
+    height: 36px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px;
+    text-transform: capitalize;
+  }
+
+  .footer__button--save {
+    background: #0d99ff;
+    color: #fff;
+    border: none;
+    &:disabled {
+      background-color: #cccccc;
+      color: #666666;
+      border: 1px solid #aaaaaa;
+      cursor: not-allowed;
+    }
+  }
+
+  .footer__button--cancel {
+    background: #fff;
+    color: #121b26;
+    border: 1px solid #cdd0d3;
+  }
+
+  .fiduciary-statement {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .label-text {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .label-text input[type='checkbox'] {
+    flex-shrink: 0;
+  }
+
+  .address-display {
+    color: #2e4360;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  input[type='checkbox'] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background-color: #fff;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+
+  input[type='checkbox']:checked {
+    background-color: #0d99ff;
+    border-color: #0d99ff;
+  }
+
+  input[type='checkbox']:checked::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 11px;
+    height: 9px;
+    background-color: white;
+    clip-path: polygon(0% 20%, 20% 60%, 100% 0%, 80% 40%, 0% 100%);
+    transform: rotate(-15deg);
+  }
+
+  .copy-text {
+    color: #2e4360;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .error-message {
+    color: #ea0f0b;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+
+  .invalid-field {
+    border: 1px solid #ea0f0b !important;
+    border-radius: 8px;
+  }
+
+  .amount-field-wrapper {
+    margin-bottom: 12px;
+    margin-left: 26px;
+  }
+
+  .currency-symbol {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #2e4360;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .amount-field {
+    border-radius: 8px;
+    border: 1px solid #cdd0d3;
+    padding: 6px 12px 6px 28px;
+    color: #2e4360;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+    outline: none;
+    width: 260px;
+    height: 44px;
+    &:hover {
+      border-color: #0d99ff !important;
+    }
+    &:disabled,
+    &[readonly] {
+      &:hover {
+        border-color: #cdd0d3 !important;
+      }
+    }
+  }
+
+  .date-field {
+    color: #2e4360 !important;
+    font-family: Inter !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+  }
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: 44px !important;
+    border-radius: 8px !important;
+    border: 1px solid #cdd0d3;
+    color: #6d7b90;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 10px 16px !important;
+    width: 260px !important;
+    background: #fff !important;
+  }
+
+  ::ng-deep .mat-mdc-form-field-focus-overlay {
+    background-color: #fff !important;
+  }
+
+  ::ng-deep
+    .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+      .mdc-text-field--textarea
+    )
+    .mat-mdc-form-field-infix {
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+  }
+
+  ::ng-deep .mat-mdc-form-field-icon-suffix {
+    position: absolute !important;
+    right: 0 !important;
+    top: -2px !important;
+  }
+
+  ::ng-deep .mdc-line-ripple {
+    display: none !important;
+  }
+
+  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    &:hover {
+      border-color: #0d99ff !important;
+      background-color: #fff !important;
+    }
+  }
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none !important;
+  }
+
+  .asset-distribution {
+    ::ng-deep .matMultiSelectOutline .mat-mdc-text-field-wrapper:focus {
+      border: 2px solid var(--Colors-Primary-Main, #0d99ff) !important;
+      border-radius: 4px !important;
+    }
+
+    ::ng-deep .mat-form-field-appearance-outline.mat-form-field-disabled,
+    ::ng-deep .mat-form-field-outline {
+      opacity: 0 !important;
+    }
+
+    ::ng-deep .mat-mdc-form-field-infix {
+      min-height: 45px;
+    }
+
+    ::ng-deep
+      .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+        .mdc-text-field--textarea
+      )
+      .mat-mdc-form-field-infix {
+      padding: 10px 0;
+    }
+
+    ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+      background-color: transparent !important;
+      border: 1px solid #cdd0d3;
+    }
+
+    ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+
+    ::ng-deep .mat-mdc-dialog-surface {
+      border-radius: 15px !important;
+      overflow: hidden !important;
+    }
+
+    ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+      background-color: unset !important;
+      border: 1px solid #cdd0d3 !important;
+      margin-top: 0px !important;
+      border-radius: 6px !important;
+      width: 500px !important;
+    }
+
+    ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+      &:hover {
+        border-color: #0d99ff !important;
+      }
+    }
+
+    ::ng-deep .mat-mdc-text-field-wrapper {
+      flex: auto;
+      margin-top: 20px !important;
+      height: 44px !important;
+    }
+
+    ::ng-deep .mdc-text-field--filled {
+      --mdc-filled-text-field-active-indicator-height: 0px !important;
+      --mdc-filled-text-field-focus-active-indicator-height: 0px !important;
+      --mdc-filled-text-field-container-shape: 4px;
+      border-top-left-radius: var(--mdc-filled-text-field-container-shape);
+      border-top-right-radius: var(--mdc-filled-text-field-container-shape);
+    }
+
+    ::ng-deep
+      .mat-mdc-form-field-type-mat-select.mat-form-field-appearance-fill
+      .mat-mdc-floating-label {
+      font-size: 14px !important;
+    }
+
+    ::ng-deep
+      .mat-primary
+      .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
+    .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+      background: #0d99ff;
+      border-radius: 5px;
+    }
+
+    ::ng-deep .mat-pseudo-checkbox {
+      border-radius: 5px !important;
+    }
+
+    ::ng-deep .mat-mdc-chip {
+      margin-right: 10px !important;
+      margin-bottom: 10px !important;
+    }
+
+    ::ng-deep .mdc-evolution-chip__text-label {
+      font-size: 12px !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    ::ng-deep .mdc-list-item__primary-text {
+      color: var(--Text-Main, #121b26) !important;
+      font-feature-settings: 'clig' off, 'liga' off;
+      font-family: Inter;
+      font-size: 16px !important;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 24px; /* 150% */
+    }
+
+    ::ng-deep .mat-mdc-option:focus.mdc-list-item,
+    .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+      border-radius: 10px !important;
+      background: var(--Border-Border-2, #e1e3e5) !important;
+    }
+
+    ::ng-deep .mat-mdc-option:focus.mdc-list-item:hover {
+      border-radius: 10px !important;
+    }
+
+    ::ng-deep .mat-mdc-option {
+      margin: 10px !important;
+    }
+
+    ::ng-deep .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+      background-color: var(--mat-option-hover-state-layer-color);
+      border-radius: 10px !important;
+    }
+
+    ::ng-deep .mdc-list-item--selected {
+      background: var(--Colors-Primary-50, #f1f9ff) !important;
+      border-radius: 10px !important;
+    }
+
+    ::ng-deep .matMultiSelectOutline .mat-mdc-text-field-wrapper:focus {
+      border: 2px solid var(--Colors-Primary-Main, #0d99ff) !important;
+      border-radius: 4px !important;
+    }
+
+    ::ng-deep .mat-form-field-appearance-outline.mat-form-field-disabled,
+    ::ng-deep .mat-form-field-outline {
+      opacity: 0 !important;
+    }
+
+    ::ng-deep div.mat-mdc-select-panel {
+      border-radius: var(--Border-Radius-Medium, 8px) !important;
+      border: 1px solid var(--Border-Border-2, #e1e3e5) !important;
+      background: var(--Colors-Background-White, #fff) !important;
+      box-shadow: 0px 4px 8px 0px rgba(205, 208, 211, 0.2) !important;
+    }
+
+    ::ng-deep
+      .mdc-text-field--outlined:not(
+        .mdc-text-field--disabled
+      ).mdc-text-field--focused
+      .mdc-notched-outline__leading,
+    ::ng-deep
+      .mdc-text-field--outlined:not(
+        .mdc-text-field--disabled
+      ).mdc-text-field--focused
+      .mdc-notched-outline__notch,
+    ::ng-deep
+      .mdc-text-field--outlined:not(
+        .mdc-text-field--disabled
+      ).mdc-text-field--focused
+      .mdc-notched-outline__trailing {
+      border-color: #0d99ff !important;
+      border-width: 2px !important;
+    }
+
+    ::ng-deep
+      .mdc-text-field--outlined:not(
+        .mdc-text-field--disabled
+      ).mdc-text-field--focused
+      .mdc-notched-outline__notch {
+      border-left: none !important;
+      border-right: none !important;
+    }
+
+    ::ng-deep .mat-mdc-form-field-focus-overlay {
+      background-color: #fff !important;
+    }
+
+    ::ng-deep .mat-mdc-select-value {
+      color: #6d7b90;
+      font-family: Inter;
+      font-size: 14px;
+      font-weight: 400;
+    }
+  }
+
+  .asset-distribution-heading {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .distribution-form-container {
+    padding-top: 40px;
+    max-height: calc(100vh - 138px);
+  }
+
+  .asset-distribution-container {
+    border-radius: 20px;
+    border: 1px solid #cdd0d3;
+    padding: 40px;
+    max-height: calc(100vh - 218px);
+    overflow-y: auto;
+    padding-bottom: 0;
+  }
+
+  .distribution-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 24px 40px;
+    background: #fff;
+    padding-right: 0;
+  }
+
+  .asset-info-box {
+    width: 360px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px solid #b4dfff;
+    background: #f1f9ff;
+    color: #2e4360;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .field-label {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+
+  .field-label-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dropdown-field .mat-mdc-text-field-wrapper {
+    padding: 2px 6px !important;
+  }
+
+  .add-more-transferee {
+    color: #0d99ff;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  ::ng-deep div.mat-mdc-select-panel {
+    border-radius: 8px !important;
+    border: 1px solid #e1e3e5 !important;
+    background: #fff !important;
+    box-shadow: 0px 4px 8px 0px rgba(205, 208, 211, 0.2) !important;
+    margin-top: 2px !important;
+    padding: 8px !important;
+  }
+
+  ::ng-deep .mat-mdc-option.mat-mdc-option-active.mdc-list-item,
+  .mat-mdc-option {
+    border-radius: 6px !important;
+    background-color: #fff !important;
+    color: #121b26 !important;
+    font-family: Inter !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+  }
+
+  ::ng-deep
+    .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled)
+    .mdc-list-item__primary-text {
+    color: #121b26 !important;
+  }
+
+  ::ng-deep .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+    background: rgba(0, 0, 0, 0.04) !important;
+  }
+
+  ::ng-deep
+    .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(
+      .mat-mdc-option-multiple
+    ) {
+    background: #f1f9ff !important;
+  }
+
+  ::ng-deep .mat-mdc-option .mat-pseudo-checkbox-minimal {
+    display: none !important;
+  }
+
+  ::ng-deep .mat-mdc-option.mdc-list-item--disabled {
+    cursor: not-allowed !important;
+    pointer-events: auto !important;
+  }
+
+  .percentage-field {
+    border-radius: 8px;
+    border: 1px solid #cdd0d3;
+    background: #fff;
+    width: 156px;
+    height: 44px;
+    padding: 6px 12px;
+    outline: none;
+    color: #121b26;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+    &:hover {
+      border-color: #0d99ff !important;
+    }
+  }
+
+  .percentage-symbol {
+    position: absolute;
+    right: 12px;
+    bottom: 14px;
+  }
+
+  .transferee-form-wrapper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3; /* Ensure it is above the backdrop */
+  }
+
+  .backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 2; /* Ensure it is below the modal */
+  }
+
+  .new-transferee-form {
+    background: #fff;
+    padding: 14px;
+    border-radius: 8px;
+    z-index: 3;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .field-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        label {
+          margin-bottom: 4px;
+          color: #121b26;
+          font-family: Inter;
+          font-size: 12px;
+          font-weight: 400;
+        }
+        input {
+          border-radius: 8px;
+          border: 1px solid #cdd0d3;
+          padding: 6px 12px;
+          color: rgb(17, 24, 39);
+          font-family: Inter;
+          font-size: 14px;
+          font-weight: 400;
+          outline: none;
+          height: 46px; // Set the height to 46px
+          &:hover {
+            border-color: #0d99ff !important;
+          }
+          &::placeholder {
+            color: #6d7b90;
+          }
+        }
+        input.ng-touched.ng-invalid {
+          border-color: #ea0f0b !important;
+        }
+      }
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      button {
+        background-color: #0d99ff;
+        color: #fff;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: Inter;
+        font-size: 14px;
+        font-weight: 500;
+        &:hover {
+          background-color: #0b88e0;
+        }
+        &:first-child {
+          background-color: #fff;
+          color: #121b26;
+          border: 1px solid #cdd0d3;
+          &:hover {
+            background-color: #f1f9ff;
+          }
+        }
+        &:disabled {
+          background-color: #cccccc;
+          color: #666666;
+          border: 1px solid #aaaaaa;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+
+  .transferee-percentage-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .delete-transferee {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .validation-message {
+    margin-top: 0;
+    position: absolute;
+  }
+
+  ::ng-deep .mat-mdc-select-value-text {
+    border-radius: 6px;
+    background: #e1e3e5;
+    padding: 4px;
+    color: #121b26;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .success-container {
+    background-color: #d5d9df;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .success-message {
+    width: 534px;
+    height: 446px;
+    padding: 56px;
+    border-radius: 16px;
+    border: 1px solid #cdd0d3;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .completed-text {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 32px;
+  }
+
+  .description {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 400;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .close-btn {
+    border-radius: 8px;
+    border: 1px solid #cdd0d3;
+    background: #fff;
+    display: flex;
+    height: 36px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    color: #121b26;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 56px;
+  }
+
+  .remove-wrapper {
+    height: 300px;
+  }
+
+  .remove-header {
+    border-bottom: 1px solid #e1e3e5;
+    background: #eff0f1;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 24px;
+    align-items: center;
+    border-radius: 16px 16px 0 0;
+    position: absolute;
+    width: 100%;
+    height: 52px;
+    z-index: 9999;
+  }
+
+  .header__title {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .dialog-body {
+    position: relative;
+    top: 52px;
+    padding: 20px 24px;
+  }
+
+  .description {
+    font-size: 16px;
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    color: #111827;
+  }
+
+  .remove-footer {
+    display: flex;
+    padding: 14px 24px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    border-radius: 0 0 16px 16px;
+    border: 1px solid #e1e3e5;
+    background: #fff;
+    position: absolute;
+    width: 100%;
+    height: 64px;
+    z-index: 9999;
+    bottom: 0;
+  }
+
+  .remove-footer__button {
+    display: flex;
+    height: 36px;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px;
+    text-transform: capitalize;
+  }
+
+  .remove-footer__button--save {
+    background: #0d99ff;
+    color: #fff;
+    border: none;
+    &:disabled {
+      background-color: #cccccc;
+      color: #666666;
+      border: 1px solid #aaaaaa;
+      cursor: not-allowed;
+    }
+  }
+
+  .remove-footer__button--cancel {
+    background: #fff;
+    color: #121b26;
+    border: 1px solid #cdd0d3;
+  }
+
+  .remaining-field {
+    width: 230px;
+    color: #0d99ff;
+    font-weight: 600;
+    cursor: not-allowed;
+  }
+
+  .remaining-currency {
+    color: #0d99ff;
+    font-weight: 600;
+  }
+
+  .fraction-field {
+    ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+      width: 156px !important;
+    } 
+  }
+
+  ::ng-deep .mat-mdc-radio-button .mdc-radio {
+    padding: 0px !important;
+    width: 16px !important;
+    height: 16px !important;
+  }
+  
+  ::ng-deep .mdc-radio__background{
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  ::ng-deep .mat-mdc-radio-button .mdc-radio .mdc-radio__native-control:enabled+.mdc-radio__background .mdc-radio__inner-circle {
+    border-color: #0D99FF !important;
+    top: -1px !important;
+    left: -1px !important;
+  }
+
+  ::ng-deep .mat-mdc-radio-button .mdc-radio .mdc-radio__native-control:enabled:checked+.mdc-radio__background .mdc-radio__outer-circle {
+    border-color: #0D99FF !important;
+  }
+
+  ::ng-deep .mat-mdc-radio-button .mdc-label {
+    color: #121B26;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  ::ng-deep .mat-mdc-radio-button .mdc-form-field {
+    display: flex;
+    margin-bottom: 4px;
+  }
+
+}
+
+::ng-deep .mat-mdc-option:focus.mdc-list-item,
+.mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  border-radius: 10px !important;
+  background: var(--Border-Border-2, #e1e3e5) !important;
+}
+
+::ng-deep .mat-mdc-option:focus.mdc-list-item:hover {
+  border-radius: 10px !important;
+}
+
+::ng-deep .mat-mdc-option {
+  margin: 10px !important;
+}
+
+::ng-deep .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+  background-color: var(--mat-option-hover-state-layer-color);
+  border-radius: 10px !important;
+}
+
+::ng-deep .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
+.mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+  background: #0d99ff;
+  border-radius: 5px;
+}
+
+::ng-deep .mat-pseudo-checkbox {
+  border-radius: 5px !important;
+}
+
+::ng-deep .mdc-list-item__primary-text {
+  font-feature-settings: 'clig' off, 'liga' off;
+  font-family: Inter;
+  font-size: 16px !important;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px; /* 150% */
+}
+
+::ng-deep .mdc-list-item--selected {
+  background: var(--Colors-Primary-50, #f1f9ff) !important;
+  border-radius: 10px !important;
+}
+
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 16px !important;
+}
